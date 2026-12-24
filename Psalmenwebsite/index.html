@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="de" data-mood="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psalmen-Studium – Minimal</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & FARBVERLÄUFE (Tag / Abend / Nacht)
+       ===================================================================== */
+    :root[data-mood="day"] {
+      --bg-gradient: linear-gradient(155deg, #c9e2f5 0%, #e4eff8 42%, #f8f2e6 100%);
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border-hover: rgba(154, 114, 40, 0.45);
+      --text: #1f2733;
+      --text-muted: #526072;
+      --text-on-strong: #1f2733;
+      --accent: #9a6e18;
+      --accent-soft: rgba(154, 110, 24, 0.12);
+      --accent-text: #ffffff;
+      --success: #16804a;
+      --shadow-soft: 0 12px 32px rgba(31, 48, 74, 0.08);
+      --shadow-hover: 0 18px 40px rgba(31, 48, 74, 0.14);
+      --input-bg: rgba(255, 255, 255, 0.76);
+      --modal-backdrop: rgba(22, 34, 52, 0.36);
+    }
+
+    :root[data-mood="evening"] {
+      --bg-gradient: linear-gradient(160deg, #f4c6a8 0%, #e6a8b8 38%, #6c6a9e 82%, #2f355a 100%);
+      --glass-bg: rgba(255, 248, 244, 0.28);
+      --glass-bg-strong: rgba(38, 34, 62, 0.88);
+      --glass-border: rgba(255, 240, 232, 0.4);
+      --glass-border-hover: rgba(255, 214, 165, 0.65);
+      --text: #201a28;
+      --text-muted: #4b3d54;
+      --text-on-strong: #f9f3ee;
+      --accent: #7a2e4d;
+      --accent-soft: rgba(122, 46, 77, 0.14);
+      --accent-text: #fff9f5;
+      --success: #1d6f52;
+      --shadow-soft: 0 14px 36px rgba(42, 24, 56, 0.14);
+      --shadow-hover: 0 22px 46px rgba(42, 24, 56, 0.22);
+      --input-bg: rgba(255, 250, 246, 0.7);
+      --modal-backdrop: rgba(26, 20, 42, 0.54);
+    }
+
+    :root[data-mood="night"] {
+      --bg-gradient: linear-gradient(160deg, #0d1526 0%, #16243d 48%, #243854 100%);
+      --glass-bg: rgba(20, 32, 54, 0.56);
+      --glass-bg-strong: rgba(16, 25, 43, 0.92);
+      --glass-border: rgba(190, 210, 240, 0.16);
+      --glass-border-hover: rgba(218, 184, 108, 0.5);
+      --text: #eef2f7;
+      --text-muted: #a3b2c7;
+      --text-on-strong: #eef2f7;
+      --accent: #dab86c;
+      --accent-soft: rgba(218, 184, 108, 0.14);
+      --accent-text: #111827;
+      --success: #4ade80;
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.38);
+      --shadow-hover: 0 24px 50px rgba(0, 0, 0, 0.5);
+      --input-bg: rgba(12, 20, 36, 0.72);
+      --modal-backdrop: rgba(5, 9, 18, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      transition: color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    }
+
+    /* =====================================================================
+       2. LAYOUT: LINKE ICON-LEISTE, MENÜ OBEN RECHTS & HAUPTBEREICH
+       ===================================================================== */
+    .icon-rail {
+      position: fixed;
+      top: 50%;
+      left: 18px;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 8px;
+      border-radius: 22px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .rail-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .rail-btn:hover {
+      color: var(--text);
+      background: var(--glass-bg-strong);
+    }
+
+    .rail-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--glass-border-hover);
+    }
+
+    .rail-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.8;
+    }
+
+    .rail-btn::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 56px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--glass-bg-strong);
+      color: var(--text-on-strong);
+      border: 1px solid var(--glass-border);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .rail-btn:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Menü oben rechts */
+    .top-menu-wrap {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 50;
+    }
+
+    .menu-trigger {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .menu-trigger:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .menu-dropdown {
+      position: absolute;
+      top: 54px;
+      right: 0;
+      width: 264px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-hover);
+      color: var(--text-on-strong);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px) scale(0.98);
+      transform-origin: top right;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-dropdown.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .menu-section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.65;
+      padding: 6px 8px 2px;
+    }
+
+    .mood-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .mood-pill {
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: transparent;
+      color: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mood-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: var(--glass-border);
+      margin: 4px 6px;
+    }
+
+    .menu-item {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Hauptbereich */
+    .main-stage {
+      min-height: 100vh;
+      padding: 36px 28px 60px 92px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       3. MILCHGLAS-BAUSTEINE
+       ===================================================================== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--glass-border-hover);
+      background: var(--glass-bg-strong);
+      color: var(--text-on-strong);
+      transform: translateY(-1px);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--glass-border-hover);
+    }
+
+    .pill-muted {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* =====================================================================
+       4. ANSICHT 1: START (bewusst leer und ruhig)
+       ===================================================================== */
+    .start-stage {
+      min-height: calc(100vh - 110px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .start-card {
+      max-width: 620px;
+      width: 100%;
+      padding: 46px 36px;
+      border-radius: 28px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .start-quote {
+      font-size: clamp(20px, 3vw, 28px);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .start-verse-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border-hover);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 28px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .start-verse-link:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .start-verse-link .meta-muted {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .start-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       5. ANSICHT 2: ENTDECKEN (ohne 3D-Tilt, nur dezentes translateY)
+       ===================================================================== */
+    .view-header {
+      margin-bottom: 22px;
+    }
+
+    .view-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .view-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .filter-bar {
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-input, .filter-select {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .filter-input {
+      flex: 1 1 220px;
+    }
+
+    .filter-input:focus, .filter-select:focus {
+      border-color: var(--accent);
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-chip input {
+      accent-color: var(--accent);
+    }
+
+    .filter-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .psalm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .psalm-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .psalm-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .psalm-card.is-empty {
+      opacity: 0.72;
+    }
+
+    .psalm-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .psalm-num {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .psalm-book {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .psalm-excerpt {
+      font-size: 13px;
+      line-height: 1.48;
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .psalm-excerpt.muted {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .psalm-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* =====================================================================
+       6. ANSICHT 3: STATISTIKEN
+       ===================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      padding: 20px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(128, 128, 128, 0.18);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      padding: 22px;
+    }
+
+    .stat-card h3 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    /* =====================================================================
+       7. ANSICHT 4: LESEPLÄNE
+       ===================================================================== */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .plan-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .plan-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    .plan-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* =====================================================================
+       8. ANSICHT 5: TIMELINE
+       ===================================================================== */
+    .timeline-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 10px 4px 24px;
+      scroll-snap-type: x proximity;
+    }
+
+    .epoch-col {
+      flex: 0 0 290px;
+      scroll-snap-align: start;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 4px solid var(--accent);
+    }
+
+    .epoch-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .epoch-count {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .epoch-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .epoch-chip {
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .epoch-chip.filled {
+      border-color: var(--glass-border-hover);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .epoch-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    /* =====================================================================
+       9. MODALS: DETAIL, BEARBEITEN, INFO
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: min(640px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      border-radius: 24px;
+      background: var(--glass-bg-strong);
+      color: var(--text-on-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-sheet.wide {
+      width: min(860px, 100%);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .close-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .modal-body {
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .verse-box {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border-hover);
+    }
+
+    .verse-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .modal-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Zweispaltiger Bearbeiten-Dialog */
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 18px;
+      padding-top: 16px;
+    }
+
+    .editor-list {
+      max-height: 500px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+    }
+
+    .editor-list-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editor-list-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .editor-list-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--glass-border-hover);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.72;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 96px;
+      line-height: 1.5;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      color: var(--text-on-strong);
+      border: 1px solid var(--accent);
+      font-size: 13px;
+      box-shadow: var(--shadow-hover);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       10. RESPONSIVE (Mobilgeräte: Bottom-Bar statt linker Leiste)
+       ===================================================================== */
+    @media (max-width: 760px) {
+      .icon-rail {
+        top: auto;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        padding: 6px 10px;
+        border-radius: 20px;
+      }
+      .rail-btn::after {
+        display: none;
+      }
+      .main-stage {
+        padding: 72px 16px 96px 16px;
+      }
+      .start-card {
+        padding: 32px 22px;
+      }
+      .editor-layout {
+        grid-template-columns: 1fr;
+      }
+      .editor-list {
+        max-height: 160px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .editor-list-btn {
+        width: auto;
+        white-space: nowrap;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Linke vertikale Icon-Leiste (auf Mobilgeräten Bottom-Bar) -->
+  <nav class="icon-rail" aria-label="Hauptnavigation">
+    <button class="rail-btn active" type="button" data-view="start" data-label="Start" title="Start">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="discover" data-label="Entdecken" title="Entdecken">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="stats" data-label="Statistiken" title="Statistiken">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="6" y1="20" x2="6" y2="14"/>
+        <line x1="12" y1="20" x2="12" y2="6"/>
+        <line x1="18" y1="20" x2="18" y2="11"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="plans" data-label="Lesepläne" title="Lesepläne">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="timeline" data-label="Timeline" title="Timeline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <polyline points="12 7 12 12 15.5 14"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Menü oben rechts -->
+  <div class="top-menu-wrap">
+    <button class="menu-trigger" type="button" id="menuToggleBtn" aria-label="Menü öffnen">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+
+    <div class="menu-dropdown" id="menuDropdown">
+      <div class="menu-section-label">Stimmung</div>
+      <div class="mood-switcher">
+        <button class="mood-pill active" type="button" data-mood-btn="day">Tag</button>
+        <button class="mood-pill" type="button" data-mood-btn="evening">Abend</button>
+        <button class="mood-pill" type="button" data-mood-btn="night">Nacht</button>
+      </div>
+
+      <div class="menu-divider"></div>
+      <div class="menu-section-label">Pflege &amp; Daten</div>
+      <button class="menu-item" type="button" id="openEditorMenuBtn">✎ Bearbeiten-Modus</button>
+      <button class="menu-item" type="button" id="exportJsonMenuBtn">↓ psalmen.json exportieren</button>
+      <label class="menu-item" style="cursor:pointer;">
+        ↑ psalmen.json importieren
+        <input type="file" accept=".json" id="importJsonInput" hidden />
+      </label>
+
+      <div class="menu-divider"></div>
+      <button class="menu-item" type="button" id="openInfoMenuBtn">ⓘ Info zur Seite</button>
+    </div>
+  </div>
+
+  <!-- Hauptbereich -->
+  <main class="main-stage">
+    <section id="view-start" class="view active"></section>
+    <section id="view-discover" class="view"></section>
+    <section id="view-stats" class="view"></section>
+    <section id="view-plans" class="view"></section>
+    <section id="view-timeline" class="view"></section>
+  </main>
+
+  <!-- Detail-Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-sheet" id="detailSheet"></div>
+  </div>
+
+  <!-- Bearbeiten-Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-sheet wide" id="editSheet"></div>
+  </div>
+
+  <!-- Info-Modal -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <h2 class="serif" style="font-size:24px;">Info zur Seite</h2>
+          <p style="font-size:12px;opacity:0.7;">Psalmen-Studium – Minimal</p>
+        </div>
+        <button class="close-btn" type="button" data-close-modal="infoModal">✕</button>
+      </div>
+      <div class="modal-body" style="font-size:14px;line-height:1.65;">
+        <p>Dieses Portal ist ein ruhiger Ort, um das eigene Studium der 150 Psalmen zu ordnen, Zusammenfassungen festzuhalten und mit anderen zu teilen.</p>
+        <p><strong>Pflege ohne Programmieren:</strong> Öffne oben rechts den <em>Bearbeiten-Modus</em>, wähle links einen Psalm aus und speichere deine Notizen. Über <em>psalmen.json exportieren</em> lädst du deinen aktuellen Stand herunter.</p>
+        <p><strong>Teilen per Link:</strong> Lege diese HTML-Datei zusammen mit deiner <code>psalmen.json</code> auf deinen Webhost. Besucher sehen sofort alles – ohne Download und ohne Konto.</p>
+      </div>
+      <div class="modal-footer">
+        <span></span>
+        <button class="btn-primary" type="button" data-close-modal="infoModal">Verstanden</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. KONSTANTEN & DATENMODELL
+       ===================================================================== */
+    const STORAGE_KEY = "psalmen_studium_minimal_v2";
+    const MOOD_STORAGE_KEY = "psalmen_studium_minimal_mood";
+
+    const EPOCHS = [
+      "Mose/Frühzeit",
+      "Königszeit",
+      "Exil",
+      "Nachexilisch",
+      "Offen/Unbekannt"
+    ];
+
+    const MOODS = ["Lob", "Klage", "Vertrauen", "Frieden", "Weisheit", "Buße"];
+    const BOOK_ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V" };
+
+    const READING_PLANS = [
+      {
+        id: "klage-vertrauen",
+        kicker: "Einstieg · 3 Psalmen",
+        title: "Klage & Vertrauen",
+        desc: "Vom Nachdenken über unsere Vergänglichkeit bis hin zu tiefem Vertrauen in Gottes Nähe.",
+        psalms: [90, 23, 1]
+      },
+      {
+        id: "lob-dank",
+        kicker: "Vertiefung · 2 Psalmen",
+        title: "Lob & Dank",
+        desc: "Ein ruhiger Einstieg in dankbares Erinnern und Standhaftigkeit vor Gott.",
+        psalms: [23, 1]
+      }
+    ];
+
+    function getBookNumber(num) {
+      if (num <= 41) return 1;
+      if (num <= 72) return 2;
+      if (num <= 89) return 3;
+      if (num <= 106) return 4;
+      return 5;
+    }
+
+    function createDemoData() {
+      const demo = {
+        1: {
+          author: "Unbekannt",
+          book: 1,
+          epoch: "Nachexilisch",
+          mood: "Weisheit",
+          themes: ["Zwei Wege", "Gottes Wort", "Beständigkeit"],
+          messianic: false,
+          versangabe: "3",
+          schluesselvers: "Wie ein Baum, gepflanzt an Wasserbächen,\nder seine Frucht bringt zu seiner Zeit.",
+          summary: "Stellt zwei Lebenswege gegenüber: Wer seine Freude am Wort Gottes hat, gleicht einem fruchtbaren Baum. Der Psalm dient als stilles Tor für den gesamten Psalter.",
+          crossrefs: [23, 90]
+        },
+        23: {
+          author: "David",
+          book: 1,
+          epoch: "Königszeit",
+          mood: "Frieden",
+          themes: ["Vertrauen", "Hirtenbild", "Führung"],
+          messianic: true,
+          versangabe: "1–2",
+          schluesselvers: "Der HERR ist mein Hirte;\nmir wird nichts mangeln.",
+          summary: "Ein persönliches Bekenntnis von Geborgenheit. Gott wird als fürsorglicher Hirte und Gastgeber beschrieben, der auch im dunklen Tal Gegenwart und Orientierung schenkt.",
+          crossrefs: [1, 90]
+        },
+        90: {
+          author: "Mose",
+          book: 4,
+          epoch: "Mose/Frühzeit",
+          mood: "Klage",
+          themes: ["Vergänglichkeit", "Ewigkeit", "Weisheit"],
+          messianic: false,
+          versangabe: "12",
+          schluesselvers: "Lehre uns bedenken, dass wir sterben müssen,\nauf dass wir klug werden.",
+          summary: "Das älteste überlieferte Gebet im Psalter. Es stellt die Kürze unseres Lebens neben die Ewigkeit Gottes und bittet darum, unsere Tage weise zu zählen.",
+          crossrefs: [1, 23]
+        }
+      };
+
+      return Array.from({ length: 150 }, (_, idx) => {
+        const number = idx + 1;
+        const d = demo[number];
+        return {
+          number,
+          book: d ? d.book : getBookNumber(number),
+          author: d ? d.author : "",
+          themes: d ? [...d.themes] : [],
+          mood: d ? d.mood : "",
+          messianic: d ? d.messianic : false,
+          epoch: d ? d.epoch : "Offen/Unbekannt",
+          schluesselvers: d ? d.schluesselvers : "",
+          versangabe: d ? d.versangabe : "",
+          summary: d ? d.summary : "",
+          crossrefs: d ? [...d.crossrefs] : []
+        };
+      });
+    }
+
+    function formatVerseRef(p) {
+      const raw = (p.versangabe || "").trim();
+      if (!raw) return `Psalm ${p.number}`;
+      if (/^ps(alm)?\.?\s/i.test(raw)) return raw;
+      return `Psalm ${p.number},${raw}`;
+    }
+
+    function isFilled(p) {
+      return Boolean(p.summary && p.summary.trim().length > 0);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    /* =====================================================================
+       2. APP-STATE & PERSISTENZ
+       ===================================================================== */
+    let psalms = [];
+    let currentView = "start";
+    let randomMomentNum = 23;
+    let editSelectedNum = 1;
+    let filters = {
+      search: "",
+      book: "",
+      author: "",
+      mood: "",
+      onlyMessianic: false
+    };
+
+    function normalizeData(arr) {
+      const defaults = createDemoData();
+      if (!Array.isArray(arr)) return defaults;
+      const map = new Map();
+      arr.forEach(item => {
+        if (!item) return;
+        const num = Number(item.number != null ? item.number : item.psalm);
+        if (Number.isInteger(num) && num >= 1 && num <= 150) {
+          map.set(num, item);
+        }
+      });
+
+      return defaults.map(def => {
+        const f = map.get(def.number);
+        if (!f) return def;
+        const bookVal = Number(f.book != null ? f.book : f.buch);
+        const authorVal = f.author != null ? f.author : f.autor;
+        const themesVal = Array.isArray(f.themes) ? f.themes : (Array.isArray(f.themen) ? f.themen : []);
+        const moodVal = f.mood != null ? f.mood : f.stimmung;
+        const messVal = f.messianic != null ? f.messianic : f.messianisch;
+        const epochVal = f.epoch != null ? f.epoch : f.epoche;
+        const summaryVal = f.summary != null ? f.summary : f.zusammenfassung;
+        const refsVal = Array.isArray(f.crossrefs) ? f.crossrefs : (Array.isArray(f.querverweise) ? f.querverweise : []);
+
+        return {
+          number: def.number,
+          book: bookVal >= 1 && bookVal <= 5 ? bookVal : getBookNumber(def.number),
+          author: typeof authorVal === "string" ? authorVal : "",
+          themes: themesVal.map(String).filter(Boolean),
+          mood: typeof moodVal === "string" ? moodVal : "",
+          messianic: Boolean(messVal),
+          epoch: EPOCHS.includes(epochVal) ? epochVal : "Offen/Unbekannt",
+          schluesselvers: typeof f.schluesselvers === "string" ? f.schluesselvers : "",
+          versangabe: typeof f.versangabe === "string" ? f.versangabe : "",
+          summary: typeof summaryVal === "string" ? summaryVal : "",
+          crossrefs: refsVal.map(n => parseInt(n, 10)).filter(n => n >= 1 && n <= 150)
+        };
+      });
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(psalms));
+      } catch (_) {}
+    }
+
+    async function loadData() {
+      let loaded = false;
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        try {
+          const res = await fetch("./psalmen.json", { cache: "no-store" });
+          if (res.ok) {
+            psalms = normalizeData(await res.json());
+            loaded = true;
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        if (localRaw) {
+          psalms = normalizeData(JSON.parse(localRaw));
+          loaded = true;
+        }
+      } catch (_) {}
+
+      if (!loaded) {
+        psalms = createDemoData();
+      }
+
+      pickRandomMoment();
+      renderView();
+    }
+
+    function pickRandomMoment() {
+      const filled = psalms.filter(isFilled);
+      if (filled.length === 0) {
+        randomMomentNum = 1;
+        return;
+      }
+      const pick = filled[Math.floor(Math.random() * filled.length)];
+      randomMomentNum = pick.number;
+    }
+
+    /* =====================================================================
+       3. TOAST, THEME & NAVIGATION
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function setMood(mood) {
+      document.documentElement.dataset.mood = mood;
+      document.querySelectorAll("[data-mood-btn]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.moodBtn === mood);
+      });
+      try {
+        localStorage.setItem(MOOD_STORAGE_KEY, mood);
+      } catch (_) {}
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll(".rail-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      document.querySelectorAll(".view").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `view-${view}`);
+      });
+      renderView();
+    }
+
+    function renderView() {
+      if (currentView === "start") renderStart();
+      else if (currentView === "discover") renderDiscover();
+      else if (currentView === "stats") renderStats();
+      else if (currentView === "plans") renderPlans();
+      else if (currentView === "timeline") renderTimeline();
+    }
+
+    /* =====================================================================
+       4. ANSICHT 1: START
+       ===================================================================== */
+    function renderStart() {
+      const container = document.getElementById("view-start");
+      if (!container) return;
+      const p = psalms[randomMomentNum - 1] || psalms[0];
+      const text = p.schluesselvers || p.summary || "Öffne Entdecken, um dein Psalmen-Studium zu beginnen.";
+      const refLabel = formatVerseRef(p);
+      const authorSuffix = p.author ? ` · ${p.author}` : "";
+
+      container.innerHTML = `
+        <div class="start-stage">
+          <div class="start-card">
+            <p class="start-quote serif">„${escapeHtml(text)}“</p>
+            <div>
+              <button class="start-verse-link" type="button" id="startVerseLinkBtn" title="Psalm ${p.number} öffnen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                <span>${escapeHtml(refLabel)}</span>
+                <span class="meta-muted">${escapeHtml(authorSuffix)}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="start-actions">
+              <button class="btn-ghost" type="button" id="startShuffleBtn">Anderer Vers</button>
+              <button class="btn-primary" type="button" id="startDiscoverBtn">Entdecken</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const verseBtn = document.getElementById("startVerseLinkBtn");
+      const shuffleBtn = document.getElementById("startShuffleBtn");
+      const discoverBtn = document.getElementById("startDiscoverBtn");
+      if (verseBtn) verseBtn.onclick = () => openDetailModal(p.number);
+      if (shuffleBtn) shuffleBtn.onclick = () => { pickRandomMoment(); renderStart(); };
+      if (discoverBtn) discoverBtn.onclick = () => switchView("discover");
+    }
+
+    /* =====================================================================
+       5. ANSICHT 2: ENTDECKEN
+       ===================================================================== */
+    function renderDiscover() {
+      const container = document.getElementById("view-discover");
+      if (!container) return;
+
+      const authors = [...new Set(psalms.map(p => p.author.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
+      const q = filters.search.trim().toLowerCase();
+
+      const filtered = psalms.filter(p => {
+        if (filters.book && String(p.book) !== filters.book) return false;
+        if (filters.author && p.author !== filters.author) return false;
+        if (filters.mood && p.mood !== filters.mood) return false;
+        if (filters.onlyMessianic && !p.messianic) return false;
+        if (q) {
+          const hay = `psalm ${p.number} ${p.author} ${p.mood} ${p.themes.join(" ")} ${p.schluesselvers} ${p.versangabe} ${p.summary}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Entdecken</h1>
+          <p class="view-sub">Alle 150 Psalmen zum Stöbern, Filtern und Vertiefen.</p>
+        </div>
+
+        <div class="glass-card filter-bar">
+          <input id="fSearch" class="filter-input" type="search" value="${escapeHtml(filters.search)}" placeholder="Suche nach Nummer, Wort, Thema, Autor…" />
+          <select id="fBook" class="filter-select">
+            <option value="">Alle Bücher</option>
+            <option value="1" ${filters.book === "1" ? "selected" : ""}>Buch I (1–41)</option>
+            <option value="2" ${filters.book === "2" ? "selected" : ""}>Buch II (42–72)</option>
+            <option value="3" ${filters.book === "3" ? "selected" : ""}>Buch III (73–89)</option>
+            <option value="4" ${filters.book === "4" ? "selected" : ""}>Buch IV (90–106)</option>
+            <option value="5" ${filters.book === "5" ? "selected" : ""}>Buch V (107–150)</option>
+          </select>
+          <select id="fAuthor" class="filter-select">
+            <option value="">Alle Autoren</option>
+            ${authors.map(a => `<option value="${escapeHtml(a)}" ${filters.author === a ? "selected" : ""}>${escapeHtml(a)}</option>`).join("")}
+          </select>
+          <select id="fMood" class="filter-select">
+            <option value="">Alle Stimmungen</option>
+            ${MOODS.map(m => `<option value="${m}" ${filters.mood === m ? "selected" : ""}>${m}</option>`).join("")}
+          </select>
+          <label class="toggle-chip">
+            <input id="fMessianic" type="checkbox" ${filters.onlyMessianic ? "checked" : ""} />
+            Nur Messianisch
+          </label>
+          <span class="filter-count">${filtered.length} / 150</span>
+        </div>
+
+        <div class="psalm-grid">
+          ${filtered.map(p => {
+            const filled = isFilled(p);
+            return `
+              <article class="psalm-card ${filled ? "" : "is-empty"}" data-open-psalm="${p.number}">
+                <div>
+                  <div class="psalm-card-top">
+                    <div>
+                      <div class="psalm-num serif">Psalm ${p.number}</div>
+                      <div class="psalm-book">Buch ${BOOK_ROMAN[p.book]}${p.author ? ` · ${escapeHtml(p.author)}` : ""}</div>
+                    </div>
+                    ${filled ? `<span class="status-dot" title="Erfasst"></span>` : ""}
+                  </div>
+                  <p class="psalm-excerpt ${filled ? "" : "muted"}">
+                    ${filled ? escapeHtml(p.summary) : "noch offen"}
+                  </p>
+                </div>
+                <div class="psalm-tags">
+                  ${p.mood ? `<span class="pill">${escapeHtml(p.mood)}</span>` : ""}
+                  ${p.messianic ? `<span class="pill-muted">Messianisch</span>` : ""}
+                  ${!p.mood && !p.messianic ? `<span class="pill-muted">Buch ${BOOK_ROMAN[p.book]}</span>` : ""}
+                </div>
+              </article>`;
+          }).join("")}
+        </div>
+      `;
+
+      const fSearch = document.getElementById("fSearch");
+      if (fSearch) {
+        fSearch.addEventListener("input", e => {
+          filters.search = e.target.value;
+          renderDiscover();
+          const next = document.getElementById("fSearch");
+          if (next) {
+            next.focus();
+            next.setSelectionRange(next.value.length, next.value.length);
+          }
+        });
+      }
+      const fBook = document.getElementById("fBook");
+      const fAuthor = document.getElementById("fAuthor");
+      const fMood = document.getElementById("fMood");
+      const fMessianic = document.getElementById("fMessianic");
+      if (fBook) fBook.onchange = e => { filters.book = e.target.value; renderDiscover(); };
+      if (fAuthor) fAuthor.onchange = e => { filters.author = e.target.value; renderDiscover(); };
+      if (fMood) fMood.onchange = e => { filters.mood = e.target.value; renderDiscover(); };
+      if (fMessianic) fMessianic.onchange = e => { filters.onlyMessianic = e.target.checked; renderDiscover(); };
+
+      container.querySelectorAll("[data-open-psalm]").forEach(card => {
+        card.addEventListener("click", () => openDetailModal(Number(card.dataset.openPsalm)));
+      });
+    }
+
+    /* =====================================================================
+       6. ANSICHT 3: STATISTIKEN
+       ===================================================================== */
+    function renderBarBlock(entries, emptyText) {
+      if (!entries.length) {
+        return `<p style="font-size:13px;color:var(--text-muted);font-style:italic;">${emptyText}</p>`;
+      }
+      const max = Math.max(...entries.map(e => e[1]), 1);
+      return entries.map(([label, count]) => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>${escapeHtml(label)}</span>
+            <span style="color:var(--text-muted);">${count}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.max(5, Math.round((count / max) * 100))}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderStats() {
+      const container = document.getElementById("view-stats");
+      if (!container) return;
+
+      const filledCount = psalms.filter(isFilled).length;
+      const pct = Math.round((filledCount / 150) * 100);
+      const messCount = psalms.filter(p => p.messianic).length;
+
+      const countBy = getter => {
+        const map = {};
+        psalms.forEach(p => {
+          getter(p).forEach(v => { if (v) map[v] = (map[v] || 0) + 1; });
+        });
+        return Object.entries(map).sort((a, b) => b[1] - a[1]);
+      };
+
+      const books = [1, 2, 3, 4, 5].map(b => [
+        `Buch ${BOOK_ROMAN[b]}`,
+        psalms.filter(p => p.book === b && isFilled(p)).length
+      ]);
+      const authors = countBy(p => p.author.trim() ? [p.author.trim()] : []);
+      const moods = countBy(p => p.mood ? [p.mood] : []);
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Statistiken</h1>
+          <p class="view-sub">Live-Auswertung aus deinen aktuell erfassten Psalmen.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <div class="kpi-label">Fortschritt</div>
+            <div class="kpi-value serif">${filledCount} <span style="font-size:16px;font-weight:400;color:var(--text-muted);">/ 150</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${Math.max(2, pct)}%"></div></div>
+            <div class="kpi-sub">${pct}% erfasst</div>
+          </div>
+          <div class="glass-card kpi-card">
+            <div class="kpi-label">Messianisch</div>
+            <div class="kpi-value serif" style="color:var(--accent);">${messCount}</div>
+            <div class="kpi-sub">Markierte Psalmen</div>
+          </div>
+          <div class="glass-card kpi-card">
+            <div class="kpi-label">Autoren</div>
+            <div class="kpi-value serif">${authors.length}</div>
+            <div class="kpi-sub">${authors.length ? `Häufigster: ${escapeHtml(authors[0][0])}` : "Noch offen"}</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <h3 class="serif">Erfasst nach Buch</h3>
+            ${renderBarBlock(books, "Noch keine Daten.")}
+          </div>
+          <div class="glass-card stat-card">
+            <h3 class="serif">Autoren</h3>
+            ${renderBarBlock(authors, "Noch keine Autoren eingetragen.")}
+          </div>
+          <div class="glass-card stat-card">
+            <h3 class="serif">Stimmungen</h3>
+            ${renderBarBlock(moods, "Noch keine Stimmungen ausgewählt.")}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       7. ANSICHT 4: LESEPLÄNE
+       ===================================================================== */
+    function renderPlans() {
+      const container = document.getElementById("view-plans");
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Lesepläne</h1>
+          <p class="view-sub">Vorgefertigte Pfade mit direktem Sprung in das Detail-Blatt.</p>
+        </div>
+
+        <div class="plans-grid">
+          ${READING_PLANS.map(plan => `
+            <article class="glass-card plan-card">
+              <div>
+                <div class="plan-kicker">${escapeHtml(plan.kicker)}</div>
+                <h2 class="serif" style="font-size:22px;">${escapeHtml(plan.title)}</h2>
+                <p class="plan-desc">${escapeHtml(plan.desc)}</p>
+              </div>
+              <div class="plan-chips">
+                ${plan.psalms.map(n => `
+                  <button class="btn-ghost" type="button" data-plan-psalm="${n}">Psalm ${n}</button>
+                `).join("")}
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-plan-psalm]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.planPsalm)));
+      });
+    }
+
+    /* =====================================================================
+       8. ANSICHT 5: TIMELINE
+       ===================================================================== */
+    function renderTimeline() {
+      const container = document.getElementById("view-timeline");
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Timeline</h1>
+          <p class="view-sub">Gruppierte Einordnung nach Epochen. Scrolle horizontal über den Zeitstrahl.</p>
+        </div>
+
+        <div class="timeline-track">
+          ${EPOCHS.map(epoch => {
+            const list = psalms.filter(p => p.epoch === epoch);
+            const filledCount = list.filter(isFilled).length;
+            return `
+              <div class="glass-card epoch-col">
+                <div class="epoch-title serif">${escapeHtml(epoch)}</div>
+                <div class="epoch-count">${list.length} Psalmen · ${filledCount} erfasst</div>
+                <div class="epoch-items">
+                  ${list.length === 0
+                    ? `<span style="font-size:12px;color:var(--text-muted);font-style:italic;">Noch keine Zuordnung</span>`
+                    : list.map(p => `
+                      <button class="epoch-chip ${isFilled(p) ? "filled" : ""}" type="button" data-tl-psalm="${p.number}">
+                        ${p.number}
+                      </button>
+                    `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-tl-psalm]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.tlPsalm)));
+      });
+    }
+
+    /* =====================================================================
+       9. DETAIL-MODAL
+       ===================================================================== */
+    function openDetailModal(num) {
+      const p = psalms[num - 1];
+      const sheet = document.getElementById("detailSheet");
+      const modal = document.getElementById("detailModal");
+      if (!p || !sheet || !modal) return;
+
+      const filled = isFilled(p);
+
+      sheet.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span class="pill-muted" style="color:inherit;">Buch ${BOOK_ROMAN[p.book]}</span>
+              ${p.mood ? `<span class="pill">${escapeHtml(p.mood)}</span>` : ""}
+              ${p.messianic ? `<span class="pill">Messianisch</span>` : ""}
+            </div>
+            <h2 class="serif" style="font-size:28px;line-height:1.15;">Psalm ${p.number}</h2>
+            <p style="font-size:12px;opacity:0.72;margin-top:4px;">
+              ${p.author ? `Autor: ${escapeHtml(p.author)}` : "Autor noch offen"} · Epoche: ${escapeHtml(p.epoch)}
+            </p>
+          </div>
+          <button class="close-btn" type="button" id="detailCloseTopBtn">✕</button>
+        </div>
+
+        <div class="modal-body">
+          ${p.schluesselvers ? `
+            <div class="verse-box">
+              <div class="verse-label">Schlüsselvers${p.versangabe ? ` · ${escapeHtml(formatVerseRef(p))}` : ""}</div>
+              <p class="serif" style="font-size:16px;font-style:italic;line-height:1.55;white-space:pre-line;">${escapeHtml(p.schluesselvers)}</p>
+            </div>` : ""}
+
+          <div>
+            <div class="verse-label" style="opacity:0.72;">Zusammenfassung</div>
+            <p style="font-size:14px;line-height:1.68;white-space:pre-line;${filled ? "" : "opacity:0.7;font-style:italic;"}">
+              ${filled ? escapeHtml(p.summary) : "noch offen — über „Bearbeiten“ kannst du jederzeit deine Notizen ergänzen."}
+            </p>
+          </div>
+
+          ${p.themes.length ? `
+            <div>
+              <div class="verse-label" style="opacity:0.72;">Themen</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${p.themes.map(t => `<span class="pill-muted" style="color:inherit;">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>` : ""}
+
+          ${p.crossrefs.length ? `
+            <div>
+              <div class="verse-label" style="opacity:0.72;">Querverweise</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${p.crossrefs.map(q => `<button class="btn-ghost" type="button" data-jump-psalm="${q}">Psalm ${q}</button>`).join("")}
+              </div>
+            </div>` : ""}
+        </div>
+
+        <div class="modal-footer">
+          <div style="display:flex;gap:8px;">
+            <button class="btn-ghost" type="button" id="detailPrevBtn" ${p.number <= 1 ? "disabled style='opacity:0.4'" : ""}>← Zurück</button>
+            <button class="btn-ghost" type="button" id="detailNextBtn" ${p.number >= 150 ? "disabled style='opacity:0.4'" : ""}>Weiter →</button>
+          </div>
+          <button class="btn-primary" type="button" id="detailEditBtn">Bearbeiten</button>
+        </div>
+      `;
+
+      const closeTop = document.getElementById("detailCloseTopBtn");
+      const prevBtn = document.getElementById("detailPrevBtn");
+      const nextBtn = document.getElementById("detailNextBtn");
+      const editBtn = document.getElementById("detailEditBtn");
+
+      if (closeTop) closeTop.onclick = () => closeModal("detailModal");
+      if (prevBtn) prevBtn.onclick = () => { if (p.number > 1) openDetailModal(p.number - 1); };
+      if (nextBtn) nextBtn.onclick = () => { if (p.number < 150) openDetailModal(p.number + 1); };
+      if (editBtn) editBtn.onclick = () => { closeModal("detailModal"); openEditModal(p.number); };
+
+      sheet.querySelectorAll("[data-jump-psalm]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.jumpPsalm)));
+      });
+
+      modal.classList.add("open");
+    }
+
+    /* =====================================================================
+       10. BEARBEITEN-MODAL (links 1–150, rechts Formular)
+       ===================================================================== */
+    function openEditModal(num = editSelectedNum) {
+      editSelectedNum = num;
+      const p = psalms[num - 1];
+      const sheet = document.getElementById("editSheet");
+      const modal = document.getElementById("editModal");
+      if (!p || !sheet || !modal) return;
+
+      sheet.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <h2 class="serif" style="font-size:24px;">Bearbeiten-Modus</h2>
+            <p style="font-size:12px;opacity:0.72;">Links Psalm wählen, rechts bearbeiten. Speichern aktualisiert sofort alle Ansichten.</p>
+          </div>
+          <button class="close-btn" type="button" id="editCloseTopBtn">✕</button>
+        </div>
+
+        <div class="editor-layout">
+          <div class="editor-list">
+            ${psalms.map(item => `
+              <button type="button" class="editor-list-btn ${item.number === num ? "active" : ""}" data-select-edit="${item.number}">
+                <span>Psalm ${item.number}</span>
+                ${isFilled(item) ? `<span style="color:var(--success);font-size:11px;">●</span>` : ""}
+              </button>
+            `).join("")}
+          </div>
+
+          <form id="editForm" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="eAuthor">Autor</label>
+                <input id="eAuthor" class="form-input" type="text" value="${escapeHtml(p.author)}" placeholder="z. B. David, Asaph, Mose" />
+              </div>
+              <div class="form-field">
+                <label for="eBook">Buch (1–5)</label>
+                <select id="eBook" class="form-select">
+                  ${[1, 2, 3, 4, 5].map(b => `<option value="${b}" ${p.book === b ? "selected" : ""}>Buch ${BOOK_ROMAN[b]} (${b})</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="eMood">Stimmung</label>
+                <select id="eMood" class="form-select">
+                  <option value="">– Keine –</option>
+                  ${MOODS.map(m => `<option value="${m}" ${p.mood === m ? "selected" : ""}>${m}</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="eEpoch">Epoche</label>
+                <select id="eEpoch" class="form-select">
+                  ${EPOCHS.map(ep => `<option value="${escapeHtml(ep)}" ${p.epoch === ep ? "selected" : ""}>${escapeHtml(ep)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-field full">
+                <label class="toggle-chip" style="padding:9px 12px;width:fit-content;">
+                  <input id="eMessianic" type="checkbox" ${p.messianic ? "checked" : ""} />
+                  Messianisch
+                </label>
+              </div>
+              <div class="form-field full">
+                <label for="eThemes">Themen (kommagetrennt)</label>
+                <input id="eThemes" class="form-input" type="text" value="${escapeHtml(p.themes.join(", "))}" placeholder="z. B. Vertrauen, Hirtenbild, Führung" />
+              </div>
+              <div class="form-field full">
+                <label for="eVersangabe">Versangabe (z. B. 1–2 oder 1)</label>
+                <input id="eVersangabe" class="form-input" type="text" value="${escapeHtml(p.versangabe)}" placeholder="z. B. 1–2" />
+              </div>
+              <div class="form-field full">
+                <label for="eSchluesselvers">Schlüsselvers (echte Zeilenumbrüche mit Enter)</label>
+                <textarea id="eSchluesselvers" class="form-textarea" rows="3" placeholder="Verszeilen eingeben…">${escapeHtml(p.schluesselvers)}</textarea>
+              </div>
+              <div class="form-field full">
+                <label for="eSummary">Zusammenfassung</label>
+                <textarea id="eSummary" class="form-textarea" rows="4" placeholder="Deine Zusammenfassung zu Psalm ${p.number}…">${escapeHtml(p.summary)}</textarea>
+              </div>
+              <div class="form-field full">
+                <label for="eCrossrefs">Querverweise (Psalm-Nummern, kommagetrennt)</label>
+                <input id="eCrossrefs" class="form-input" type="text" value="${escapeHtml(p.crossrefs.join(", "))}" placeholder="z. B. 1, 23, 90" />
+              </div>
+            </div>
+
+            <div class="modal-footer" style="padding-bottom:0;">
+              <button type="button" class="btn-ghost" id="editExportBtn">↓ psalmen.json exportieren</button>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-ghost" id="editCloseBtn">Schließen</button>
+                <button type="submit" class="btn-primary">Speichern</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      `;
+
+      const closeTop = document.getElementById("editCloseTopBtn");
+      const closeBtn = document.getElementById("editCloseBtn");
+      const exportBtn = document.getElementById("editExportBtn");
+      if (closeTop) closeTop.onclick = () => closeModal("editModal");
+      if (closeBtn) closeBtn.onclick = () => closeModal("editModal");
+      if (exportBtn) exportBtn.onclick = exportJsonFile;
+
+      sheet.querySelectorAll("[data-select-edit]").forEach(btn => {
+        btn.addEventListener("click", () => openEditModal(Number(btn.dataset.selectEdit)));
+      });
+
+      const form = document.getElementById("editForm");
+      if (form) {
+        form.onsubmit = e => {
+          e.preventDefault();
+          const target = psalms[editSelectedNum - 1];
+          target.author = document.getElementById("eAuthor").value.trim();
+          target.book = Number(document.getElementById("eBook").value);
+          target.mood = document.getElementById("eMood").value;
+          target.epoch = document.getElementById("eEpoch").value;
+          target.messianic = document.getElementById("eMessianic").checked;
+          target.themes = document.getElementById("eThemes").value.split(",").map(s => s.trim()).filter(Boolean);
+          target.versangabe = document.getElementById("eVersangabe").value.trim();
+          target.schluesselvers = document.getElementById("eSchluesselvers").value;
+          target.summary = document.getElementById("eSummary").value.trim();
+          target.crossrefs = document.getElementById("eCrossrefs").value
+            .split(",")
+            .map(s => parseInt(s.trim(), 10))
+            .filter(n => n >= 1 && n <= 150 && n !== target.number);
+
+          saveLocal();
+          renderView();
+          showToast(`Psalm ${target.number} gespeichert`);
+          openEditModal(target.number);
+        };
+      }
+
+      modal.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function exportJsonFile() {
+      const blob = new Blob([JSON.stringify(psalms, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "psalmen.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("psalmen.json heruntergeladen");
+    }
+
+    /* =====================================================================
+       11. INITIALISIERUNG NACH DOMContentLoaded
+       ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".rail-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      const menuToggleBtn = document.getElementById("menuToggleBtn");
+      const menuDropdown = document.getElementById("menuDropdown");
+      if (menuToggleBtn && menuDropdown) {
+        menuToggleBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          menuDropdown.classList.toggle("open");
+        });
+        document.addEventListener("click", e => {
+          if (!menuDropdown.contains(e.target) && e.target !== menuToggleBtn) {
+            menuDropdown.classList.remove("open");
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-mood-btn]").forEach(btn => {
+        btn.addEventListener("click", () => setMood(btn.dataset.moodBtn));
+      });
+
+      const openEditorMenuBtn = document.getElementById("openEditorMenuBtn");
+      if (openEditorMenuBtn && menuDropdown) {
+        openEditorMenuBtn.addEventListener("click", () => {
+          menuDropdown.classList.remove("open");
+          openEditModal(editSelectedNum);
+        });
+      }
+
+      const exportJsonMenuBtn = document.getElementById("exportJsonMenuBtn");
+      if (exportJsonMenuBtn && menuDropdown) {
+        exportJsonMenuBtn.addEventListener("click", () => {
+          menuDropdown.classList.remove("open");
+          exportJsonFile();
+        });
+      }
+
+      const importJsonInput = document.getElementById("importJsonInput");
+      if (importJsonInput && menuDropdown) {
+        importJsonInput.addEventListener("change", async e => {
+          const file = e.target.files[0];
+          menuDropdown.classList.remove("open");
+          if (!file) return;
+          try {
+            psalms = normalizeData(JSON.parse(await file.text()));
+            saveLocal();
+            pickRandomMoment();
+            renderView();
+            showToast("psalmen.json importiert");
+          } catch (_) {
+            showToast("Fehler: Keine gültige JSON-Datei");
+          }
+          e.target.value = "";
+        });
+      }
+
+      const openInfoMenuBtn = document.getElementById("openInfoMenuBtn");
+      if (openInfoMenuBtn && menuDropdown) {
+        openInfoMenuBtn.addEventListener("click", () => {
+          menuDropdown.classList.remove("open");
+          const infoModal = document.getElementById("infoModal");
+          if (infoModal) infoModal.classList.add("open");
+        });
+      }
+
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+        backdrop.addEventListener("click", e => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      window.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeModal("detailModal");
+          closeModal("editModal");
+          closeModal("infoModal");
+          if (menuDropdown) menuDropdown.classList.remove("open");
+        }
+      });
+
+      try {
+        const savedMood = localStorage.getItem(MOOD_STORAGE_KEY);
+        if (savedMood && ["day", "evening", "night"].includes(savedMood)) {
+          setMood(savedMood);
+        }
+      } catch (_) {}
+
+      loadData();
+    });
+  </script>
+</body>
+</html>
