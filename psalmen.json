@@ -1,2572 +1,2341 @@
 [
   {
     "number": 1,
+    "title": "",
     "book": 1,
     "author": "Unbekannt",
-    "themes": [
+    "year": "Nachexilisch",
+    "theme": "Weisheit",
+    "tags": [
       "Zwei Wege",
       "Gottes Wort",
       "Beständigkeit"
     ],
-    "mood": "Weisheit",
     "messianic": false,
-    "epoch": "Nachexilisch",
-    "schluesselvers": "Wie ein Baum, gepflanzt an Wasserbächen,\nder seine Frucht bringt zu seiner Zeit.",
-    "versangabe": "3",
+    "keyVerse": "Wie ein Baum, gepflanzt an Wasserbächen,\nder seine Frucht bringt zu seiner Zeit.",
+    "keyVerseRef": "Psalm 1,3",
+    "situation": "",
     "summary": "Stellt zwei Lebenswege gegenüber: Wer seine Freude am Wort Gottes hat, gleicht einem fruchtbaren Baum. Der Psalm dient als stilles Tor für den gesamten Psalter.",
-    "crossrefs": [
+    "crossRefs": [
       23,
       90
     ]
   },
   {
     "number": 2,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
+    "year": "",
+    "theme": "",
+    "tags": [
       "Messianisch"
     ],
-    "mood": "",
     "messianic": true,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "Ein Bündnis gegen Gott mündet unweigerlich in Zerstörung. Dieser Psalm spielt prophetisch auf das Ende der Drangsalszeit und die darauffolgende Herrschaft Christi im Tausendjährigen Reich an",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 3,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm",
       "Absalom"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David muss vor seinem eigenen Sohn Absalom fliehen und schreibt diesen Klagepsalm. Trotz Klage klingt Davids Gottvertrauen ganz deutlich durch.\n\"Bei dem HERRN ist die Rettung\" (V.9)",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 4,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm",
       "Absalom"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David muss vor seinem eigenen Sohn Absalom fliehen und schreibt diesen weiteren Klagepsalm. Er spricht die Torheit seiner Widersacher direkt an und freut sich, dass er bei seinem Gott sicher wohnen kann",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 5,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David beschreibt in diesem Klagepsalm, wie der gesetzlose nicht vor Gott bestehen kann. Die Gerechten aber werden \"ewig jubeln\"",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 6,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Buße",
+    "tags": [
       "Bußpsalm"
     ],
-    "mood": "Buße",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David schreibt diesen Bußpsalm und ist mit seiner menschlichen Weisheit am Ende. Trotz des tiefen Tales findet er in Gott neue Kraft, denn \"Der HERR hat mein Flehen gehört, der HERR nimmt mein Gebet an!\"",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 7,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David klagt in diesem Klagepsalm über die Ungerechtigkeit, die ihm widerfährt und beteuert vor Gott seine Unschuld. Trotzdem will er die Gerechtigkeit Gottes, des Höchsten lobsingen",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 8,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Lob",
+    "tags": [
       "Lobpsalm",
       "Messianisch"
     ],
-    "mood": "Lob",
     "messianic": true,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David preist in diesem Lobpsalm die Größe Gottes und stellt diese zum Verhältnis zum Menschen. \"Was ist der Mensch\"",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 9,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm",
       "Akrostichon"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David klagt in diesem Klagepsalm darüber, dass der Gottlose in seiner Gesetzlosigkeit lebt. Dieser wird aber nicht bestehen können, weil Gott sich den Elenden zuwendet und den Gottlosen richten wird. Der Psalm ist in der Form eines Akrostichons verfasst",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 10,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
+    "year": "",
+    "theme": "",
+    "tags": [
       "Akrostichon"
     ],
-    "mood": "",
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "In diesem Akrostichon beschreibt der Dichter den Gottlosen mit ungefähr 12 negativen Eigenschaften. Dieser Gottlose wird nicht vor Gott bestehen, weil der HERR für immer und ewig König ist",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 11,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Lob",
+    "tags": [
       "Lobpsalm"
     ],
-    "mood": "Lob",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "In diesem Lobpsalm preist David Gott dafür, dass er \"die Gerechtigkeit liebt\". \"die Aufrichtigen werden sein Angesicht schauen\"",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 12,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David beklagt in diesem Klagepsalm, dass die Treuen verschwunden sind, es gibt nur noch Lüge und Schmeichelei. Aber \"die Worte des HERRN sind reine Worte, in irdenem Tiegel geschmolzenes Silber, siebenmal geläutert\"",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 13,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David ist erschöpft und müde von den Anfechtungen, die er erdulden muss. In diesem Klagepsalm bringt er diese Verzweiflung vor Gott und findet Gnade und Zuversicht",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 14,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "Der Narr spricht: \"Es gibt keinen Gott\". David beklagt in diesem Klagepsalm die Gottlosigkeit der Gesetzlosen wendet dann aber den hoffnungsvollen Blick auf Gott, \"weil Gott bei dem Geschlecht der Gerechten ist!\"",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 15,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "Königszeit",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David gibt in fünf Versen 10 Voraussetzungen für Kinder Gottes. \"Wer dies tut, wird ewiglich nicht wanken.\"",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 16,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Lob",
+    "tags": [
       "Lobpsalm",
       "Messianisch"
     ],
-    "mood": "Lob",
     "messianic": true,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David lobt in diesem Lobpsalm Gott als den einzig wahren Gott, dem man völlig vertrauen kann. Wenn man zu den Heiligen gehört, wird die Seele nicht dem Totenreich preisgegeben werden",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 17,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David bringt in diesem Klagepsalm seine Notlage vor Gott, weil er sich vor seinen Todfeinden fürchtet. Trotzdem ist David zuversichtlich auf seine Begegnung mit seinem Gott",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 18,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Lob",
+    "tags": [
       "Lobpsalm"
     ],
-    "mood": "Lob",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David schreibt einen Lobpsalm als Vermächtnis, nachdem Gott ihn von allen seinen Feinden errettet hat",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 19,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Lob",
+    "tags": [
       "Lobpsalm"
     ],
-    "mood": "Lob",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David lobt in diesem Lobpsalm Gott für seine Schöpfung und sein Wort. Dieses perfekte Wort gibt ihm die Pflicht und Motivation ganz nach Gottes Willen zu leben",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 20,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "Königszeit",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David verfasst diesen Psalm, in dem das Volk Fürbitte für den König vor Gott bringt. Wer auf der Seite Gottes steht, steht immer auf der Siegerseite",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 21,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Lob",
+    "tags": [
       "Lobpsalm"
     ],
-    "mood": "Lob",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "In diesem Lobpsalm verherrlicht David und das Volk Gott für seinen Beistand und seinen Segen, wenn man Ihm vertraut",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 22,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm",
       "Messianisch"
     ],
-    "mood": "Klage",
     "messianic": true,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David schreibt einen Klagepsalm, der prophetisch auf das Leiden des Messias hinweist. Auf diesen Psalm wird sich auch in den Evangelien bei der Kreuzigung bezogen",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 23,
+    "title": "Das Geheimnis des Glücks",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Frieden",
+    "tags": [
       "Vertrauen",
       "Hirtenbild",
       "Führung"
     ],
-    "mood": "Frieden",
     "messianic": true,
-    "epoch": "Königszeit",
-    "schluesselvers": "Der HERR ist mein Hirte;\nmir wird nichts mangeln.",
-    "versangabe": "1–2",
-    "summary": "Ein persönliches Bekenntnis von Geborgenheit. Gott wird als fürsorglicher Hirte und Gastgeber beschrieben, der auch im dunklen Tal Gegenwart und Orientierung schenkt.",
-    "crossrefs": [
-      1,
-      90
-    ]
+    "keyVerseRef": "Psalm 23,1",
+    "keyVerse": "Der HERR ist mein Hirte;\nmir wird nichts mangeln.",
+    "situation": "David schreibt diesen Psalm aus tiefer Dankbarkeit und Vertrauen zu seinem Hirten. Es ist kein genauer historischer Kontext bekannt",
+    "summary": "In diesem bekanntesten Lobpsalm preist David Gott dafür, dass der Höchste sein persönlicher Hirte und Beistand ist",
+    "crossRefs": []
   },
   {
     "number": 24,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "",
+    "tags": [
       "Messianisch"
     ],
-    "mood": "",
     "messianic": true,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David spricht in diesem Psalm prophetisch über das zweite Kommen von Jesus, wenn Er als \"König der Herrlichkeit\" nach der Drangsal das Zepter ergreift und im Tausendjährigen Reich herrschen wird",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 25,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm",
       "Akrostichon"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "In diesem Klagepsalm in der Form eines Akrostichons klagt David über seine Umstände, aber vor allem über seine Sündenlast. Trotzdem besingt er das Wesen Gottes und vertraut auf ihn",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 26,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David vergleicht sich selbst in diesem Klagepsalm mit seinem gottlosen Umfeld und bittet Gott seine Lauterkeit anzusehen und ihn zu begnadigen",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 27,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm",
       "Jesus"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "In diesem Klagepsalm beschreibt David, wie er mit Gott in tiefen Leiden spricht in seiner Gegenwart Trost findet. Der Psalm weist gedankliche Parallelen zum Gerichtsprozess von Jesus auf",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 28,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David schreibt diesen Klagepsalm, in dem er über die Gottlosigkeit seiner Widersacher klagt. Aber Gott ist sein Fels und seine rettende Festung",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 29,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "Königszeit",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "In diesem Psalm wird von David die Herrlichkeit des HERRN besungen. Wenn man sich seiner Größe bewusst wird kann man nur eines antworten: \"Herrlichkeit\" (V.9)",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 30,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Lob",
+    "tags": [
       "Lobpsalm"
     ],
-    "mood": "Lob",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David preist in diesem Lobpsalm Gott für die Heilung von einer Krankheit. Durch alle Lebenssituationen soll Gott verherrlicht werden",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 31,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "In diesem Klagepsalm bringt David tiefes Gottvertrauen zum Ausdruck, obwohl er durch sehr schweres Leid geht. Seine Zeit und sein Geist sind Gott völlig anbefohlen",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 32,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Buße",
+    "tags": [
       "Vertrauen",
       "Buße",
       "Bekehrung"
     ],
-    "mood": "Buße",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "Vers\nUmbruch \n„Hübsch oder nicht so?“\nFlop",
-    "versangabe": "5",
+    "keyVerse": "Vers\nUmbruch \n„Hübsch oder nicht so?“\nFlop",
+    "keyVerseRef": "Psalm 32,5",
+    "situation": "",
     "summary": "David jubelt in diesem Bußpsalm über seinen Rettungsjubel, als Gott ihm seine Schuld völlig vergeben hat. Sie ist zugedeckt. Die Gerechten werden mit Gnade umgeben",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 33,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "Gott wird in diesem Psalm besungen und verherrlicht. Sein Wort hat alles geschaffen und seine Augen schauen auf sein Werk uns seine Kinder",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 34,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Lob",
+    "tags": [
       "Lobpsalm",
       "Akrostichon"
     ],
-    "mood": "Lob",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David schreibt diesen Lobpsalm in Form eines Akrostichons und lobt Gott dafür, dass er ihm immer beisteht obwohl er sich an einem Tiefpunkt in seinem Leben befindet",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 35,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Fluchpsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David ruft Gott in diesem Fluchpsalm auf Gerechtigkeit walten zu lassen und die ehemaligen Freunde, die zu Verrätern geworden sind, zu strafen",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 36,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
+    "year": "Königszeit",
+    "theme": "Klage",
+    "tags": [
       "Klagepsalm"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David beschreibt in diesem Klagepsalm die Tiefen der Bosheit der Gottlosen. Dann wechselt er aber die Blickrichtung und schaut auf Gottes Gerechtigkeit und Gnade",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 37,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "Königszeit",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Königszeit",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David stellt das Schicksal des Gottlosen und das des Gerechten gegenüber. Es wird deutlich, dass der Gerechte zwar in diesem Leben Grund haben könnte neidisch auf den Gottlosen zu werden, aber im Blick auf das Ende werden alle Dinge dieser Welt wertlos",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 38,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "Buße",
+    "year": "",
+    "theme": "Buße",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 39,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 40,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 41,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 42,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 43,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 44,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 45,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 46,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 47,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 48,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 49,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 50,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 51,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "Buße",
+    "year": "",
+    "theme": "Buße",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 52,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 53,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 54,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 55,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 56,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 57,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 58,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 59,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 60,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 61,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 62,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 63,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 64,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 65,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 66,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 67,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 68,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 69,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 70,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 71,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 72,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 73,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 74,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 75,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 76,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 77,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 78,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 79,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 80,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 81,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 82,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 83,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 84,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 85,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 86,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 87,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 88,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 89,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 90,
+    "title": "",
     "book": 4,
     "author": "Mose",
-    "themes": [
+    "year": "Mose/Frühzeit",
+    "theme": "Klage",
+    "tags": [
       "Vergänglichkeit",
       "Ewigkeit",
       "Weisheit"
     ],
-    "mood": "Klage",
     "messianic": false,
-    "epoch": "Mose/Frühzeit",
-    "schluesselvers": "Lehre uns bedenken, dass wir sterben müssen,\nauf dass wir klug werden.",
-    "versangabe": "12",
+    "keyVerse": "Lehre uns bedenken, dass wir sterben müssen,\nauf dass wir klug werden.",
+    "keyVerseRef": "Psalm 90,12",
+    "situation": "",
     "summary": "Das älteste überlieferte Gebet im Psalter. Es stellt die Kürze unseres Lebens neben die Ewigkeit Gottes und bittet darum, unsere Tage weise zu zählen.",
-    "crossrefs": [
+    "crossRefs": [
       1,
       23
     ]
   },
   {
     "number": 91,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 92,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 93,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 94,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 95,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 96,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 97,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 98,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 99,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 100,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 101,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 102,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "Buße",
+    "year": "",
+    "theme": "Buße",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 103,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 104,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 105,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 106,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 107,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 108,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 109,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 110,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 111,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 112,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 113,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 114,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 115,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 116,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 117,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 118,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 119,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 120,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "Buße",
+    "year": "",
+    "theme": "Buße",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 121,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 122,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 123,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 124,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 125,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 126,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 127,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 128,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 129,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 130,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 131,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 132,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 133,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 134,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 135,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 136,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 137,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 138,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 139,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 140,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 141,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 142,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 143,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "Buße",
+    "year": "",
+    "theme": "Buße",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 144,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 145,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 146,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 147,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 148,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 149,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   },
   {
     "number": 150,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "Offen/Unbekannt",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ]
+    "crossRefs": []
   }
 ]
