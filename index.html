@@ -695,56 +695,352 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Historie */
-    .timeline-track {
-      display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      padding: 6px 4px 18px;
-      scroll-snap-type: x proximity;
-    }
-
-    .year-col {
-      flex: 0 0 268px;
-      scroll-snap-align: start;
-      padding: 20px;
-      border-top: 4px solid var(--accent);
+    /* Historie – bildschirmfüllende 100-Jahre-Zeitleiste mit Einflug-Animation */
+    .history-stage {
+      position: relative;
+      height: calc(100vh - 165px);
+      min-height: 380px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
+      gap: 0;
+      padding: 18vh 8px 22vh;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      scrollbar-width: thin;
+    }
+
+    .history-century {
+      position: relative;
+      min-height: 58%;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .history-century:last-child {
+      border-bottom: none;
+    }
+
+    .history-ruler {
+      position: relative;
+      height: 100%;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 0 12px 22px;
+      border-left: 3px solid var(--border-strong);
+      transition: border-color 0.25s ease;
+    }
+
+    .history-century.is-current .history-ruler {
+      border-left-color: var(--accent);
+    }
+
+    .history-year-label {
+      position: relative;
+      font-size: 20px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text-muted);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .history-year-label::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: var(--surface-solid);
+      border: 2px solid var(--border-strong);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .history-century.is-current .history-year-label {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .history-century.is-current .history-year-label::before {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.25);
+    }
+
+    .history-subticks {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-left: 2px;
+    }
+
+    .history-subtick {
+      position: relative;
+      font-size: 11px;
+      color: var(--text-muted);
+      opacity: 0.55;
+    }
+
+    .history-subtick::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 50%;
+      width: 10px;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    .history-fly-zone {
+      min-height: 120px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
     }
 
-    .year-title {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .year-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .year-chip {
-      padding: 6px 12px;
-      border-radius: 10px;
+    .history-fly-card {
+      padding: 14px 18px;
+      border-radius: 18px;
       border: 1px solid var(--border-strong);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 600;
+      background: var(--surface);
+      box-shadow: var(--shadow-float);
+      color: var(--text);
+      text-align: left;
+      font-family: inherit;
       cursor: pointer;
+      max-width: 260px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(56px) scale(0.9);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .history-century.is-current .history-fly-card {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+
+    .history-fly-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-card);
+    }
+
+    .history-empty-slot {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .history-century.is-current .history-empty-slot {
+      opacity: 0.6;
+    }
+
+    @media (max-width: 680px) {
+      .history-stage {
+        height: calc(100vh - 195px);
+      }
+      .plan-map-card {
+        height: calc(100vh - 265px);
+      }
+      .history-century {
+        grid-template-columns: 132px 1fr;
+        gap: 16px;
+        min-height: 54%;
+      }
+      .history-year-label {
+        font-size: 16px;
+      }
     }
 
     /* Lesepläne */
-    .plans-empty {
-      padding: 48px 28px;
-      text-align: center;
-      color: var(--text-muted);
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .plan-overview-card {
+      position: relative;
+      padding: 24px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .plan-overview-card.is-messianic {
+      border: 2px solid var(--accent);
+    }
+
+    .plan-overview-card .mm-messianic-crest {
+      top: -15px;
+      right: -15px;
+      width: 38px;
+      height: 38px;
+      pointer-events: none;
+    }
+
+    .plan-overview-card .mm-messianic-crest svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .plan-overview-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .plan-overview-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-map-topbar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .plan-map-card {
+      padding: 40px 26px;
+      height: calc(100vh - 235px);
+      min-height: 340px;
+      overflow-y: auto;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      scrollbar-width: thin;
+    }
+
+    .plan-map {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .plan-step {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      perspective: 700px;
+    }
+
+    .plan-step:nth-of-type(4n + 1) { transform: translateX(-28px); }
+    .plan-step:nth-of-type(4n + 2) { transform: translateX(0); }
+    .plan-step:nth-of-type(4n + 3) { transform: translateX(28px); }
+    .plan-step:nth-of-type(4n + 4) { transform: translateX(0); }
+
+    .plan-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: linear-gradient(180deg, var(--surface-solid) 0%, var(--accent-soft) 100%);
+      color: var(--text);
+      font-size: 24px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: rotateX(48deg);
+      transform-style: preserve-3d;
+      box-shadow:
+        0 5px 0 0 var(--border-strong),
+        0 10px 0 0 rgba(154, 116, 22, 0.18),
+        0 18px 26px rgba(15, 23, 42, 0.18);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .plan-circle:hover {
+      transform: rotateX(48deg) translateY(-3px);
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow:
+        0 6px 0 0 var(--accent-hover),
+        0 12px 0 0 rgba(154, 116, 22, 0.28),
+        0 22px 30px rgba(154, 116, 22, 0.26);
+    }
+
+    .plan-circle:active {
+      transform: rotateX(48deg) translateY(3px);
+      box-shadow:
+        0 2px 0 0 var(--accent-hover),
+        0 8px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .plan-circle.is-done {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface-solid) 100%);
+      color: var(--accent);
+      box-shadow:
+        0 5px 0 0 var(--accent),
+        0 10px 0 0 rgba(154, 116, 22, 0.28),
+        0 18px 26px rgba(154, 116, 22, 0.2);
+    }
+
+    .plan-circle.is-done:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .plan-step-check {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .plan-step-check:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .plan-step-check.is-done {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .plan-connector {
+      width: 2px;
+      height: 24px;
+      border-left: 2px dashed var(--border-strong);
+      flex-shrink: 0;
     }
 
     /* Statistiken (mit horizontalem Balkendiagramm) */
@@ -1138,6 +1434,46 @@
       border-color: var(--accent);
     }
 
+    .input-affix {
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-affix:focus-within {
+      border-color: var(--accent);
+    }
+
+    .input-affix-text {
+      padding: 9px 10px 9px 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .input-affix-text.prefix {
+      border-right: 1px solid var(--border);
+    }
+
+    .input-affix-text.suffix {
+      padding: 9px 12px 9px 10px;
+      border-left: 1px solid var(--border);
+    }
+
+    .input-affix .form-input {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      flex: 1;
+      min-width: 0;
+    }
+
     .modal-footer {
       padding-top: 16px;
       margin-top: 18px;
@@ -1321,6 +1657,7 @@
        ===================================================================== */
     const STORAGE_KEY = "psalmen_studium_minimal_v2";
     const THEME_KEY = "psalmen_studium_theme_minimal_v1";
+    const PLAN_PROGRESS_KEY = "psalmen_studium_plan_progress_v1";
     const OBERTHEMEN = ["Lob", "Klage", "Vertrauen", "Frieden", "Weisheit", "Buße"];
 
     function normalizePsalm(raw) {
@@ -3968,6 +4305,8 @@
        ===================================================================== */
     let psalms = [];
     let currentView = "home";
+    let activePlanId = null;
+    let planProgress = {};
     let featuredNumber = 23;
     let editMode = false;
     let filters = {
@@ -3978,6 +4317,31 @@
       author: "",
       onlyMessianic: false
     };
+
+    function loadPlanProgress() {
+      try {
+        const raw = localStorage.getItem(PLAN_PROGRESS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            planProgress = parsed;
+          } else if (Array.isArray(parsed)) {
+            planProgress = { messianic: parsed };
+          }
+        }
+      } catch (_) {}
+    }
+
+    function getPlanReadSet(planId) {
+      const arr = Array.isArray(planProgress[planId]) ? planProgress[planId] : [];
+      return new Set(arr.map(Number));
+    }
+
+    function savePlanProgress() {
+      try {
+        localStorage.setItem(PLAN_PROGRESS_KEY, JSON.stringify(planProgress));
+      } catch (_) {}
+    }
 
     function saveData() {
       try {
@@ -4207,61 +4571,249 @@
 
     function renderHistory() {
       const container = document.getElementById("view-history");
-      const groups = new Map();
-      const withoutYear = [];
+      const byCentury = new Map();
+      let minYear = 1500;
+      let maxYear = 400;
 
       sortedPsalms().forEach(p => {
         const y = (p.year || "").trim();
-        if (!y) withoutYear.push(p);
-        else {
-          if (!groups.has(y)) groups.set(y, []);
-          groups.get(y).push(p);
-        }
+        const m = y.match(/\d+/);
+        if (!m) return;
+        const num = parseInt(m[0], 10);
+        const century = Math.floor(num / 100) * 100;
+        if (century > minYear) minYear = century;
+        if (century < maxYear) maxYear = century;
+        if (!byCentury.has(century)) byCentury.set(century, []);
+        byCentury.get(century).push(p);
       });
 
-      const parseNum = label => {
-        const m = label.match(/\d+/);
-        return m ? -parseInt(m[0], 10) : 0;
-      };
-
-      const entries = [...groups.entries()].sort((a, b) => parseNum(a[0]) - parseNum(b[0]));
-      if (withoutYear.length) entries.push(["Ohne Jahresangabe", withoutYear]);
+      const centuries = [];
+      for (let c = minYear; c >= maxYear; c -= 100) {
+        centuries.push(c);
+      }
 
       container.innerHTML = `
         <div class="view-header">
           <h1 class="view-title serif">Historie</h1>
-          <p class="view-sub">Gruppierung nach vermutlichem Verfassungsjahr.</p>
+          <p class="view-sub">Scrolle durch die Zeitleiste (100 Jahre pro Abschnitt) – Psalmen fliegen beim Erreichen ihres Zeitraums ein.</p>
         </div>
 
-        <div class="timeline-track">
-          ${entries.map(([label, list]) => `
-            <div class="card year-col">
-              <div class="year-title serif">${escapeHtml(label)}</div>
-              <div style="font-size:12px;color:var(--text-muted);">${list.length} Psalmen</div>
-              <div class="year-items">
-                ${list.map(p => `<button type="button" class="year-chip" data-open-psalm="${p.number}">Psalm ${p.number}</button>`).join("")}
-              </div>
-            </div>
-          `).join("")}
+        <div class="history-stage" id="historyStage">
+          ${centuries.map((c, idx) => {
+            const list = byCentury.get(c) || [];
+            return `
+              <section class="history-century ${idx === 0 ? "is-current" : ""}" data-century="${c}">
+                <div class="history-ruler">
+                  <div class="history-year-label serif">${c} v. Chr.</div>
+                  <div class="history-subticks" aria-hidden="true">
+                    <span class="history-subtick">${c - 25}</span>
+                    <span class="history-subtick">${c - 50}</span>
+                    <span class="history-subtick">${c - 75}</span>
+                  </div>
+                </div>
+                <div class="history-fly-zone">
+                  ${list.length
+                    ? list.map((p, i) => `
+                        <button type="button" class="history-fly-card" style="transition-delay:${Math.min(i * 60, 360)}ms;" data-open-psalm="${p.number}">
+                          <div class="serif" style="font-size:17px;font-weight:700;margin-bottom:3px;">Psalm ${p.number}</div>
+                          <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(p.year)}${p.author ? ` · ${escapeHtml(p.author)}` : ""}</div>
+                        </button>
+                      `).join("")
+                    : `<span class="history-empty-slot">Keine Psalmen mit Jahreszahl in diesem Jahrhundert</span>`}
+                </div>
+              </section>
+            `;
+          }).join("")}
         </div>
       `;
+
+      const stage = document.getElementById("historyStage");
+      const sections = [...container.querySelectorAll(".history-century")];
+      let rafPending = false;
+
+      function updateCurrentCentury() {
+        rafPending = false;
+        if (currentView !== "history" || !stage || !sections.length) return;
+        const stageRect = stage.getBoundingClientRect();
+        const midY = stageRect.top + stageRect.height * 0.48;
+        let best = sections[0];
+        let bestDist = Infinity;
+        sections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          const secMid = rect.top + rect.height / 2;
+          const dist = Math.abs(secMid - midY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = sec;
+          }
+        });
+        sections.forEach(sec => sec.classList.toggle("is-current", sec === best));
+      }
+
+      function onHistoryScroll() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(updateCurrentCentury);
+      }
+
+      if (stage) {
+        stage.addEventListener("scroll", onHistoryScroll, { passive: true });
+      }
+      requestAnimationFrame(updateCurrentCentury);
 
       container.querySelectorAll("[data-open-psalm]").forEach(btn => {
         btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.openPsalm)));
       });
     }
 
-    function renderPlans() {
-      document.getElementById("view-plans").innerHTML = `
+    const READING_PLANS = [
+      {
+        id: "messianic",
+        title: "Messianische Psalmen",
+        badge: "Chronologisch (1–150)",
+        description: "Alle messianischen Psalmen in chronologischer Reihenfolge nacheinander lesen.",
+        subtitle: "Die messianischen Psalmen in chronologischer Reihenfolge",
+        emptyText: "Noch keine messianischen Psalmen markiert.",
+        filter: p => Boolean(p.messianic)
+      },
+      {
+        id: "david",
+        title: "Die Schatzkammer Davids",
+        badge: "David · Chronologisch (1–150)",
+        description: "Alle Psalmen Davids in chronologischer Reihenfolge nacheinander lesen.",
+        subtitle: "Alle Psalmen Davids in chronologischer Reihenfolge",
+        emptyText: "Noch keine Psalmen von David vorhanden.",
+        filter: p => (p.author || "").trim().toLowerCase() === "david"
+      },
+      {
+        id: "stufenlieder",
+        title: "Die Stufenlieder",
+        badge: "Stufenlieder · Chronologisch (1–150)",
+        description: "Alle Psalmen mit dem Tag „Stufenlied“ in chronologischer Reihenfolge.",
+        subtitle: "Alle Stufenlieder in chronologischer Reihenfolge",
+        emptyText: "Noch keine Psalmen mit dem Tag „Stufenlied“ vorhanden.",
+        filter: p => (p.tags || []).some(t => t.trim().toLowerCase() === "stufenlied")
+      }
+    ];
+
+    function renderPlans(preserveScroll = null) {
+      const container = document.getElementById("view-plans");
+      const ordered = sortedPsalms();
+
+      if (activePlanId) {
+        const plan = READING_PLANS.find(pl => pl.id === activePlanId) || READING_PLANS[0];
+        const list = ordered.filter(plan.filter);
+        const readSet = getPlanReadSet(plan.id);
+        const doneCount = list.filter(p => readSet.has(p.number)).length;
+
+        container.innerHTML = `
+          <div class="plan-map-topbar">
+            <button type="button" class="btn-secondary" id="backToPlansBtn">← Alle Lesepläne</button>
+            <span class="pill">${doneCount} / ${list.length} gelesen</span>
+          </div>
+
+          <div class="view-header">
+            <h1 class="view-title serif">${escapeHtml(plan.title)}</h1>
+            <p class="view-sub">${escapeHtml(plan.subtitle)}</p>
+          </div>
+
+          <div class="card plan-map-card" id="planMapCard">
+            ${list.length ? `
+              <div class="plan-map">
+                ${list.map((p, idx) => {
+                  const isDone = readSet.has(p.number);
+                  return `
+                    <div class="plan-step">
+                      <button type="button" class="plan-circle serif ${isDone ? "is-done" : ""}" data-plan-open="${p.number}" title="Psalm ${p.number} öffnen" aria-label="Psalm ${p.number} öffnen">
+                        ${p.number}
+                      </button>
+                      <button type="button" class="plan-step-check ${isDone ? "is-done" : ""}" data-plan-toggle="${p.number}">
+                        ${isDone ? "Gelesen ✓" : "Offen"}
+                      </button>
+                    </div>
+                    ${idx < list.length - 1 ? `<span class="plan-connector" aria-hidden="true"></span>` : ""}
+                  `;
+                }).join("")}
+              </div>
+            ` : `
+              <p style="text-align:center;color:var(--text-muted);font-size:14px;">${escapeHtml(plan.emptyText)}</p>
+            `}
+          </div>
+        `;
+
+        const mapCard = document.getElementById("planMapCard");
+
+        document.getElementById("backToPlansBtn").onclick = () => {
+          activePlanId = null;
+          renderPlans();
+        };
+
+        container.querySelectorAll("[data-plan-open]").forEach(btn => {
+          btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.planOpen)));
+        });
+
+        container.querySelectorAll("[data-plan-toggle]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const num = Number(btn.dataset.planToggle);
+            const next = getPlanReadSet(plan.id);
+            if (next.has(num)) next.delete(num);
+            else next.add(num);
+            planProgress[plan.id] = [...next];
+            savePlanProgress();
+            renderPlans(mapCard ? mapCard.scrollTop : null);
+          });
+        });
+
+        if (mapCard) {
+          requestAnimationFrame(() => {
+            mapCard.scrollTop = preserveScroll !== null ? preserveScroll : mapCard.scrollHeight;
+          });
+        }
+        return;
+      }
+
+      container.innerHTML = `
         <div class="view-header">
           <h1 class="view-title serif">Lesepläne</h1>
           <p class="view-sub">Deine thematischen Pfade durch den Psalter.</p>
         </div>
-        <div class="card plans-empty">
-          <div class="serif" style="font-size:20px;color:var(--text);">Noch keine Lesepläne angelegt</div>
-          <p>Dieser Bereich ist bereit für deine persönlichen Lesepläne.</p>
+
+        <div class="plans-grid">
+          ${READING_PLANS.map(plan => {
+            const list = ordered.filter(plan.filter);
+            const readSet = getPlanReadSet(plan.id);
+            const doneCount = list.filter(p => readSet.has(p.number)).length;
+            return `
+              <button type="button" class="card plan-overview-card ${plan.id === "messianic" ? "is-messianic" : ""}" data-open-plan="${plan.id}">
+                ${plan.id === "messianic" ? `
+                  <span class="mm-messianic-crest" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                      <path d="M12 3v18M6 9h12"/>
+                    </svg>
+                  </span>
+                ` : ""}
+                <div>
+                  <h2 class="serif" style="font-size:22px;margin:0 0 6px;">${escapeHtml(plan.title)}</h2>
+                  <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+                    ${escapeHtml(plan.description)}
+                  </p>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);width:100%;">
+                  <span style="font-size:12.5px;color:var(--text-muted);">${list.length} Psalmen · ${doneCount} gelesen</span>
+                  <span style="font-size:13px;font-weight:600;color:var(--accent);">Pfad öffnen →</span>
+                </div>
+              </button>
+            `;
+          }).join("")}
         </div>
       `;
+
+      container.querySelectorAll("[data-open-plan]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activePlanId = btn.dataset.openPlan;
+          renderPlans();
+        });
+      });
     }
 
     function openDiscoverWithFilter(patch) {
@@ -4504,6 +5056,10 @@
         crossRefs: []
       };
 
+      const verseOnly = (p.keyVerseRef || "").replace(/^Psalm\s+\d+\s*,\s*/i, "").trim();
+      const yearMatch = (p.year || "").match(/\d+/);
+      const yearNumOnly = yearMatch ? yearMatch[0] : "";
+
       const sheet = document.getElementById("editSheet");
       sheet.innerHTML = `
         <div class="modal-top">
@@ -4536,7 +5092,10 @@
             </div>
             <div class="form-field">
               <label for="eYear">vermutliches Verfassungsjahr</label>
-              <input id="eYear" class="form-input" type="text" value="${escapeHtml(p.year)}" placeholder="z. B. 1000 v. Chr." />
+              <div class="input-affix">
+                <input id="eYear" class="form-input" type="number" min="1" max="9999" value="${escapeHtml(yearNumOnly)}" placeholder="z. B. 1000" />
+                <span class="input-affix-text suffix">v. Chr.</span>
+              </div>
             </div>
             <div class="form-field">
               <label for="eTheme">Oberthema</label>
@@ -4556,8 +5115,11 @@
               <input id="eTags" class="form-input" type="text" value="${escapeHtml((p.tags || []).join(", "))}" placeholder="z. B. Frieden, Vertrauen, Hirtenbild" />
             </div>
             <div class="form-field full">
-              <label for="eKeyVerseRef">Schlüsselvers Referenz</label>
-              <input id="eKeyVerseRef" class="form-input" type="text" value="${escapeHtml(p.keyVerseRef)}" placeholder="z. B. Psalm 23,1–2" />
+              <label for="eKeyVerseRef">Schlüsselvers (Vers / Verse)</label>
+              <div class="input-affix">
+                <span class="input-affix-text prefix" id="eVersePrefix">Psalm ${escapeHtml(p.number || "…")},</span>
+                <input id="eKeyVerseRef" class="form-input" type="text" value="${escapeHtml(verseOnly)}" placeholder="z. B. 4 oder 1–2" />
+              </div>
             </div>
             <div class="form-field full">
               <label for="eKeyVerse">Schlüsselvers Text</label>
@@ -4584,6 +5146,11 @@
         </form>
       `;
 
+      document.getElementById("eNumber").addEventListener("input", e => {
+        const prefix = document.getElementById("eVersePrefix");
+        if (prefix) prefix.textContent = `Psalm ${e.target.value.trim() || "…"},`;
+      });
+
       document.getElementById("closeEditTopBtn").onclick = () => closeModal("editModal");
       document.getElementById("cancelEditBtn").onclick = () => closeModal("editModal");
 
@@ -4592,16 +5159,21 @@
         const number = parseInt(document.getElementById("eNumber").value, 10);
         if (!number || number < 1 || number > 150) return;
 
+        const rawYear = document.getElementById("eYear").value.trim();
+        const year = rawYear ? `${rawYear} v. Chr.` : (existing && existing.year && !/\d/.test(existing.year) ? existing.year : "");
+        const rawVerse = document.getElementById("eKeyVerseRef").value.trim().replace(/^Psalm\s+\d+\s*,\s*/i, "").trim();
+        const keyVerseRef = rawVerse ? `Psalm ${number},${rawVerse}` : "";
+
         const updated = {
           number,
           title: document.getElementById("eTitle").value.trim(),
           book: Number(document.getElementById("eBook").value),
           author: document.getElementById("eAuthor").value.trim(),
-          year: document.getElementById("eYear").value.trim(),
+          year,
           theme: document.getElementById("eTheme").value,
           tags: document.getElementById("eTags").value.split(",").map(s => s.trim()).filter(Boolean),
           messianic: document.getElementById("eMessianic").checked,
-          keyVerseRef: document.getElementById("eKeyVerseRef").value.trim(),
+          keyVerseRef,
           keyVerse: document.getElementById("eKeyVerse").value.trim(),
           situation: document.getElementById("eSituation").value.trim(),
           summary: document.getElementById("eSummary").value.trim(),
@@ -4650,6 +5222,7 @@
       } catch (_) {}
 
       loadData();
+      loadPlanProgress();
       renderCurrentView();
 
       document.querySelectorAll(".rail-btn").forEach(btn => {
