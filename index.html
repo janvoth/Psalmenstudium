@@ -1,68 +1,53 @@
 <!DOCTYPE html>
-<html lang="de" data-mood="day">
+<html lang="de" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Psalmen-Studium – Minimal</title>
   <style>
     /* =====================================================================
-       1. DESIGN TOKENS & FARBVERLÄUFE (Tag / Abend / Nacht)
+       1. DESIGN TOKENS (LIGHT & DARK MODE)
        ===================================================================== */
-    :root[data-mood="day"] {
-      --bg-gradient: linear-gradient(155deg, #c9e2f5 0%, #e4eff8 42%, #f8f2e6 100%);
-      --glass-bg: rgba(255, 255, 255, 0.58);
-      --glass-bg-strong: rgba(255, 255, 255, 0.86);
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --glass-border-hover: rgba(154, 114, 40, 0.45);
-      --text: #1f2733;
-      --text-muted: #526072;
-      --text-on-strong: #1f2733;
-      --accent: #9a6e18;
-      --accent-soft: rgba(154, 110, 24, 0.12);
+    :root[data-theme="light"] {
+      --bg-gradient: linear-gradient(145deg, #e6f0fa 0%, #eef3f7 48%, #f7f2e8 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #fbfaf7;
+      --surface-soft: rgba(255, 255, 255, 0.72);
+      --border: rgba(31, 41, 55, 0.08);
+      --border-strong: rgba(154, 116, 22, 0.35);
+      --text: #1f242c;
+      --text-muted: #5c6675;
+      --accent: #9a7416;
+      --accent-hover: #856311;
+      --accent-soft: #f5eedb;
       --accent-text: #ffffff;
-      --success: #16804a;
-      --shadow-soft: 0 12px 32px rgba(31, 48, 74, 0.08);
-      --shadow-hover: 0 18px 40px rgba(31, 48, 74, 0.14);
-      --input-bg: rgba(255, 255, 255, 0.76);
-      --modal-backdrop: rgba(22, 34, 52, 0.36);
+      --shadow-card: 0 18px 46px rgba(31, 48, 74, 0.07), 0 4px 12px rgba(31, 48, 74, 0.04);
+      --shadow-float: 0 10px 28px rgba(31, 48, 74, 0.09);
+      --backdrop: rgba(230, 240, 250, 0.58);
+      --input-bg: #ffffff;
+      --rail-hover-bg: #ffffff;
+      --rail-hover-shadow: 0 2px 10px rgba(31, 48, 74, 0.1);
     }
 
-    :root[data-mood="evening"] {
-      --bg-gradient: linear-gradient(160deg, #f4c6a8 0%, #e6a8b8 38%, #6c6a9e 82%, #2f355a 100%);
-      --glass-bg: rgba(255, 248, 244, 0.28);
-      --glass-bg-strong: rgba(38, 34, 62, 0.88);
-      --glass-border: rgba(255, 240, 232, 0.4);
-      --glass-border-hover: rgba(255, 214, 165, 0.65);
-      --text: #201a28;
-      --text-muted: #4b3d54;
-      --text-on-strong: #f9f3ee;
-      --accent: #7a2e4d;
-      --accent-soft: rgba(122, 46, 77, 0.14);
-      --accent-text: #fff9f5;
-      --success: #1d6f52;
-      --shadow-soft: 0 14px 36px rgba(42, 24, 56, 0.14);
-      --shadow-hover: 0 22px 46px rgba(42, 24, 56, 0.22);
-      --input-bg: rgba(255, 250, 246, 0.7);
-      --modal-backdrop: rgba(26, 20, 42, 0.54);
-    }
-
-    :root[data-mood="night"] {
-      --bg-gradient: linear-gradient(160deg, #0d1526 0%, #16243d 48%, #243854 100%);
-      --glass-bg: rgba(20, 32, 54, 0.56);
-      --glass-bg-strong: rgba(16, 25, 43, 0.92);
-      --glass-border: rgba(190, 210, 240, 0.16);
-      --glass-border-hover: rgba(218, 184, 108, 0.5);
+    :root[data-theme="dark"] {
+      --bg-gradient: linear-gradient(155deg, #0d1526 0%, #152136 52%, #1d2c42 100%);
+      --surface: rgba(24, 32, 44, 0.92);
+      --surface-solid: #18202c;
+      --surface-soft: rgba(24, 32, 44, 0.72);
+      --border: rgba(203, 213, 225, 0.14);
+      --border-strong: rgba(214, 178, 94, 0.45);
       --text: #eef2f7;
-      --text-muted: #a3b2c7;
-      --text-on-strong: #eef2f7;
-      --accent: #dab86c;
-      --accent-soft: rgba(218, 184, 108, 0.14);
+      --text-muted: #9eb0c7;
+      --accent: #d6b25e;
+      --accent-hover: #e2c276;
+      --accent-soft: rgba(214, 178, 94, 0.15);
       --accent-text: #111827;
-      --success: #4ade80;
-      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.38);
-      --shadow-hover: 0 24px 50px rgba(0, 0, 0, 0.5);
-      --input-bg: rgba(12, 20, 36, 0.72);
-      --modal-backdrop: rgba(5, 9, 18, 0.7);
+      --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.42);
+      --shadow-float: 0 14px 34px rgba(0, 0, 0, 0.36);
+      --backdrop: rgba(8, 13, 24, 0.68);
+      --input-bg: #111824;
+      --rail-hover-bg: rgba(255, 255, 255, 0.14);
+      --rail-hover-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     * {
@@ -81,8 +66,8 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.5;
-      transition: color 0.25s ease;
       overflow-x: hidden;
+      transition: color 0.25s ease;
     }
 
     .serif {
@@ -90,75 +75,83 @@
     }
 
     /* =====================================================================
-       2. LAYOUT: LINKE ICON-LEISTE, MENÜ OBEN RECHTS & HAUPTBEREICH
+       2. SCHWEBENDE LINKE ICON-LEISTE (.side-rail)
        ===================================================================== */
-    .icon-rail {
+    .side-rail {
       position: fixed;
+      left: 20px;
       top: 50%;
-      left: 18px;
       transform: translateY(-50%);
       z-index: 40;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 10px 8px;
+      gap: 6px;
+      padding: 7px;
       border-radius: 22px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .rail-btn {
       position: relative;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 14px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
     .rail-btn:hover {
       color: var(--text);
-      background: var(--glass-bg-strong);
+      background: var(--rail-hover-bg);
+      border-color: var(--border);
+      box-shadow: var(--rail-hover-shadow);
     }
 
     .rail-btn.active {
       color: var(--accent);
       background: var(--accent-soft);
-      border-color: var(--glass-border-hover);
+      border-color: var(--border-strong);
+    }
+
+    .rail-btn.active:hover {
+      color: var(--accent);
+      background: var(--rail-hover-bg);
+      border-color: var(--border-strong);
+      box-shadow: var(--rail-hover-shadow);
     }
 
     .rail-btn svg {
-      width: 20px;
-      height: 20px;
-      stroke-width: 1.8;
+      width: 19px;
+      height: 19px;
     }
 
     .rail-btn::after {
-      content: attr(data-label);
+      content: attr(data-tooltip);
       position: absolute;
-      left: 56px;
+      left: 52px;
       padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--glass-bg-strong);
-      color: var(--text-on-strong);
-      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
       font-size: 12px;
       font-weight: 500;
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transform: translateX(-6px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      box-shadow: var(--shadow-soft);
+      transform: translateX(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
 
     .rail-btn:hover::after {
@@ -166,57 +159,56 @@
       transform: translateX(0);
     }
 
-    /* Menü oben rechts */
-    .top-menu-wrap {
+    /* =====================================================================
+       3. SCHWEBENDER MENÜ-BUTTON OBEN RECHTS & DROPDOWN
+       ===================================================================== */
+    .menu-anchor {
       position: fixed;
-      top: 18px;
+      top: 20px;
       right: 20px;
-      z-index: 50;
+      z-index: 60;
     }
 
-    .menu-trigger {
-      width: 44px;
-      height: 44px;
+    .menu-fab {
+      width: 42px;
+      height: 42px;
       border-radius: 14px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
-      display: flex;
+      box-shadow: var(--shadow-float);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      transition: transform 0.15s ease, border-color 0.18s ease;
     }
 
-    .menu-trigger:hover {
-      border-color: var(--glass-border-hover);
+    .menu-fab:hover {
       transform: translateY(-1px);
+      border-color: var(--border-strong);
     }
 
     .menu-dropdown {
       position: absolute;
-      top: 54px;
+      top: 52px;
       right: 0;
-      width: 264px;
+      width: 248px;
       padding: 12px;
-      border-radius: 18px;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-hover);
-      color: var(--text-on-strong);
+      border-radius: 20px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       opacity: 0;
       pointer-events: none;
       transform: translateY(-8px) scale(0.98);
       transform-origin: top right;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
     .menu-dropdown.open {
@@ -225,58 +217,73 @@
       transform: translateY(0) scale(1);
     }
 
-    .menu-section-label {
+    .menu-label {
       font-size: 10px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      opacity: 0.65;
-      padding: 6px 8px 2px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      padding: 4px 8px 2px;
     }
 
-    .mood-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 4px;
+    .menu-theme-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
     }
 
-    .mood-pill {
-      padding: 6px 4px;
-      border-radius: 10px;
-      border: 1px solid var(--glass-border);
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
       background: transparent;
-      color: inherit;
-      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .mood-pill.active {
+    .theme-btn.active {
       background: var(--accent);
       color: var(--accent-text);
-      border-color: var(--accent);
-      font-weight: 600;
     }
 
-    .menu-divider {
-      height: 1px;
-      background: var(--glass-border);
-      margin: 4px 6px;
+    .theme-btn svg {
+      width: 15px;
+      height: 15px;
     }
 
     .menu-item {
       width: 100%;
       padding: 9px 10px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: none;
       background: transparent;
-      color: inherit;
+      color: var(--text);
       font-size: 13px;
+      font-family: inherit;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       transition: background 0.15s ease;
     }
 
@@ -284,17 +291,38 @@
       background: var(--accent-soft);
     }
 
-    /* Hauptbereich */
+    .menu-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.35;
+    }
+
+    .status-dot.on {
+      background: var(--accent);
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       4. HAUPTBEREICH & GEMEINSAME KOMPONENTEN
+       ===================================================================== */
     .main-stage {
       min-height: 100vh;
-      padding: 36px 28px 60px 92px;
-      max-width: 1280px;
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 40px 28px 64px 88px;
     }
 
     .view {
       display: none;
-      animation: fadeUp 0.28s ease;
+      animation: fadeUp 0.24s ease;
     }
 
     .view.active {
@@ -306,160 +334,237 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* =====================================================================
-       3. MILCHGLAS-BAUSTEINE
-       ===================================================================== */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      box-shadow: var(--shadow-soft);
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       padding: 10px 22px;
       border-radius: 999px;
       border: none;
       background: var(--accent);
       color: var(--accent-text);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.16s ease, opacity 0.16s ease;
+      transition: background 0.16s ease, transform 0.15s ease;
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      opacity: 0.94;
+      background: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
-    .btn-ghost {
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
       color: var(--text);
-      font-size: 13px;
+      font-size: 13.5px;
+      font-weight: 500;
+      font-family: inherit;
       cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      transition: border-color 0.16s ease, transform 0.15s ease, background 0.16s ease;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--glass-border-hover);
-      background: var(--glass-bg-strong);
-      color: var(--text-on-strong);
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
       transform: translateY(-1px);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.42;
+      cursor: default;
+      transform: none;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid var(--glass-border-hover);
+      border: 1px solid var(--border-strong);
     }
 
     .pill-muted {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
       color: var(--text-muted);
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    /* Buch-Icon mit Zahl (1–5) */
+    .book-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 24px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .book-badge svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Simples Personensymbol für den Autor */
+    .author-meta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .author-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .author-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Rundes Kreuzsymbol für Entdecken-Karten */
+    .messianic-cross-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .messianic-cross-btn:hover {
+      transform: scale(1.08);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .messianic-cross-btn svg {
+      width: 14px;
+      height: 14px;
     }
 
     /* =====================================================================
-       4. ANSICHT 1: START (bewusst leer und ruhig)
+       5. STARTSEITE (OHNE ÜBERSCHRIFT & OHNE "PSALM DES AUGENBLICKS")
        ===================================================================== */
-    .start-stage {
-      min-height: calc(100vh - 110px);
+    .home-stage {
+      min-height: calc(100vh - 104px);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 20px;
     }
 
-    .start-card {
-      max-width: 620px;
+    .home-card {
       width: 100%;
-      padding: 46px 36px;
+      max-width: 540px;
+      padding: 52px 42px 44px;
       border-radius: 28px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
-    .start-quote {
-      font-size: clamp(20px, 3vw, 28px);
-      line-height: 1.5;
-      margin-bottom: 20px;
+    .home-quote {
+      font-size: clamp(22px, 2.8vw, 27px);
+      line-height: 1.48;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 24px;
       white-space: pre-line;
     }
 
-    .start-verse-link {
+    .home-verse-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 15px;
+      gap: 8px;
+      padding: 7px 16px;
       border-radius: 999px;
-      border: 1px solid var(--glass-border-hover);
+      border: 1px solid var(--border-strong);
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       margin-bottom: 28px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .start-verse-link:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-soft);
+    .home-verse-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-float);
     }
 
-    .start-verse-link .meta-muted {
-      color: var(--text-muted);
+    .home-verse-pill svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .home-verse-author {
       font-weight: 400;
+      color: var(--text-muted);
     }
 
-    .start-actions {
+    .home-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     /* =====================================================================
-       5. ANSICHT 2: ENTDECKEN (ohne 3D-Tilt, nur dezentes translateY)
+       6. ENTDECKEN, HISTORIE, LESEPLÄNE & STATISTIKEN
        ===================================================================== */
     .view-header {
       margin-bottom: 22px;
     }
 
     .view-title {
-      font-size: clamp(24px, 3vw, 32px);
+      font-size: clamp(26px, 3vw, 34px);
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -481,16 +586,16 @@
     .filter-input, .filter-select {
       padding: 8px 12px;
       border-radius: 12px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--border);
       background: var(--input-bg);
       color: var(--text);
       font-size: 13px;
+      font-family: inherit;
       outline: none;
-      transition: border-color 0.16s ease;
     }
 
     .filter-input {
-      flex: 1 1 220px;
+      flex: 1 1 210px;
     }
 
     .filter-input:focus, .filter-select:focus {
@@ -503,10 +608,10 @@
       gap: 6px;
       padding: 7px 12px;
       border-radius: 12px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--border);
       background: var(--input-bg);
       color: var(--text);
-      font-size: 12px;
+      font-size: 12.5px;
       cursor: pointer;
       user-select: none;
     }
@@ -523,100 +628,159 @@
 
     .psalm-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 18px;
     }
 
     .psalm-card {
-      padding: 18px;
-      border-radius: 18px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-soft);
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 148px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      min-height: 185px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .psalm-card:hover {
       transform: translateY(-2px);
-      border-color: var(--glass-border-hover);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .psalm-card.is-empty {
-      opacity: 0.72;
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
     }
 
     .psalm-card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
     .psalm-num {
       font-size: 20px;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
-    .psalm-book {
-      font-size: 11px;
+    .psalm-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      margin-top: 5px;
-      flex-shrink: 0;
+      margin-top: 6px;
     }
 
     .psalm-excerpt {
-      font-size: 13px;
-      line-height: 1.48;
-      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin: 10px 0 14px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .psalm-excerpt.muted {
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
     .psalm-tags {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
       padding-top: 10px;
-      border-top: 1px solid var(--glass-border);
+      border-top: 1px solid var(--border);
     }
 
-    /* =====================================================================
-       6. ANSICHT 3: STATISTIKEN
-       ===================================================================== */
+    /* Historie */
+    .timeline-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 6px 4px 18px;
+      scroll-snap-type: x proximity;
+    }
+
+    .year-col {
+      flex: 0 0 268px;
+      scroll-snap-align: start;
+      padding: 20px;
+      border-top: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .year-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .year-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .year-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Lesepläne */
+    .plans-empty {
+      padding: 48px 28px;
+      text-align: center;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Statistiken (mit horizontalem Balkendiagramm) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .kpi-card {
-      padding: 20px;
+      padding: 22px;
+      position: relative;
+    }
+
+    .kpi-card.is-messianic {
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .kpi-card.is-messianic:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-card .mm-messianic-crest {
+      top: -15px;
+      right: -15px;
+      width: 38px;
+      height: 38px;
+    }
+
+    .kpi-card .mm-messianic-crest svg {
+      width: 16px;
+      height: 16px;
     }
 
     .kpi-label {
@@ -628,35 +792,14 @@
     }
 
     .kpi-value {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       line-height: 1.1;
     }
 
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .progress-track {
-      height: 8px;
-      border-radius: 99px;
-      background: rgba(128, 128, 128, 0.18);
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: var(--accent);
-      transition: width 0.35s ease;
-    }
-
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
 
@@ -664,145 +807,91 @@
       padding: 22px;
     }
 
-    .stat-card h3 {
-      font-size: 18px;
-      margin-bottom: 14px;
-    }
-
-    .bar-row {
-      margin-bottom: 12px;
-    }
-
-    .bar-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-
-    /* =====================================================================
-       7. ANSICHT 4: LESEPLÄNE
-       ===================================================================== */
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-    }
-
-    .plan-card {
-      padding: 24px;
+    .stat-row {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      gap: 6px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
     }
 
-    .plan-kicker {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
+    .stat-row:last-child {
+      border-bottom: none;
     }
 
-    .plan-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 8px;
-      line-height: 1.55;
-    }
-
-    .plan-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--glass-border);
-    }
-
-    /* =====================================================================
-       8. ANSICHT 5: TIMELINE
-       ===================================================================== */
-    .timeline-track {
-      display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      padding: 10px 4px 24px;
-      scroll-snap-type: x proximity;
-    }
-
-    .epoch-col {
-      flex: 0 0 290px;
-      scroll-snap-align: start;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      border-top: 4px solid var(--accent);
-    }
-
-    .epoch-title {
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .epoch-count {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .epoch-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-
-    .epoch-chip {
-      padding: 5px 10px;
+    .stat-row-btn {
+      width: calc(100% + 16px);
+      margin: 0 -8px;
+      padding: 10px 8px;
+      border: none;
+      border-bottom: 1px solid var(--border);
       border-radius: 10px;
-      border: 1px solid var(--glass-border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 12px;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease;
     }
 
-    .epoch-chip.filled {
-      border-color: var(--glass-border-hover);
-      color: var(--accent);
+    .stat-row-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .stat-row-btn:last-child {
+      border-bottom: none;
+    }
+
+    .stat-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .stat-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .stat-pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 600;
-    }
-
-    .epoch-chip:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     /* =====================================================================
-       9. MODALS: DETAIL, BEARBEITEN, INFO
+       7. SCHWEBENDE MIND-MAP-DETAILANSICHT (OHNE TITELLEISTE & LINIEN)
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: var(--modal-backdrop);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: var(--backdrop);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 20px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease;
     }
 
     .modal-backdrop.open {
@@ -810,26 +899,173 @@
       pointer-events: auto;
     }
 
-    .modal-sheet {
-      width: min(640px, 100%);
+    .mindmap-wrap {
+      width: min(1060px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 30px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.24s ease;
+    }
+
+    .modal-backdrop.open .mindmap-wrap {
+      transform: translateY(0) scale(1);
+    }
+
+    .mindmap-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      grid-template-areas:
+        "situation center themes"
+        "summary   center crossrefs";
+      gap: 24px;
+      align-items: center;
+    }
+
+    .mm-node {
+      padding: 20px 22px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
+      color: var(--text);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mm-node:hover {
+      animation-play-state: paused;
+      border-color: var(--border-strong);
+    }
+
+    .tag-filter-btn {
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .tag-filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .mm-center {
+      grid-area: center;
+      position: relative;
+      padding: 36px 30px;
+      border-radius: 28px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    /* Dicke 3px goldene Umrandung für messianische Psalmen */
+    .mm-center.is-messianic {
+      border: 3px solid var(--accent);
+      box-shadow:
+        0 0 0 1px var(--accent-soft),
+        0 18px 46px rgba(154, 116, 22, 0.22),
+        var(--shadow-card);
+    }
+
+    /* 100% blickdichtes Kreuz-Medaillon in der oberen rechten Ecke */
+    .mm-messianic-crest {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: var(--surface-solid);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(154, 116, 22, 0.25);
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .mm-messianic-crest:hover {
+      transform: scale(1.08);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .mm-messianic-crest svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mm-situation { grid-area: situation; animation: floatA 7.4s ease-in-out infinite; }
+    .mm-themes    { grid-area: themes;    animation: floatB 8.2s ease-in-out infinite 0.4s; }
+    .mm-summary   { grid-area: summary;   animation: floatB 7.8s ease-in-out infinite 0.8s; }
+    .mm-crossrefs { grid-area: crossrefs; animation: floatA 8.6s ease-in-out infinite 0.2s; }
+
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes floatB {
+      0%, 100% { transform: translateY(-5px); }
+      50% { transform: translateY(5px); }
+    }
+
+    .mm-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .verse-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      text-align: left;
+    }
+
+    .mindmap-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
+    }
+
+    /* =====================================================================
+       8. BEARBEITEN-MODUS MODAL
+       ===================================================================== */
+    .edit-sheet {
+      width: min(740px, 100%);
       max-height: 90vh;
       overflow-y: auto;
       padding: 26px;
       border-radius: 24px;
-      background: var(--glass-bg-strong);
-      color: var(--text-on-strong);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-hover);
-      transform: translateY(10px) scale(0.98);
-      transition: transform 0.2s ease;
-    }
-
-    .modal-backdrop.open .modal-sheet {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-sheet.wide {
-      width: min(860px, 100%);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      color: var(--text);
     }
 
     .modal-top {
@@ -838,14 +1074,15 @@
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
     }
 
     .close-btn {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--border);
       background: transparent;
       color: inherit;
       cursor: pointer;
@@ -854,82 +1091,6 @@
 
     .close-btn:hover {
       background: var(--accent-soft);
-    }
-
-    .modal-body {
-      padding: 18px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .verse-box {
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: var(--accent-soft);
-      border: 1px solid var(--glass-border-hover);
-    }
-
-    .verse-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .modal-footer {
-      padding-top: 14px;
-      border-top: 1px solid var(--glass-border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    /* Zweispaltiger Bearbeiten-Dialog */
-    .editor-layout {
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      gap: 18px;
-      padding-top: 16px;
-    }
-
-    .editor-list {
-      max-height: 500px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-right: 4px;
-    }
-
-    .editor-list-btn {
-      width: 100%;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: inherit;
-      font-size: 13px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .editor-list-btn:hover {
-      background: var(--accent-soft);
-    }
-
-    .editor-list-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--glass-border-hover);
-      color: var(--accent);
-      font-weight: 600;
     }
 
     .form-grid {
@@ -951,25 +1112,25 @@
     .form-field label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      opacity: 0.72;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
     }
 
     .form-input, .form-select, .form-textarea {
       width: 100%;
       padding: 9px 12px;
       border-radius: 12px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--border);
       background: var(--input-bg);
       color: var(--text);
-      font-size: 13px;
+      font-size: 13.5px;
       font-family: inherit;
       outline: none;
     }
 
     .form-textarea {
       resize: vertical;
-      min-height: 96px;
+      min-height: 82px;
       line-height: 1.5;
     }
 
@@ -977,21 +1138,32 @@
       border-color: var(--accent);
     }
 
+    .modal-footer {
+      padding-top: 16px;
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(18px);
+      transform: translateX(-50%) translateY(16px);
       padding: 10px 20px;
       border-radius: 999px;
-      background: var(--glass-bg-strong);
-      color: var(--text-on-strong);
+      background: var(--surface-solid);
+      color: var(--text);
       border: 1px solid var(--accent);
       font-size: 13px;
-      box-shadow: var(--shadow-hover);
+      box-shadow: var(--shadow-card);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 120;
     }
 
@@ -1000,41 +1172,39 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* =====================================================================
-       10. RESPONSIVE (Mobilgeräte: Bottom-Bar statt linker Leiste)
-       ===================================================================== */
-    @media (max-width: 760px) {
-      .icon-rail {
-        top: auto;
-        bottom: 12px;
+    @media (max-width: 960px) {
+      .mindmap-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "center"
+          "situation"
+          "themes"
+          "summary"
+          "crossrefs";
+        gap: 16px;
+      }
+      .mm-situation, .mm-themes, .mm-summary, .mm-crossrefs {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .side-rail {
         left: 50%;
+        top: auto;
+        bottom: 16px;
         transform: translateX(-50%);
         flex-direction: row;
-        padding: 6px 10px;
-        border-radius: 20px;
+        border-radius: 999px;
       }
       .rail-btn::after {
         display: none;
       }
       .main-stage {
-        padding: 72px 16px 96px 16px;
+        padding: 28px 16px 92px;
       }
-      .start-card {
-        padding: 32px 22px;
-      }
-      .editor-layout {
-        grid-template-columns: 1fr;
-      }
-      .editor-list {
-        max-height: 160px;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-      }
-      .editor-list-btn {
-        width: auto;
-        white-space: nowrap;
+      .home-card {
+        padding: 38px 24px 34px;
       }
       .form-grid {
         grid-template-columns: 1fr;
@@ -1044,44 +1214,42 @@
 </head>
 <body>
 
-  <!-- Linke vertikale Icon-Leiste (auf Mobilgeräten Bottom-Bar) -->
-  <nav class="icon-rail" aria-label="Hauptnavigation">
-    <button class="rail-btn active" type="button" data-view="start" data-label="Start" title="Start">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+  <!-- Schwebende linke Icon-Leiste -->
+  <nav class="side-rail" aria-label="Navigation">
+    <button class="rail-btn active" type="button" data-view="home" data-tooltip="Start" aria-label="Start">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5l1.9 5.1L19 12l-5.1 1.9L12 19l-1.9-5.1L5 12l5.1-1.9L12 5z"/>
       </svg>
     </button>
-    <button class="rail-btn" type="button" data-view="discover" data-label="Entdecken" title="Entdecken">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <button class="rail-btn" type="button" data-view="discover" data-tooltip="Entdecken" aria-label="Entdecken">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
-        <polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>
+        <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
       </svg>
     </button>
-    <button class="rail-btn" type="button" data-view="stats" data-label="Statistiken" title="Statistiken">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="6" y1="20" x2="6" y2="14"/>
-        <line x1="12" y1="20" x2="12" y2="6"/>
-        <line x1="18" y1="20" x2="18" y2="11"/>
+    <button class="rail-btn" type="button" data-view="stats" data-tooltip="Statistiken" aria-label="Statistiken">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 19v-7M12 19V5M18 19v-10"/>
       </svg>
     </button>
-    <button class="rail-btn" type="button" data-view="plans" data-label="Lesepläne" title="Lesepläne">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    <button class="rail-btn" type="button" data-view="plans" data-tooltip="Lesepläne" aria-label="Lesepläne">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 4a2 2 0 0 1 2-2h11v18H7a2 2 0 0 0-2 2V4z"/>
+        <path d="M5 18a2 2 0 0 1 2-2h11"/>
       </svg>
     </button>
-    <button class="rail-btn" type="button" data-view="timeline" data-label="Timeline" title="Timeline">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <button class="rail-btn" type="button" data-view="history" data-tooltip="Historie" aria-label="Historie">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <polyline points="12 7 12 12 15.5 14"/>
       </svg>
     </button>
   </nav>
 
-  <!-- Menü oben rechts -->
-  <div class="top-menu-wrap">
-    <button class="menu-trigger" type="button" id="menuToggleBtn" aria-label="Menü öffnen">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+  <!-- Schwebender Menü-Button oben rechts -->
+  <div class="menu-anchor">
+    <button class="menu-fab" type="button" id="menuToggleBtn" aria-label="Menü öffnen">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <line x1="4" y1="7" x2="20" y2="7"/>
         <line x1="4" y1="12" x2="20" y2="12"/>
         <line x1="4" y1="17" x2="20" y2="17"/>
@@ -1089,182 +1257,93 @@
     </button>
 
     <div class="menu-dropdown" id="menuDropdown">
-      <div class="menu-section-label">Stimmung</div>
-      <div class="mood-switcher">
-        <button class="mood-pill active" type="button" data-mood-btn="day">Tag</button>
-        <button class="mood-pill" type="button" data-mood-btn="evening">Abend</button>
-        <button class="mood-pill" type="button" data-mood-btn="night">Nacht</button>
+      <div class="menu-label">Darstellung</div>
+      <div class="menu-theme-row">
+        <span style="font-size:13px;">Modus</span>
+        <div class="theme-pill" role="group" aria-label="Light- oder Dark-Mode">
+          <button class="theme-btn active" type="button" data-theme-btn="light" title="Light-Mode" aria-label="Light-Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+          <button class="theme-btn" type="button" data-theme-btn="dark" title="Dark-Mode" aria-label="Dark-Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <div class="menu-divider"></div>
-      <div class="menu-section-label">Pflege &amp; Daten</div>
-      <button class="menu-item" type="button" id="openEditorMenuBtn">✎ Bearbeiten-Modus</button>
-      <button class="menu-item" type="button" id="exportJsonMenuBtn">↓ psalmen.json exportieren</button>
+      <div class="menu-label">Daten &amp; Pflege</div>
+      <button class="menu-item" type="button" id="toggleEditModeBtn">
+        <span class="menu-item-left"><span>✎</span><span>Bearbeiten-Modus</span></span>
+        <span class="status-dot" id="editModeDot"></span>
+      </button>
+      <button class="menu-item" type="button" id="openEditorBtn">
+        <span class="menu-item-left"><span>＋</span><span>Psalm bearbeiten / neu</span></span>
+      </button>
+      <button class="menu-item" type="button" id="exportJsonBtn">
+        <span class="menu-item-left"><span>↓</span><span>Export (psalmen.json)</span></span>
+      </button>
       <label class="menu-item" style="cursor:pointer;">
-        ↑ psalmen.json importieren
+        <span class="menu-item-left"><span>↑</span><span>Daten importieren</span></span>
         <input type="file" accept=".json" id="importJsonInput" hidden />
       </label>
-
-      <div class="menu-divider"></div>
-      <button class="menu-item" type="button" id="openInfoMenuBtn">ⓘ Info zur Seite</button>
     </div>
   </div>
 
-  <!-- Hauptbereich -->
+  <!-- Hauptbereich (ohne Top-Header-Leiste) -->
   <main class="main-stage">
-    <section id="view-start" class="view active"></section>
+    <section id="view-home" class="view active"></section>
     <section id="view-discover" class="view"></section>
     <section id="view-stats" class="view"></section>
     <section id="view-plans" class="view"></section>
-    <section id="view-timeline" class="view"></section>
+    <section id="view-history" class="view"></section>
   </main>
 
-  <!-- Detail-Modal -->
+  <!-- Schwebende Mind-Map-Detailansicht -->
   <div class="modal-backdrop" id="detailModal">
-    <div class="modal-sheet" id="detailSheet"></div>
+    <div class="mindmap-wrap" id="detailSheet"></div>
   </div>
 
-  <!-- Bearbeiten-Modal -->
+  <!-- Bearbeiten-Modus Modal -->
   <div class="modal-backdrop" id="editModal">
-    <div class="modal-sheet wide" id="editSheet"></div>
+    <div class="edit-sheet" id="editSheet"></div>
   </div>
 
-  <!-- Info-Modal -->
-  <div class="modal-backdrop" id="infoModal">
-    <div class="modal-sheet">
-      <div class="modal-top">
-        <div>
-          <h2 class="serif" style="font-size:24px;">Info zur Seite</h2>
-          <p style="font-size:12px;opacity:0.7;">Psalmen-Studium – Minimal</p>
-        </div>
-        <button class="close-btn" type="button" data-close-modal="infoModal">✕</button>
-      </div>
-      <div class="modal-body" style="font-size:14px;line-height:1.65;">
-        <p>Dieses Portal ist ein ruhiger Ort, um das eigene Studium der 150 Psalmen zu ordnen, Zusammenfassungen festzuhalten und mit anderen zu teilen.</p>
-        <p><strong>Pflege ohne Programmieren:</strong> Öffne oben rechts den <em>Bearbeiten-Modus</em>, wähle links einen Psalm aus und speichere deine Notizen. Über <em>psalmen.json exportieren</em> lädst du deinen aktuellen Stand herunter.</p>
-        <p><strong>Teilen per Link:</strong> Lege diese HTML-Datei zusammen mit deiner <code>psalmen.json</code> auf deinen Webhost. Besucher sehen sofort alles – ohne Download und ohne Konto.</p>
-      </div>
-      <div class="modal-footer">
-        <span></span>
-        <button class="btn-primary" type="button" data-close-modal="infoModal">Verstanden</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
+  <!-- Toast-Meldung -->
   <div class="toast" id="toast"></div>
 
   <script>
     /* =====================================================================
-       1. KONSTANTEN & DATENMODELL
+       1. KONSTANTEN & HILFSFUNKTIONEN
        ===================================================================== */
     const STORAGE_KEY = "psalmen_studium_minimal_v2";
-    const MOOD_STORAGE_KEY = "psalmen_studium_minimal_mood";
+    const THEME_KEY = "psalmen_studium_theme_minimal_v1";
+    const OBERTHEMEN = ["Lob", "Klage", "Vertrauen", "Frieden", "Weisheit", "Buße"];
 
-    const EPOCHS = [
-      "Mose/Frühzeit",
-      "Königszeit",
-      "Exil",
-      "Nachexilisch",
-      "Offen/Unbekannt"
-    ];
-
-    const MOODS = ["Lob", "Klage", "Vertrauen", "Frieden", "Weisheit", "Buße"];
-    const BOOK_ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V" };
-
-    const READING_PLANS = [
-      {
-        id: "klage-vertrauen",
-        kicker: "Einstieg · 3 Psalmen",
-        title: "Klage & Vertrauen",
-        desc: "Vom Nachdenken über unsere Vergänglichkeit bis hin zu tiefem Vertrauen in Gottes Nähe.",
-        psalms: [90, 23, 1]
-      },
-      {
-        id: "lob-dank",
-        kicker: "Vertiefung · 2 Psalmen",
-        title: "Lob & Dank",
-        desc: "Ein ruhiger Einstieg in dankbares Erinnern und Standhaftigkeit vor Gott.",
-        psalms: [23, 1]
-      }
-    ];
-
-    function getBookNumber(num) {
-      if (num <= 41) return 1;
-      if (num <= 72) return 2;
-      if (num <= 89) return 3;
-      if (num <= 106) return 4;
-      return 5;
-    }
-
-    function createDemoData() {
-      const demo = {
-        1: {
-          author: "Unbekannt",
-          book: 1,
-          epoch: "Nachexilisch",
-          mood: "Weisheit",
-          themes: ["Zwei Wege", "Gottes Wort", "Beständigkeit"],
-          messianic: false,
-          versangabe: "3",
-          schluesselvers: "Wie ein Baum, gepflanzt an Wasserbächen,\nder seine Frucht bringt zu seiner Zeit.",
-          summary: "Stellt zwei Lebenswege gegenüber: Wer seine Freude am Wort Gottes hat, gleicht einem fruchtbaren Baum. Der Psalm dient als stilles Tor für den gesamten Psalter.",
-          crossrefs: [23, 90]
-        },
-        23: {
-          author: "David",
-          book: 1,
-          epoch: "Königszeit",
-          mood: "Frieden",
-          themes: ["Vertrauen", "Hirtenbild", "Führung"],
-          messianic: true,
-          versangabe: "1–2",
-          schluesselvers: "Der HERR ist mein Hirte;\nmir wird nichts mangeln.",
-          summary: "Ein persönliches Bekenntnis von Geborgenheit. Gott wird als fürsorglicher Hirte und Gastgeber beschrieben, der auch im dunklen Tal Gegenwart und Orientierung schenkt.",
-          crossrefs: [1, 90]
-        },
-        90: {
-          author: "Mose",
-          book: 4,
-          epoch: "Mose/Frühzeit",
-          mood: "Klage",
-          themes: ["Vergänglichkeit", "Ewigkeit", "Weisheit"],
-          messianic: false,
-          versangabe: "12",
-          schluesselvers: "Lehre uns bedenken, dass wir sterben müssen,\nauf dass wir klug werden.",
-          summary: "Das älteste überlieferte Gebet im Psalter. Es stellt die Kürze unseres Lebens neben die Ewigkeit Gottes und bittet darum, unsere Tage weise zu zählen.",
-          crossrefs: [1, 23]
-        }
+    function normalizePsalm(raw) {
+      const num = Number(raw.number);
+      const epoch = (raw.epoch || "").trim();
+      const year = raw.year || (epoch && epoch !== "Offen/Unbekannt" ? epoch : "");
+      const versangabe = (raw.versangabe || "").trim();
+      const keyVerseRef = raw.keyVerseRef || (versangabe ? `Psalm ${num},${versangabe}` : "");
+      return {
+        number: num,
+        title: (raw.title || "").trim(),
+        book: Number(raw.book) || 1,
+        author: (raw.author || "").trim(),
+        year,
+        theme: (raw.theme || raw.mood || "").trim(),
+        tags: Array.isArray(raw.tags) ? raw.tags : (Array.isArray(raw.themes) ? raw.themes : []),
+        messianic: Boolean(raw.messianic),
+        keyVerse: raw.keyVerse || raw.schluesselvers || "",
+        keyVerseRef,
+        situation: raw.situation || "",
+        summary: raw.summary || "",
+        crossRefs: Array.isArray(raw.crossRefs) ? raw.crossRefs : (Array.isArray(raw.crossrefs) ? raw.crossrefs : [])
       };
-
-      return Array.from({ length: 150 }, (_, idx) => {
-        const number = idx + 1;
-        const d = demo[number];
-        return {
-          number,
-          book: d ? d.book : getBookNumber(number),
-          author: d ? d.author : "",
-          themes: d ? [...d.themes] : [],
-          mood: d ? d.mood : "",
-          messianic: d ? d.messianic : false,
-          epoch: d ? d.epoch : "Offen/Unbekannt",
-          schluesselvers: d ? d.schluesselvers : "",
-          versangabe: d ? d.versangabe : "",
-          summary: d ? d.summary : "",
-          crossrefs: d ? [...d.crossrefs] : []
-        };
-      });
-    }
-
-    function formatVerseRef(p) {
-      const raw = (p.versangabe || "").trim();
-      if (!raw) return `Psalm ${p.number}`;
-      if (/^ps(alm)?\.?\s/i.test(raw)) return raw;
-      return `Psalm ${p.number},${raw}`;
-    }
-
-    function isFilled(p) {
-      return Boolean(p.summary && p.summary.trim().length > 0);
     }
 
     function escapeHtml(str) {
@@ -1273,126 +1352,2677 @@
       }[m]));
     }
 
+    function renderBookBadge(bookNum) {
+      const b = [1, 2, 3, 4, 5].includes(Number(bookNum)) ? Number(bookNum) : 1;
+      return `
+        <span class="book-badge" title="Buch ${b}" aria-label="Buch ${b}">
+          <svg viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M4.5 3.5A2.5 2.5 0 0 1 7 1h12.5v22H7a2.5 2.5 0 0 0-2.5 2.5V3.5Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M4.5 21.5A2.5 2.5 0 0 1 7 19h12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <text x="12.6" y="13.8" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">${b}</text>
+          </svg>
+        </span>
+      `;
+    }
+
+    /* Simples Personensymbol: runder Kreis als Kopf + angedeuteter Oberkörper */
+    function renderAuthorIcon() {
+      return `
+        <span class="author-icon" title="Autor" aria-label="Autor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/>
+          </svg>
+        </span>
+      `;
+    }
+
+    function renderMessianicCross() {
+      return `
+        <button type="button" class="messianic-cross-btn" data-filter-messianic="true" title="Messianische Psalmen anzeigen" aria-label="Messianische Psalmen anzeigen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 3v18M6 9h12"/>
+          </svg>
+        </button>
+      `;
+    }
+
     /* =====================================================================
-       2. APP-STATE & PERSISTENZ
+       2. BEISPIELDATEN
+       ===================================================================== */
+    const DEMO_PSALMS = [
+      {
+        "number": 1,
+        "book": 1,
+        "author": "Unbekannt",
+        "themes": [
+          "Zwei Wege",
+          "Gottes Wort",
+          "Beständigkeit"
+        ],
+        "mood": "Weisheit",
+        "messianic": false,
+        "epoch": "Nachexilisch",
+        "schluesselvers": "Wie ein Baum, gepflanzt an Wasserbächen,\nder seine Frucht bringt zu seiner Zeit.",
+        "versangabe": "3",
+        "summary": "Stellt zwei Lebenswege gegenüber: Wer seine Freude am Wort Gottes hat, gleicht einem fruchtbaren Baum. Der Psalm dient als stilles Tor für den gesamten Psalter.",
+        "crossrefs": [
+          23,
+          90
+        ]
+      },
+      {
+        "number": 2,
+        "book": 1,
+        "author": "",
+        "themes": [
+          "Messianisch"
+        ],
+        "mood": "",
+        "messianic": true,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "Ein Bündnis gegen Gott mündet unweigerlich in Zerstörung. Dieser Psalm spielt prophetisch auf das Ende der Drangsalszeit und die darauffolgende Herrschaft Christi im Tausendjährigen Reich an",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 3,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm",
+          "Absalom"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David muss vor seinem eigenen Sohn Absalom fliehen und schreibt diesen Klagepsalm. Trotz Klage klingt Davids Gottvertrauen ganz deutlich durch.\n\"Bei dem HERRN ist die Rettung\" (V.9)",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 4,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm",
+          "Absalom"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David muss vor seinem eigenen Sohn Absalom fliehen und schreibt diesen weiteren Klagepsalm. Er spricht die Torheit seiner Widersacher direkt an und freut sich, dass er bei seinem Gott sicher wohnen kann",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 5,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David beschreibt in diesem Klagepsalm, wie der gesetzlose nicht vor Gott bestehen kann. Die Gerechten aber werden \"ewig jubeln\"",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 6,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Bußpsalm"
+        ],
+        "mood": "Buße",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David schreibt diesen Bußpsalm und ist mit seiner menschlichen Weisheit am Ende. Trotz des tiefen Tales findet er in Gott neue Kraft, denn \"Der HERR hat mein Flehen gehört, der HERR nimmt mein Gebet an!\"",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 7,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David klagt in diesem Klagepsalm über die Ungerechtigkeit, die ihm widerfährt und beteuert vor Gott seine Unschuld. Trotzdem will er die Gerechtigkeit Gottes, des Höchsten lobsingen",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 8,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Lobpsalm",
+          "Messianisch"
+        ],
+        "mood": "Lob",
+        "messianic": true,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David preist in diesem Lobpsalm die Größe Gottes und stellt diese zum Verhältnis zum Menschen. \"Was ist der Mensch\"",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 9,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm",
+          "Akrostichon"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David klagt in diesem Klagepsalm darüber, dass der Gottlose in seiner Gesetzlosigkeit lebt. Dieser wird aber nicht bestehen können, weil Gott sich den Elenden zuwendet und den Gottlosen richten wird. Der Psalm ist in der Form eines Akrostichons verfasst",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 10,
+        "book": 1,
+        "author": "",
+        "themes": [
+          "Akrostichon"
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "In diesem Akrostichon beschreibt der Dichter den Gottlosen mit ungefähr 12 negativen Eigenschaften. Dieser Gottlose wird nicht vor Gott bestehen, weil der HERR für immer und ewig König ist",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 11,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Lobpsalm"
+        ],
+        "mood": "Lob",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "In diesem Lobpsalm preist David Gott dafür, dass er \"die Gerechtigkeit liebt\". \"die Aufrichtigen werden sein Angesicht schauen\"",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 12,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David beklagt in diesem Klagepsalm, dass die Treuen verschwunden sind, es gibt nur noch Lüge und Schmeichelei. Aber \"die Worte des HERRN sind reine Worte, in irdenem Tiegel geschmolzenes Silber, siebenmal geläutert\"",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 13,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David ist erschöpft und müde von den Anfechtungen, die er erdulden muss. In diesem Klagepsalm bringt er diese Verzweiflung vor Gott und findet Gnade und Zuversicht",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 14,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "Der Narr spricht: \"Es gibt keinen Gott\". David beklagt in diesem Klagepsalm die Gottlosigkeit der Gesetzlosen wendet dann aber den hoffnungsvollen Blick auf Gott, \"weil Gott bei dem Geschlecht der Gerechten ist!\"",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 15,
+        "book": 1,
+        "author": "David",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David gibt in fünf Versen 10 Voraussetzungen für Kinder Gottes. \"Wer dies tut, wird ewiglich nicht wanken.\"",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 16,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Lobpsalm",
+          "Messianisch"
+        ],
+        "mood": "Lob",
+        "messianic": true,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David lobt in diesem Lobpsalm Gott als den einzig wahren Gott, dem man völlig vertrauen kann. Wenn man zu den Heiligen gehört, wird die Seele nicht dem Totenreich preisgegeben werden",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 17,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David bringt in diesem Klagepsalm seine Notlage vor Gott, weil er sich vor seinen Todfeinden fürchtet. Trotzdem ist David zuversichtlich auf seine Begegnung mit seinem Gott",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 18,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Lobpsalm"
+        ],
+        "mood": "Lob",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David schreibt einen Lobpsalm als Vermächtnis, nachdem Gott ihn von allen seinen Feinden errettet hat",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 19,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Lobpsalm"
+        ],
+        "mood": "Lob",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David lobt in diesem Lobpsalm Gott für seine Schöpfung und sein Wort. Dieses perfekte Wort gibt ihm die Pflicht und Motivation ganz nach Gottes Willen zu leben",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 20,
+        "book": 1,
+        "author": "David",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David verfasst diesen Psalm, in dem das Volk Fürbitte für den König vor Gott bringt. Wer auf der Seite Gottes steht, steht immer auf der Siegerseite",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 21,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Lobpsalm"
+        ],
+        "mood": "Lob",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "In diesem Lobpsalm verherrlicht David und das Volk Gott für seinen Beistand und seinen Segen, wenn man Ihm vertraut",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 22,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm",
+          "Messianisch"
+        ],
+        "mood": "Klage",
+        "messianic": true,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David schreibt einen Klagepsalm, der prophetisch auf das Leiden des Messias hinweist. Auf diesen Psalm wird sich auch in den Evangelien bei der Kreuzigung bezogen",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 23,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Vertrauen",
+          "Hirtenbild",
+          "Führung"
+        ],
+        "mood": "Frieden",
+        "messianic": true,
+        "epoch": "Königszeit",
+        "schluesselvers": "Der HERR ist mein Hirte;\nmir wird nichts mangeln.",
+        "versangabe": "1–2",
+        "summary": "Ein persönliches Bekenntnis von Geborgenheit. Gott wird als fürsorglicher Hirte und Gastgeber beschrieben, der auch im dunklen Tal Gegenwart und Orientierung schenkt.",
+        "crossrefs": [
+          1,
+          90
+        ]
+      },
+      {
+        "number": 24,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Messianisch"
+        ],
+        "mood": "",
+        "messianic": true,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David spricht in diesem Psalm prophetisch über das zweite Kommen von Jesus, wenn Er als \"König der Herrlichkeit\" nach der Drangsal das Zepter ergreift und im Tausendjährigen Reich herrschen wird",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 25,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm",
+          "Akrostichon"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "In diesem Klagepsalm in der Form eines Akrostichons klagt David über seine Umstände, aber vor allem über seine Sündenlast. Trotzdem besingt er das Wesen Gottes und vertraut auf ihn",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 26,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David vergleicht sich selbst in diesem Klagepsalm mit seinem gottlosen Umfeld und bittet Gott seine Lauterkeit anzusehen und ihn zu begnadigen",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 27,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm",
+          "Jesus"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "In diesem Klagepsalm beschreibt David, wie er mit Gott in tiefen Leiden spricht in seiner Gegenwart Trost findet. Der Psalm weist gedankliche Parallelen zum Gerichtsprozess von Jesus auf",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 28,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David schreibt diesen Klagepsalm, in dem er über die Gottlosigkeit seiner Widersacher klagt. Aber Gott ist sein Fels und seine rettende Festung",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 29,
+        "book": 1,
+        "author": "David",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "In diesem Psalm wird von David die Herrlichkeit des HERRN besungen. Wenn man sich seiner Größe bewusst wird kann man nur eines antworten: \"Herrlichkeit\" (V.9)",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 30,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Lobpsalm"
+        ],
+        "mood": "Lob",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David preist in diesem Lobpsalm Gott für die Heilung von einer Krankheit. Durch alle Lebenssituationen soll Gott verherrlicht werden",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 31,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "In diesem Klagepsalm bringt David tiefes Gottvertrauen zum Ausdruck, obwohl er durch sehr schweres Leid geht. Seine Zeit und sein Geist sind Gott völlig anbefohlen",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 32,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Vertrauen",
+          "Buße",
+          "Bekehrung"
+        ],
+        "mood": "Buße",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "Vers\nUmbruch \n„Hübsch oder nicht so?“\nFlop",
+        "versangabe": "5",
+        "summary": "David jubelt in diesem Bußpsalm über seinen Rettungsjubel, als Gott ihm seine Schuld völlig vergeben hat. Sie ist zugedeckt. Die Gerechten werden mit Gnade umgeben",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 33,
+        "book": 1,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "Gott wird in diesem Psalm besungen und verherrlicht. Sein Wort hat alles geschaffen und seine Augen schauen auf sein Werk uns seine Kinder",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 34,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Lobpsalm",
+          "Akrostichon"
+        ],
+        "mood": "Lob",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David schreibt diesen Lobpsalm in Form eines Akrostichons und lobt Gott dafür, dass er ihm immer beisteht obwohl er sich an einem Tiefpunkt in seinem Leben befindet",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 35,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Fluchpsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David ruft Gott in diesem Fluchpsalm auf Gerechtigkeit walten zu lassen und die ehemaligen Freunde, die zu Verrätern geworden sind, zu strafen",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 36,
+        "book": 1,
+        "author": "David",
+        "themes": [
+          "Klagepsalm"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David beschreibt in diesem Klagepsalm die Tiefen der Bosheit der Gottlosen. Dann wechselt er aber die Blickrichtung und schaut auf Gottes Gerechtigkeit und Gnade",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 37,
+        "book": 1,
+        "author": "David",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Königszeit",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "David stellt das Schicksal des Gottlosen und das des Gerechten gegenüber. Es wird deutlich, dass der Gerechte zwar in diesem Leben Grund haben könnte neidisch auf den Gottlosen zu werden, aber im Blick auf das Ende werden alle Dinge dieser Welt wertlos",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 38,
+        "book": 1,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "Buße",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 39,
+        "book": 1,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 40,
+        "book": 1,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 41,
+        "book": 1,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 42,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 43,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 44,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 45,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 46,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 47,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 48,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 49,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 50,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 51,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "Buße",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 52,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 53,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 54,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 55,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 56,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 57,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 58,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 59,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 60,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 61,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 62,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 63,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 64,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 65,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 66,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 67,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 68,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 69,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 70,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 71,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 72,
+        "book": 2,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 73,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 74,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 75,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 76,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 77,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 78,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 79,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 80,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 81,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 82,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 83,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 84,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 85,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 86,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 87,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 88,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 89,
+        "book": 3,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 90,
+        "book": 4,
+        "author": "Mose",
+        "themes": [
+          "Vergänglichkeit",
+          "Ewigkeit",
+          "Weisheit"
+        ],
+        "mood": "Klage",
+        "messianic": false,
+        "epoch": "Mose/Frühzeit",
+        "schluesselvers": "Lehre uns bedenken, dass wir sterben müssen,\nauf dass wir klug werden.",
+        "versangabe": "12",
+        "summary": "Das älteste überlieferte Gebet im Psalter. Es stellt die Kürze unseres Lebens neben die Ewigkeit Gottes und bittet darum, unsere Tage weise zu zählen.",
+        "crossrefs": [
+          1,
+          23
+        ]
+      },
+      {
+        "number": 91,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 92,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 93,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 94,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 95,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 96,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 97,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 98,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 99,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 100,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 101,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 102,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "Buße",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 103,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 104,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 105,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 106,
+        "book": 4,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 107,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 108,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 109,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 110,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 111,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 112,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 113,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 114,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 115,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 116,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 117,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 118,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 119,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 120,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "Buße",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 121,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 122,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 123,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 124,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 125,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 126,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 127,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 128,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 129,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 130,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 131,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 132,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 133,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 134,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 135,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 136,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 137,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 138,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 139,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 140,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 141,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 142,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 143,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "Buße",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 144,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 145,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 146,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 147,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 148,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 149,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      },
+      {
+        "number": 150,
+        "book": 5,
+        "author": "",
+        "themes": [
+    
+        ],
+        "mood": "",
+        "messianic": false,
+        "epoch": "Offen/Unbekannt",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
+        "crossrefs": [
+    
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       3. APP-STATE & PERSISTENZ
        ===================================================================== */
     let psalms = [];
-    let currentView = "start";
-    let randomMomentNum = 23;
-    let editSelectedNum = 1;
+    let currentView = "home";
+    let featuredNumber = 23;
+    let editMode = false;
     let filters = {
       search: "",
       book: "",
+      theme: "",
+      tag: "",
       author: "",
-      mood: "",
       onlyMessianic: false
     };
 
-    function normalizeData(arr) {
-      const defaults = createDemoData();
-      if (!Array.isArray(arr)) return defaults;
-      const map = new Map();
-      arr.forEach(item => {
-        if (!item) return;
-        const num = Number(item.number != null ? item.number : item.psalm);
-        if (Number.isInteger(num) && num >= 1 && num <= 150) {
-          map.set(num, item);
-        }
-      });
-
-      return defaults.map(def => {
-        const f = map.get(def.number);
-        if (!f) return def;
-        const bookVal = Number(f.book != null ? f.book : f.buch);
-        const authorVal = f.author != null ? f.author : f.autor;
-        const themesVal = Array.isArray(f.themes) ? f.themes : (Array.isArray(f.themen) ? f.themen : []);
-        const moodVal = f.mood != null ? f.mood : f.stimmung;
-        const messVal = f.messianic != null ? f.messianic : f.messianisch;
-        const epochVal = f.epoch != null ? f.epoch : f.epoche;
-        const summaryVal = f.summary != null ? f.summary : f.zusammenfassung;
-        const refsVal = Array.isArray(f.crossrefs) ? f.crossrefs : (Array.isArray(f.querverweise) ? f.querverweise : []);
-
-        return {
-          number: def.number,
-          book: bookVal >= 1 && bookVal <= 5 ? bookVal : getBookNumber(def.number),
-          author: typeof authorVal === "string" ? authorVal : "",
-          themes: themesVal.map(String).filter(Boolean),
-          mood: typeof moodVal === "string" ? moodVal : "",
-          messianic: Boolean(messVal),
-          epoch: EPOCHS.includes(epochVal) ? epochVal : "Offen/Unbekannt",
-          schluesselvers: typeof f.schluesselvers === "string" ? f.schluesselvers : "",
-          versangabe: typeof f.versangabe === "string" ? f.versangabe : "",
-          summary: typeof summaryVal === "string" ? summaryVal : "",
-          crossrefs: refsVal.map(n => parseInt(n, 10)).filter(n => n >= 1 && n <= 150)
-        };
-      });
-    }
-
-    function saveLocal() {
+    function saveData() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(psalms));
       } catch (_) {}
     }
 
-    async function loadData() {
-      let loaded = false;
-
-      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-        try {
-          const res = await fetch("./psalmen.json", { cache: "no-store" });
-          if (res.ok) {
-            psalms = normalizeData(await res.json());
-            loaded = true;
-          }
-        } catch (_) {}
-      }
-
+    function loadData() {
       try {
-        const localRaw = localStorage.getItem(STORAGE_KEY);
-        if (localRaw) {
-          psalms = normalizeData(JSON.parse(localRaw));
-          loaded = true;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            psalms = parsed.map(normalizePsalm);
+            return;
+          }
         }
       } catch (_) {}
-
-      if (!loaded) {
-        psalms = createDemoData();
-      }
-
-      pickRandomMoment();
-      renderView();
+      psalms = DEMO_PSALMS.map(normalizePsalm);
     }
 
-    function pickRandomMoment() {
-      const filled = psalms.filter(isFilled);
-      if (filled.length === 0) {
-        randomMomentNum = 1;
-        return;
-      }
-      const pick = filled[Math.floor(Math.random() * filled.length)];
-      randomMomentNum = pick.number;
+    function sortedPsalms() {
+      return [...psalms].sort((a, b) => a.number - b.number);
     }
 
-    /* =====================================================================
-       3. TOAST, THEME & NAVIGATION
-       ===================================================================== */
-    let toastTimer = null;
+    function getPsalm(num) {
+      return psalms.find(p => Number(p.number) === Number(num));
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
-      if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    function setMood(mood) {
-      document.documentElement.dataset.mood = mood;
-      document.querySelectorAll("[data-mood-btn]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.moodBtn === mood);
+    function setTheme(theme) {
+      const next = theme === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.themeBtn === next);
       });
       try {
-        localStorage.setItem(MOOD_STORAGE_KEY, mood);
+        localStorage.setItem(THEME_KEY, next);
       } catch (_) {}
     }
 
@@ -1404,76 +4034,86 @@
       document.querySelectorAll(".view").forEach(sec => {
         sec.classList.toggle("active", sec.id === `view-${view}`);
       });
-      renderView();
+      renderCurrentView();
     }
 
-    function renderView() {
-      if (currentView === "start") renderStart();
-      else if (currentView === "discover") renderDiscover();
-      else if (currentView === "stats") renderStats();
-      else if (currentView === "plans") renderPlans();
-      else if (currentView === "timeline") renderTimeline();
+    function openMessianicFilter(event) {
+      if (event) event.stopPropagation();
+      closeModal("detailModal");
+      filters.onlyMessianic = true;
+      switchView("discover");
+    }
+
+    function pickRandomPsalm() {
+      if (!psalms.length) return;
+      const withText = psalms.filter(p => (p.keyVerse || p.summary || "").trim().length > 0);
+      const source = withText.length ? withText : psalms;
+      const pool = source.filter(p => p.number !== featuredNumber);
+      const list = pool.length ? pool : source;
+      featuredNumber = list[Math.floor(Math.random() * list.length)].number;
     }
 
     /* =====================================================================
-       4. ANSICHT 1: START
+       4. VIEWS RENDERN
        ===================================================================== */
-    function renderStart() {
-      const container = document.getElementById("view-start");
-      if (!container) return;
-      const p = psalms[randomMomentNum - 1] || psalms[0];
-      const text = p.schluesselvers || p.summary || "Öffne Entdecken, um dein Psalmen-Studium zu beginnen.";
-      const refLabel = formatVerseRef(p);
-      const authorSuffix = p.author ? ` · ${p.author}` : "";
+    function renderCurrentView() {
+      if (currentView === "home") renderHome();
+      else if (currentView === "discover") renderDiscover();
+      else if (currentView === "stats") renderStats();
+      else if (currentView === "plans") renderPlans();
+      else if (currentView === "history") renderHistory();
+    }
+
+    function renderHome() {
+      const container = document.getElementById("view-home");
+      const p = getPsalm(featuredNumber) || psalms[0];
+      if (!p) return;
 
       container.innerHTML = `
-        <div class="start-stage">
-          <div class="start-card">
-            <p class="start-quote serif">„${escapeHtml(text)}“</p>
+        <div class="home-stage">
+          <div class="home-card">
+            <p class="home-quote serif">„${escapeHtml(p.keyVerse || p.summary)}“</p>
             <div>
-              <button class="start-verse-link" type="button" id="startVerseLinkBtn" title="Psalm ${p.number} öffnen">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <button type="button" class="home-verse-pill" id="homeOpenBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 4a2 2 0 0 1 2-2h11v18H7a2 2 0 0 0-2 2V4z"/>
+                  <path d="M5 18a2 2 0 0 1 2-2h11"/>
                 </svg>
-                <span>${escapeHtml(refLabel)}</span>
-                <span class="meta-muted">${escapeHtml(authorSuffix)}</span>
+                <span>${escapeHtml(p.keyVerseRef || `Psalm ${p.number}`)}</span>
+                <span class="home-verse-author">· ${escapeHtml(p.author || "Unbekannt")}</span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>
-            <div class="start-actions">
-              <button class="btn-ghost" type="button" id="startShuffleBtn">Anderer Vers</button>
-              <button class="btn-primary" type="button" id="startDiscoverBtn">Entdecken</button>
+            <div class="home-actions">
+              <button type="button" class="btn-secondary" id="homeRandomBtn">Anderer Vers</button>
+              <button type="button" class="btn-primary" id="homeDiscoverBtn">Entdecken</button>
             </div>
           </div>
         </div>
       `;
 
-      const verseBtn = document.getElementById("startVerseLinkBtn");
-      const shuffleBtn = document.getElementById("startShuffleBtn");
-      const discoverBtn = document.getElementById("startDiscoverBtn");
-      if (verseBtn) verseBtn.onclick = () => openDetailModal(p.number);
-      if (shuffleBtn) shuffleBtn.onclick = () => { pickRandomMoment(); renderStart(); };
-      if (discoverBtn) discoverBtn.onclick = () => switchView("discover");
+      document.getElementById("homeOpenBtn").onclick = () => openDetailModal(p.number);
+      document.getElementById("homeRandomBtn").onclick = () => {
+        pickRandomPsalm();
+        renderHome();
+      };
+      document.getElementById("homeDiscoverBtn").onclick = () => switchView("discover");
     }
 
-    /* =====================================================================
-       5. ANSICHT 2: ENTDECKEN
-       ===================================================================== */
     function renderDiscover() {
       const container = document.getElementById("view-discover");
-      if (!container) return;
-
-      const authors = [...new Set(psalms.map(p => p.author.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
+      const authors = [...new Set(psalms.map(p => (p.author || "Unbekannt").trim()))].sort((a, b) => a.localeCompare(b, "de"));
+      const allTags = [...new Set(psalms.flatMap(p => p.tags || []))].sort((a, b) => a.localeCompare(b, "de"));
       const q = filters.search.trim().toLowerCase();
 
-      const filtered = psalms.filter(p => {
+      const filtered = sortedPsalms().filter(p => {
         if (filters.book && String(p.book) !== filters.book) return false;
-        if (filters.author && p.author !== filters.author) return false;
-        if (filters.mood && p.mood !== filters.mood) return false;
+        if (filters.theme && p.theme !== filters.theme) return false;
+        if (filters.tag && !(p.tags || []).includes(filters.tag)) return false;
+        if (filters.author && (p.author || "Unbekannt").trim() !== filters.author) return false;
         if (filters.onlyMessianic && !p.messianic) return false;
         if (q) {
-          const hay = `psalm ${p.number} ${p.author} ${p.mood} ${p.themes.join(" ")} ${p.schluesselvers} ${p.versangabe} ${p.summary}`.toLowerCase();
+          const hay = `psalm ${p.number} ${p.title || ""} ${p.author || ""} ${p.year || ""} ${p.theme || ""} ${(p.tags || []).join(" ")} ${p.keyVerse || ""} ${p.summary || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1482,465 +4122,506 @@
       container.innerHTML = `
         <div class="view-header">
           <h1 class="view-title serif">Entdecken</h1>
-          <p class="view-sub">Alle 150 Psalmen zum Stöbern, Filtern und Vertiefen.</p>
+          <p class="view-sub">Durchsuchen und Filtern aller Psalmen</p>
         </div>
 
-        <div class="glass-card filter-bar">
-          <input id="fSearch" class="filter-input" type="search" value="${escapeHtml(filters.search)}" placeholder="Suche nach Nummer, Wort, Thema, Autor…" />
+        <div class="card filter-bar">
+          <input id="fSearch" class="filter-input" type="search" value="${escapeHtml(filters.search)}" placeholder="Suche nach Nummer, Titel, Wort, Autor…" />
           <select id="fBook" class="filter-select">
             <option value="">Alle Bücher</option>
-            <option value="1" ${filters.book === "1" ? "selected" : ""}>Buch I (1–41)</option>
-            <option value="2" ${filters.book === "2" ? "selected" : ""}>Buch II (42–72)</option>
-            <option value="3" ${filters.book === "3" ? "selected" : ""}>Buch III (73–89)</option>
-            <option value="4" ${filters.book === "4" ? "selected" : ""}>Buch IV (90–106)</option>
-            <option value="5" ${filters.book === "5" ? "selected" : ""}>Buch V (107–150)</option>
+            ${[1, 2, 3, 4, 5].map(b => `<option value="${b}" ${filters.book === String(b) ? "selected" : ""}>Buch ${b}</option>`).join("")}
+          </select>
+          <select id="fTheme" class="filter-select">
+            <option value="">Alle Oberthemen</option>
+            ${OBERTHEMEN.map(o => `<option value="${o}" ${filters.theme === o ? "selected" : ""}>${o}</option>`).join("")}
+          </select>
+          <select id="fTag" class="filter-select">
+            <option value="">Alle Themen-Tags</option>
+            ${allTags.map(t => `<option value="${escapeHtml(t)}" ${filters.tag === t ? "selected" : ""}>${escapeHtml(t)}</option>`).join("")}
           </select>
           <select id="fAuthor" class="filter-select">
             <option value="">Alle Autoren</option>
             ${authors.map(a => `<option value="${escapeHtml(a)}" ${filters.author === a ? "selected" : ""}>${escapeHtml(a)}</option>`).join("")}
           </select>
-          <select id="fMood" class="filter-select">
-            <option value="">Alle Stimmungen</option>
-            ${MOODS.map(m => `<option value="${m}" ${filters.mood === m ? "selected" : ""}>${m}</option>`).join("")}
-          </select>
           <label class="toggle-chip">
             <input id="fMessianic" type="checkbox" ${filters.onlyMessianic ? "checked" : ""} />
             Nur Messianisch
           </label>
-          <span class="filter-count">${filtered.length} / 150</span>
+          <span class="filter-count">${filtered.length} von ${psalms.length}</span>
         </div>
 
         <div class="psalm-grid">
-          ${filtered.map(p => {
-            const filled = isFilled(p);
-            return `
-              <article class="psalm-card ${filled ? "" : "is-empty"}" data-open-psalm="${p.number}">
-                <div>
-                  <div class="psalm-card-top">
-                    <div>
-                      <div class="psalm-num serif">Psalm ${p.number}</div>
-                      <div class="psalm-book">Buch ${BOOK_ROMAN[p.book]}${p.author ? ` · ${escapeHtml(p.author)}` : ""}</div>
-                    </div>
-                    ${filled ? `<span class="status-dot" title="Erfasst"></span>` : ""}
-                  </div>
-                  <p class="psalm-excerpt ${filled ? "" : "muted"}">
-                    ${filled ? escapeHtml(p.summary) : "noch offen"}
-                  </p>
-                </div>
-                <div class="psalm-tags">
-                  ${p.mood ? `<span class="pill">${escapeHtml(p.mood)}</span>` : ""}
-                  ${p.messianic ? `<span class="pill-muted">Messianisch</span>` : ""}
-                  ${!p.mood && !p.messianic ? `<span class="pill-muted">Buch ${BOOK_ROMAN[p.book]}</span>` : ""}
-                </div>
-              </article>`;
-          }).join("")}
-        </div>
-      `;
-
-      const fSearch = document.getElementById("fSearch");
-      if (fSearch) {
-        fSearch.addEventListener("input", e => {
-          filters.search = e.target.value;
-          renderDiscover();
-          const next = document.getElementById("fSearch");
-          if (next) {
-            next.focus();
-            next.setSelectionRange(next.value.length, next.value.length);
-          }
-        });
-      }
-      const fBook = document.getElementById("fBook");
-      const fAuthor = document.getElementById("fAuthor");
-      const fMood = document.getElementById("fMood");
-      const fMessianic = document.getElementById("fMessianic");
-      if (fBook) fBook.onchange = e => { filters.book = e.target.value; renderDiscover(); };
-      if (fAuthor) fAuthor.onchange = e => { filters.author = e.target.value; renderDiscover(); };
-      if (fMood) fMood.onchange = e => { filters.mood = e.target.value; renderDiscover(); };
-      if (fMessianic) fMessianic.onchange = e => { filters.onlyMessianic = e.target.checked; renderDiscover(); };
-
-      container.querySelectorAll("[data-open-psalm]").forEach(card => {
-        card.addEventListener("click", () => openDetailModal(Number(card.dataset.openPsalm)));
-      });
-    }
-
-    /* =====================================================================
-       6. ANSICHT 3: STATISTIKEN
-       ===================================================================== */
-    function renderBarBlock(entries, emptyText) {
-      if (!entries.length) {
-        return `<p style="font-size:13px;color:var(--text-muted);font-style:italic;">${emptyText}</p>`;
-      }
-      const max = Math.max(...entries.map(e => e[1]), 1);
-      return entries.map(([label, count]) => `
-        <div class="bar-row">
-          <div class="bar-meta">
-            <span>${escapeHtml(label)}</span>
-            <span style="color:var(--text-muted);">${count}</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${Math.max(5, Math.round((count / max) * 100))}%"></div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderStats() {
-      const container = document.getElementById("view-stats");
-      if (!container) return;
-
-      const filledCount = psalms.filter(isFilled).length;
-      const pct = Math.round((filledCount / 150) * 100);
-      const messCount = psalms.filter(p => p.messianic).length;
-
-      const countBy = getter => {
-        const map = {};
-        psalms.forEach(p => {
-          getter(p).forEach(v => { if (v) map[v] = (map[v] || 0) + 1; });
-        });
-        return Object.entries(map).sort((a, b) => b[1] - a[1]);
-      };
-
-      const books = [1, 2, 3, 4, 5].map(b => [
-        `Buch ${BOOK_ROMAN[b]}`,
-        psalms.filter(p => p.book === b && isFilled(p)).length
-      ]);
-      const authors = countBy(p => p.author.trim() ? [p.author.trim()] : []);
-      const moods = countBy(p => p.mood ? [p.mood] : []);
-
-      container.innerHTML = `
-        <div class="view-header">
-          <h1 class="view-title serif">Statistiken</h1>
-          <p class="view-sub">Live-Auswertung aus deinen aktuell erfassten Psalmen.</p>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="glass-card kpi-card">
-            <div class="kpi-label">Fortschritt</div>
-            <div class="kpi-value serif">${filledCount} <span style="font-size:16px;font-weight:400;color:var(--text-muted);">/ 150</span></div>
-            <div class="progress-track"><div class="progress-fill" style="width:${Math.max(2, pct)}%"></div></div>
-            <div class="kpi-sub">${pct}% erfasst</div>
-          </div>
-          <div class="glass-card kpi-card">
-            <div class="kpi-label">Messianisch</div>
-            <div class="kpi-value serif" style="color:var(--accent);">${messCount}</div>
-            <div class="kpi-sub">Markierte Psalmen</div>
-          </div>
-          <div class="glass-card kpi-card">
-            <div class="kpi-label">Autoren</div>
-            <div class="kpi-value serif">${authors.length}</div>
-            <div class="kpi-sub">${authors.length ? `Häufigster: ${escapeHtml(authors[0][0])}` : "Noch offen"}</div>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="glass-card stat-card">
-            <h3 class="serif">Erfasst nach Buch</h3>
-            ${renderBarBlock(books, "Noch keine Daten.")}
-          </div>
-          <div class="glass-card stat-card">
-            <h3 class="serif">Autoren</h3>
-            ${renderBarBlock(authors, "Noch keine Autoren eingetragen.")}
-          </div>
-          <div class="glass-card stat-card">
-            <h3 class="serif">Stimmungen</h3>
-            ${renderBarBlock(moods, "Noch keine Stimmungen ausgewählt.")}
-          </div>
-        </div>
-      `;
-    }
-
-    /* =====================================================================
-       7. ANSICHT 4: LESEPLÄNE
-       ===================================================================== */
-    function renderPlans() {
-      const container = document.getElementById("view-plans");
-      if (!container) return;
-
-      container.innerHTML = `
-        <div class="view-header">
-          <h1 class="view-title serif">Lesepläne</h1>
-          <p class="view-sub">Vorgefertigte Pfade mit direktem Sprung in das Detail-Blatt.</p>
-        </div>
-
-        <div class="plans-grid">
-          ${READING_PLANS.map(plan => `
-            <article class="glass-card plan-card">
+          ${filtered.map(p => `
+            <article class="psalm-card" data-open-psalm="${p.number}">
               <div>
-                <div class="plan-kicker">${escapeHtml(plan.kicker)}</div>
-                <h2 class="serif" style="font-size:22px;">${escapeHtml(plan.title)}</h2>
-                <p class="plan-desc">${escapeHtml(plan.desc)}</p>
+                <div class="psalm-card-top">
+                  <div>
+                    <div class="psalm-num serif">Psalm ${p.number}</div>
+                    <div class="psalm-meta">
+                      ${renderBookBadge(p.book)}
+                      ${renderAuthorIcon()}
+                      <span>${escapeHtml(p.author || "Unbekannt")}</span>
+                      ${p.year ? `<span>· ${escapeHtml(p.year)}</span>` : ""}
+                    </div>
+                  </div>
+                  ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+                </div>
+                <p class="psalm-excerpt">${escapeHtml(p.summary || p.keyVerse || "Noch keine Beschreibung.")}</p>
               </div>
-              <div class="plan-chips">
-                ${plan.psalms.map(n => `
-                  <button class="btn-ghost" type="button" data-plan-psalm="${n}">Psalm ${n}</button>
-                `).join("")}
+              <div class="psalm-tags">
+                ${(p.tags || []).map(t => `<span class="pill-muted">${escapeHtml(t)}</span>`).join("")}
+                ${p.messianic ? renderMessianicCross() : ""}
               </div>
             </article>
           `).join("")}
         </div>
       `;
 
-      container.querySelectorAll("[data-plan-psalm]").forEach(btn => {
-        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.planPsalm)));
+      const fSearch = document.getElementById("fSearch");
+      fSearch.addEventListener("input", e => {
+        filters.search = e.target.value;
+        renderDiscover();
+        const next = document.getElementById("fSearch");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(next.value.length, next.value.length);
+        }
+      });
+      document.getElementById("fBook").onchange = e => { filters.book = e.target.value; renderDiscover(); };
+      document.getElementById("fTheme").onchange = e => { filters.theme = e.target.value; renderDiscover(); };
+      document.getElementById("fTag").onchange = e => { filters.tag = e.target.value; renderDiscover(); };
+      document.getElementById("fAuthor").onchange = e => { filters.author = e.target.value; renderDiscover(); };
+      document.getElementById("fMessianic").onchange = e => { filters.onlyMessianic = e.target.checked; renderDiscover(); };
+
+      container.querySelectorAll("[data-open-psalm]").forEach(card => {
+        card.addEventListener("click", () => {
+          const num = Number(card.dataset.openPsalm);
+          if (editMode) openEditModal(num);
+          else openDetailModal(num);
+        });
+      });
+      container.querySelectorAll("[data-filter-messianic]").forEach(btn => {
+        btn.addEventListener("click", openMessianicFilter);
       });
     }
 
-    /* =====================================================================
-       8. ANSICHT 5: TIMELINE
-       ===================================================================== */
-    function renderTimeline() {
-      const container = document.getElementById("view-timeline");
-      if (!container) return;
+    function renderHistory() {
+      const container = document.getElementById("view-history");
+      const groups = new Map();
+      const withoutYear = [];
+
+      sortedPsalms().forEach(p => {
+        const y = (p.year || "").trim();
+        if (!y) withoutYear.push(p);
+        else {
+          if (!groups.has(y)) groups.set(y, []);
+          groups.get(y).push(p);
+        }
+      });
+
+      const parseNum = label => {
+        const m = label.match(/\d+/);
+        return m ? -parseInt(m[0], 10) : 0;
+      };
+
+      const entries = [...groups.entries()].sort((a, b) => parseNum(a[0]) - parseNum(b[0]));
+      if (withoutYear.length) entries.push(["Ohne Jahresangabe", withoutYear]);
 
       container.innerHTML = `
         <div class="view-header">
-          <h1 class="view-title serif">Timeline</h1>
-          <p class="view-sub">Gruppierte Einordnung nach Epochen. Scrolle horizontal über den Zeitstrahl.</p>
+          <h1 class="view-title serif">Historie</h1>
+          <p class="view-sub">Gruppierung nach vermutlichem Verfassungsjahr.</p>
         </div>
 
         <div class="timeline-track">
-          ${EPOCHS.map(epoch => {
-            const list = psalms.filter(p => p.epoch === epoch);
-            const filledCount = list.filter(isFilled).length;
-            return `
-              <div class="glass-card epoch-col">
-                <div class="epoch-title serif">${escapeHtml(epoch)}</div>
-                <div class="epoch-count">${list.length} Psalmen · ${filledCount} erfasst</div>
-                <div class="epoch-items">
-                  ${list.length === 0
-                    ? `<span style="font-size:12px;color:var(--text-muted);font-style:italic;">Noch keine Zuordnung</span>`
-                    : list.map(p => `
-                      <button class="epoch-chip ${isFilled(p) ? "filled" : ""}" type="button" data-tl-psalm="${p.number}">
-                        ${p.number}
-                      </button>
-                    `).join("")}
+          ${entries.map(([label, list]) => `
+            <div class="card year-col">
+              <div class="year-title serif">${escapeHtml(label)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${list.length} Psalmen</div>
+              <div class="year-items">
+                ${list.map(p => `<button type="button" class="year-chip" data-open-psalm="${p.number}">Psalm ${p.number}</button>`).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-open-psalm]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.openPsalm)));
+      });
+    }
+
+    function renderPlans() {
+      document.getElementById("view-plans").innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Lesepläne</h1>
+          <p class="view-sub">Deine thematischen Pfade durch den Psalter.</p>
+        </div>
+        <div class="card plans-empty">
+          <div class="serif" style="font-size:20px;color:var(--text);">Noch keine Lesepläne angelegt</div>
+          <p>Dieser Bereich ist bereit für deine persönlichen Lesepläne.</p>
+        </div>
+      `;
+    }
+
+    function openDiscoverWithFilter(patch) {
+      filters = {
+        search: "",
+        book: "",
+        theme: "",
+        tag: "",
+        author: "",
+        onlyMessianic: false,
+        ...patch
+      };
+      switchView("discover");
+    }
+
+    function renderStats() {
+      const container = document.getElementById("view-stats");
+      const total = psalms.length;
+      const messCount = psalms.filter(p => p.messianic).length;
+      const byBook = [1, 2, 3, 4, 5].map(b => [b, psalms.filter(p => Number(p.book) === b).length]);
+      const maxBook = Math.max(1, ...byBook.map(([, c]) => c));
+
+      const authorMap = new Map();
+      const themeMap = new Map();
+      psalms.forEach(p => {
+        const a = (p.author || "Unbekannt").trim();
+        authorMap.set(a, (authorMap.get(a) || 0) + 1);
+        if (p.theme) themeMap.set(p.theme, (themeMap.get(p.theme) || 0) + 1);
+      });
+
+      const authorEntries = [...authorMap.entries()].sort((a, b) => b[1] - a[1]);
+      const maxAuthor = Math.max(1, ...authorEntries.map(([, c]) => c));
+      const themeEntries = [...themeMap.entries()].sort((a, b) => b[1] - a[1]);
+      const maxTheme = Math.max(1, ...themeEntries.map(([, c]) => c));
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Statistiken</h1>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">Gesamt</div>
+            <div class="kpi-value serif">${total}</div>
+          </div>
+          <div class="card kpi-card is-messianic" data-filter-messianic="true" role="button" tabindex="0" aria-label="Messianische Psalmen im Entdecken-Tab anzeigen">
+            <button type="button" class="mm-messianic-crest" data-filter-messianic="true" title="Messianische Psalmen anzeigen" aria-label="Messianische Psalmen anzeigen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 3v18M6 9h12"/>
+              </svg>
+            </button>
+            <div class="kpi-label">Messianisch</div>
+            <div class="kpi-value serif" style="color:var(--accent);">${messCount}</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <h3 class="serif" style="margin-bottom:12px;">Bücher (1–5)</h3>
+            ${byBook.map(([b, count]) => `
+              <div class="stat-row">
+                <div class="stat-row-head">
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    ${renderBookBadge(b)}
+                    <span>Buch ${b}</span>
+                  </span>
+                  <span class="stat-pill">${count}</span>
+                </div>
+                <div class="stat-bar-track">
+                  <div class="stat-bar-fill" style="width:${Math.round((count / maxBook) * 100)}%"></div>
                 </div>
               </div>
-            `;
-          }).join("")}
-        </div>
-      `;
-
-      container.querySelectorAll("[data-tl-psalm]").forEach(btn => {
-        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.tlPsalm)));
-      });
-    }
-
-    /* =====================================================================
-       9. DETAIL-MODAL
-       ===================================================================== */
-    function openDetailModal(num) {
-      const p = psalms[num - 1];
-      const sheet = document.getElementById("detailSheet");
-      const modal = document.getElementById("detailModal");
-      if (!p || !sheet || !modal) return;
-
-      const filled = isFilled(p);
-
-      sheet.innerHTML = `
-        <div class="modal-top">
-          <div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-              <span class="pill-muted" style="color:inherit;">Buch ${BOOK_ROMAN[p.book]}</span>
-              ${p.mood ? `<span class="pill">${escapeHtml(p.mood)}</span>` : ""}
-              ${p.messianic ? `<span class="pill">Messianisch</span>` : ""}
-            </div>
-            <h2 class="serif" style="font-size:28px;line-height:1.15;">Psalm ${p.number}</h2>
-            <p style="font-size:12px;opacity:0.72;margin-top:4px;">
-              ${p.author ? `Autor: ${escapeHtml(p.author)}` : "Autor noch offen"} · Epoche: ${escapeHtml(p.epoch)}
-            </p>
-          </div>
-          <button class="close-btn" type="button" id="detailCloseTopBtn">✕</button>
-        </div>
-
-        <div class="modal-body">
-          ${p.schluesselvers ? `
-            <div class="verse-box">
-              <div class="verse-label">Schlüsselvers${p.versangabe ? ` · ${escapeHtml(formatVerseRef(p))}` : ""}</div>
-              <p class="serif" style="font-size:16px;font-style:italic;line-height:1.55;white-space:pre-line;">${escapeHtml(p.schluesselvers)}</p>
-            </div>` : ""}
-
-          <div>
-            <div class="verse-label" style="opacity:0.72;">Zusammenfassung</div>
-            <p style="font-size:14px;line-height:1.68;white-space:pre-line;${filled ? "" : "opacity:0.7;font-style:italic;"}">
-              ${filled ? escapeHtml(p.summary) : "noch offen — über „Bearbeiten“ kannst du jederzeit deine Notizen ergänzen."}
-            </p>
+            `).join("")}
           </div>
 
-          ${p.themes.length ? `
-            <div>
-              <div class="verse-label" style="opacity:0.72;">Themen</div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                ${p.themes.map(t => `<span class="pill-muted" style="color:inherit;">${escapeHtml(t)}</span>`).join("")}
-              </div>
-            </div>` : ""}
-
-          ${p.crossrefs.length ? `
-            <div>
-              <div class="verse-label" style="opacity:0.72;">Querverweise</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                ${p.crossrefs.map(q => `<button class="btn-ghost" type="button" data-jump-psalm="${q}">Psalm ${q}</button>`).join("")}
-              </div>
-            </div>` : ""}
-        </div>
-
-        <div class="modal-footer">
-          <div style="display:flex;gap:8px;">
-            <button class="btn-ghost" type="button" id="detailPrevBtn" ${p.number <= 1 ? "disabled style='opacity:0.4'" : ""}>← Zurück</button>
-            <button class="btn-ghost" type="button" id="detailNextBtn" ${p.number >= 150 ? "disabled style='opacity:0.4'" : ""}>Weiter →</button>
-          </div>
-          <button class="btn-primary" type="button" id="detailEditBtn">Bearbeiten</button>
-        </div>
-      `;
-
-      const closeTop = document.getElementById("detailCloseTopBtn");
-      const prevBtn = document.getElementById("detailPrevBtn");
-      const nextBtn = document.getElementById("detailNextBtn");
-      const editBtn = document.getElementById("detailEditBtn");
-
-      if (closeTop) closeTop.onclick = () => closeModal("detailModal");
-      if (prevBtn) prevBtn.onclick = () => { if (p.number > 1) openDetailModal(p.number - 1); };
-      if (nextBtn) nextBtn.onclick = () => { if (p.number < 150) openDetailModal(p.number + 1); };
-      if (editBtn) editBtn.onclick = () => { closeModal("detailModal"); openEditModal(p.number); };
-
-      sheet.querySelectorAll("[data-jump-psalm]").forEach(btn => {
-        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.jumpPsalm)));
-      });
-
-      modal.classList.add("open");
-    }
-
-    /* =====================================================================
-       10. BEARBEITEN-MODAL (links 1–150, rechts Formular)
-       ===================================================================== */
-    function openEditModal(num = editSelectedNum) {
-      editSelectedNum = num;
-      const p = psalms[num - 1];
-      const sheet = document.getElementById("editSheet");
-      const modal = document.getElementById("editModal");
-      if (!p || !sheet || !modal) return;
-
-      sheet.innerHTML = `
-        <div class="modal-top">
-          <div>
-            <h2 class="serif" style="font-size:24px;">Bearbeiten-Modus</h2>
-            <p style="font-size:12px;opacity:0.72;">Links Psalm wählen, rechts bearbeiten. Speichern aktualisiert sofort alle Ansichten.</p>
-          </div>
-          <button class="close-btn" type="button" id="editCloseTopBtn">✕</button>
-        </div>
-
-        <div class="editor-layout">
-          <div class="editor-list">
-            ${psalms.map(item => `
-              <button type="button" class="editor-list-btn ${item.number === num ? "active" : ""}" data-select-edit="${item.number}">
-                <span>Psalm ${item.number}</span>
-                ${isFilled(item) ? `<span style="color:var(--success);font-size:11px;">●</span>` : ""}
+          <div class="card stat-card">
+            <h3 class="serif" style="margin-bottom:12px;">Autoren</h3>
+            ${authorEntries.map(([author, count]) => `
+              <button type="button" class="stat-row stat-row-btn" data-stat-author="${escapeHtml(author)}">
+                <div class="stat-row-head">
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    ${renderAuthorIcon()}
+                    <span>${escapeHtml(author)}</span>
+                  </span>
+                  <span class="stat-pill">${count}</span>
+                </div>
+                <div class="stat-bar-track">
+                  <div class="stat-bar-fill" style="width:${Math.round((count / maxAuthor) * 100)}%"></div>
+                </div>
               </button>
             `).join("")}
           </div>
 
-          <form id="editForm" style="display:flex;flex-direction:column;gap:14px;">
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="eAuthor">Autor</label>
-                <input id="eAuthor" class="form-input" type="text" value="${escapeHtml(p.author)}" placeholder="z. B. David, Asaph, Mose" />
-              </div>
-              <div class="form-field">
-                <label for="eBook">Buch (1–5)</label>
-                <select id="eBook" class="form-select">
-                  ${[1, 2, 3, 4, 5].map(b => `<option value="${b}" ${p.book === b ? "selected" : ""}>Buch ${BOOK_ROMAN[b]} (${b})</option>`).join("")}
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="eMood">Stimmung</label>
-                <select id="eMood" class="form-select">
-                  <option value="">– Keine –</option>
-                  ${MOODS.map(m => `<option value="${m}" ${p.mood === m ? "selected" : ""}>${m}</option>`).join("")}
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="eEpoch">Epoche</label>
-                <select id="eEpoch" class="form-select">
-                  ${EPOCHS.map(ep => `<option value="${escapeHtml(ep)}" ${p.epoch === ep ? "selected" : ""}>${escapeHtml(ep)}</option>`).join("")}
-                </select>
-              </div>
-              <div class="form-field full">
-                <label class="toggle-chip" style="padding:9px 12px;width:fit-content;">
-                  <input id="eMessianic" type="checkbox" ${p.messianic ? "checked" : ""} />
-                  Messianisch
-                </label>
-              </div>
-              <div class="form-field full">
-                <label for="eThemes">Themen (kommagetrennt)</label>
-                <input id="eThemes" class="form-input" type="text" value="${escapeHtml(p.themes.join(", "))}" placeholder="z. B. Vertrauen, Hirtenbild, Führung" />
-              </div>
-              <div class="form-field full">
-                <label for="eVersangabe">Versangabe (z. B. 1–2 oder 1)</label>
-                <input id="eVersangabe" class="form-input" type="text" value="${escapeHtml(p.versangabe)}" placeholder="z. B. 1–2" />
-              </div>
-              <div class="form-field full">
-                <label for="eSchluesselvers">Schlüsselvers (echte Zeilenumbrüche mit Enter)</label>
-                <textarea id="eSchluesselvers" class="form-textarea" rows="3" placeholder="Verszeilen eingeben…">${escapeHtml(p.schluesselvers)}</textarea>
-              </div>
-              <div class="form-field full">
-                <label for="eSummary">Zusammenfassung</label>
-                <textarea id="eSummary" class="form-textarea" rows="4" placeholder="Deine Zusammenfassung zu Psalm ${p.number}…">${escapeHtml(p.summary)}</textarea>
-              </div>
-              <div class="form-field full">
-                <label for="eCrossrefs">Querverweise (Psalm-Nummern, kommagetrennt)</label>
-                <input id="eCrossrefs" class="form-input" type="text" value="${escapeHtml(p.crossrefs.join(", "))}" placeholder="z. B. 1, 23, 90" />
-              </div>
-            </div>
-
-            <div class="modal-footer" style="padding-bottom:0;">
-              <button type="button" class="btn-ghost" id="editExportBtn">↓ psalmen.json exportieren</button>
-              <div style="display:flex;gap:8px;">
-                <button type="button" class="btn-ghost" id="editCloseBtn">Schließen</button>
-                <button type="submit" class="btn-primary">Speichern</button>
-              </div>
-            </div>
-          </form>
+          <div class="card stat-card">
+            <h3 class="serif" style="margin-bottom:12px;">Oberthemen</h3>
+            ${themeEntries.map(([theme, count]) => `
+              <button type="button" class="stat-row stat-row-btn" data-stat-theme="${escapeHtml(theme)}">
+                <div class="stat-row-head">
+                  <span>${escapeHtml(theme)}</span>
+                  <span class="stat-pill">${count}</span>
+                </div>
+                <div class="stat-bar-track">
+                  <div class="stat-bar-fill" style="width:${Math.round((count / maxTheme) * 100)}%"></div>
+                </div>
+              </button>
+            `).join("")}
+          </div>
         </div>
       `;
 
-      const closeTop = document.getElementById("editCloseTopBtn");
-      const closeBtn = document.getElementById("editCloseBtn");
-      const exportBtn = document.getElementById("editExportBtn");
-      if (closeTop) closeTop.onclick = () => closeModal("editModal");
-      if (closeBtn) closeBtn.onclick = () => closeModal("editModal");
-      if (exportBtn) exportBtn.onclick = exportJsonFile;
+      container.querySelectorAll("[data-stat-author]").forEach(btn => {
+        btn.addEventListener("click", () => openDiscoverWithFilter({ author: btn.dataset.statAuthor }));
+      });
+      container.querySelectorAll("[data-stat-theme]").forEach(btn => {
+        btn.addEventListener("click", () => openDiscoverWithFilter({ theme: btn.dataset.statTheme }));
+      });
+      container.querySelectorAll("[data-filter-messianic]").forEach(el => {
+        el.addEventListener("click", openMessianicFilter);
+      });
+    }
 
-      sheet.querySelectorAll("[data-select-edit]").forEach(btn => {
-        btn.addEventListener("click", () => openEditModal(Number(btn.dataset.selectEdit)));
+    /* =====================================================================
+       5. SCHWEBENDE MIND-MAP-DETAILANSICHT
+       ===================================================================== */
+    function openDetailModal(num) {
+      const ordered = sortedPsalms();
+      const idx = ordered.findIndex(p => Number(p.number) === Number(num));
+      const p = idx >= 0 ? ordered[idx] : ordered[0];
+      if (!p) return;
+
+      const prevPsalm = idx > 0 ? ordered[idx - 1] : null;
+      const nextPsalm = idx < ordered.length - 1 ? ordered[idx + 1] : null;
+      const sheet = document.getElementById("detailSheet");
+
+      sheet.innerHTML = `
+        <div class="mindmap-grid">
+          <article class="mm-node mm-situation">
+            <div class="mm-label">Historischer Kontext</div>
+            <p style="font-size:13.5px;line-height:1.58;">${escapeHtml(p.situation || "Noch offen — im Bearbeiten-Modus ergänzen.")}</p>
+          </article>
+
+          <section class="mm-center ${p.messianic ? "is-messianic" : ""}">
+            ${p.messianic ? `
+              <button type="button" class="mm-messianic-crest" data-filter-messianic="true" title="Messianische Psalmen anzeigen" aria-label="Messianische Psalmen anzeigen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 3v18M6 9h12"/>
+                </svg>
+              </button>
+            ` : ""}
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
+              ${renderBookBadge(p.book)}
+              ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+            </div>
+            <h2 class="serif" style="font-size:34px;line-height:1.12;margin-bottom:6px;">Psalm ${p.number}</h2>
+            ${p.title ? `<div style="font-size:14.5px;color:var(--text-muted);margin-bottom:10px;">${escapeHtml(p.title)}</div>` : ""}
+            <p class="author-meta">
+              ${renderAuthorIcon()}
+              <span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span>
+            </p>
+            ${p.keyVerse ? `
+              <div class="verse-box">
+                <div class="mm-label" style="margin-bottom:6px;">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div>
+                <p class="serif" style="font-size:16px;font-style:italic;line-height:1.55;white-space:pre-line;">${escapeHtml(p.keyVerse)}</p>
+              </div>
+            ` : ""}
+          </section>
+
+          <article class="mm-node mm-themes">
+            <div class="mm-label">Themen</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${(p.tags || []).length
+                ? p.tags.map(t => `<button type="button" class="${t === p.theme ? "pill" : "pill-muted"} tag-filter-btn" data-filter-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("")
+                : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Themen vergeben.</span>`}
+            </div>
+          </article>
+
+          <article class="mm-node mm-summary">
+            <div class="mm-label">Zusammenfassung</div>
+            <p style="font-size:13.5px;line-height:1.6;">${escapeHtml(p.summary || "Noch keine Zusammenfassung vorhanden.")}</p>
+          </article>
+
+          <article class="mm-node mm-crossrefs">
+            <div class="mm-label">Parallelstellen</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${(p.crossRefs || []).length
+                ? p.crossRefs.map(q => `<button type="button" class="btn-secondary" style="padding:6px 14px;font-size:12.5px;" data-jump-psalm="${q}">Psalm ${q}</button>`).join("")
+                : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Parallelstellen.</span>`}
+            </div>
+          </article>
+        </div>
+
+        <div class="mindmap-nav">
+          <button type="button" class="btn-secondary" id="prevPsalmBtn" ${prevPsalm ? "" : "disabled"}>← Vorheriger Psalm</button>
+          <button type="button" class="btn-primary" id="editCurrentPsalmBtn">Bearbeiten</button>
+          <button type="button" class="btn-secondary" id="nextPsalmBtn" ${nextPsalm ? "" : "disabled"}>Nächster Psalm →</button>
+        </div>
+      `;
+
+      if (prevPsalm) document.getElementById("prevPsalmBtn").onclick = () => openDetailModal(prevPsalm.number);
+      if (nextPsalm) document.getElementById("nextPsalmBtn").onclick = () => openDetailModal(nextPsalm.number);
+      document.getElementById("editCurrentPsalmBtn").onclick = () => {
+        closeModal("detailModal");
+        openEditModal(p.number);
+      };
+
+      sheet.querySelectorAll("[data-jump-psalm]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.jumpPsalm)));
+      });
+      sheet.querySelectorAll("[data-filter-tag]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeModal("detailModal");
+          openDiscoverWithFilter({ tag: btn.dataset.filterTag });
+        });
+      });
+      sheet.querySelectorAll("[data-filter-messianic]").forEach(btn => {
+        btn.addEventListener("click", openMessianicFilter);
       });
 
-      const form = document.getElementById("editForm");
-      if (form) {
-        form.onsubmit = e => {
-          e.preventDefault();
-          const target = psalms[editSelectedNum - 1];
-          target.author = document.getElementById("eAuthor").value.trim();
-          target.book = Number(document.getElementById("eBook").value);
-          target.mood = document.getElementById("eMood").value;
-          target.epoch = document.getElementById("eEpoch").value;
-          target.messianic = document.getElementById("eMessianic").checked;
-          target.themes = document.getElementById("eThemes").value.split(",").map(s => s.trim()).filter(Boolean);
-          target.versangabe = document.getElementById("eVersangabe").value.trim();
-          target.schluesselvers = document.getElementById("eSchluesselvers").value;
-          target.summary = document.getElementById("eSummary").value.trim();
-          target.crossrefs = document.getElementById("eCrossrefs").value
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    /* =====================================================================
+       6. BEARBEITEN-MODUS MODAL
+       ===================================================================== */
+    function openEditModal(num = null) {
+      const existing = num != null ? getPsalm(num) : null;
+      const p = existing || {
+        number: "",
+        title: "",
+        book: 1,
+        author: "",
+        year: "",
+        theme: "",
+        tags: [],
+        messianic: false,
+        keyVerseRef: "",
+        keyVerse: "",
+        situation: "",
+        summary: "",
+        crossRefs: []
+      };
+
+      const sheet = document.getElementById("editSheet");
+      sheet.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <h2 class="serif" style="font-size:24px;">${existing ? `Psalm ${p.number} bearbeiten` : "Psalm hinzufügen / bearbeiten"}</h2>
+            <p style="font-size:12.5px;color:var(--text-muted);">Änderungen werden direkt im Browser gespeichert.</p>
+          </div>
+          <button type="button" class="close-btn" id="closeEditTopBtn">✕</button>
+        </div>
+
+        <form id="editForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="eNumber">Nummer (1–150)</label>
+              <input id="eNumber" class="form-input" type="number" min="1" max="150" required value="${escapeHtml(p.number)}" />
+            </div>
+            <div class="form-field">
+              <label for="eBook">Buch (1–5)</label>
+              <select id="eBook" class="form-select">
+                ${[1, 2, 3, 4, 5].map(b => `<option value="${b}" ${Number(p.book) === b ? "selected" : ""}>Buch ${b}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="eTitle">Titel</label>
+              <input id="eTitle" class="form-input" type="text" value="${escapeHtml(p.title)}" placeholder="z. B. Der gute Hirte" />
+            </div>
+            <div class="form-field">
+              <label for="eAuthor">Autor</label>
+              <input id="eAuthor" class="form-input" type="text" value="${escapeHtml(p.author)}" placeholder="z. B. David" />
+            </div>
+            <div class="form-field">
+              <label for="eYear">vermutliches Verfassungsjahr</label>
+              <input id="eYear" class="form-input" type="text" value="${escapeHtml(p.year)}" placeholder="z. B. 1000 v. Chr." />
+            </div>
+            <div class="form-field">
+              <label for="eTheme">Oberthema</label>
+              <select id="eTheme" class="form-select">
+                <option value="">– Keines –</option>
+                ${OBERTHEMEN.map(o => `<option value="${o}" ${p.theme === o ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-field" style="justify-content:flex-end;">
+              <label class="toggle-chip" style="padding:9px 12px;width:fit-content;">
+                <input id="eMessianic" type="checkbox" ${p.messianic ? "checked" : ""} />
+                Messianisch
+              </label>
+            </div>
+            <div class="form-field full">
+              <label for="eTags">Themen (kommagetrennt)</label>
+              <input id="eTags" class="form-input" type="text" value="${escapeHtml((p.tags || []).join(", "))}" placeholder="z. B. Frieden, Vertrauen, Hirtenbild" />
+            </div>
+            <div class="form-field full">
+              <label for="eKeyVerseRef">Schlüsselvers Referenz</label>
+              <input id="eKeyVerseRef" class="form-input" type="text" value="${escapeHtml(p.keyVerseRef)}" placeholder="z. B. Psalm 23,1–2" />
+            </div>
+            <div class="form-field full">
+              <label for="eKeyVerse">Schlüsselvers Text</label>
+              <textarea id="eKeyVerse" class="form-textarea" placeholder="Verszeilen eingeben…">${escapeHtml(p.keyVerse)}</textarea>
+            </div>
+            <div class="form-field full">
+              <label for="eSituation">Historischer Kontext / Notizen</label>
+              <textarea id="eSituation" class="form-textarea" placeholder="Hintergrund des Psalms…">${escapeHtml(p.situation)}</textarea>
+            </div>
+            <div class="form-field full">
+              <label for="eSummary">Zusammenfassung</label>
+              <textarea id="eSummary" class="form-textarea" placeholder="Deine Zusammenfassung…">${escapeHtml(p.summary)}</textarea>
+            </div>
+            <div class="form-field full">
+              <label for="eCrossRefs">Parallelstellen (Nummern, kommagetrennt)</label>
+              <input id="eCrossRefs" class="form-input" type="text" value="${escapeHtml((p.crossRefs || []).join(", "))}" placeholder="z. B. 1, 90" />
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" id="cancelEditBtn">Abbrechen</button>
+            <button type="submit" class="btn-primary">Speichern</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById("closeEditTopBtn").onclick = () => closeModal("editModal");
+      document.getElementById("cancelEditBtn").onclick = () => closeModal("editModal");
+
+      document.getElementById("editForm").onsubmit = e => {
+        e.preventDefault();
+        const number = parseInt(document.getElementById("eNumber").value, 10);
+        if (!number || number < 1 || number > 150) return;
+
+        const updated = {
+          number,
+          title: document.getElementById("eTitle").value.trim(),
+          book: Number(document.getElementById("eBook").value),
+          author: document.getElementById("eAuthor").value.trim(),
+          year: document.getElementById("eYear").value.trim(),
+          theme: document.getElementById("eTheme").value,
+          tags: document.getElementById("eTags").value.split(",").map(s => s.trim()).filter(Boolean),
+          messianic: document.getElementById("eMessianic").checked,
+          keyVerseRef: document.getElementById("eKeyVerseRef").value.trim(),
+          keyVerse: document.getElementById("eKeyVerse").value.trim(),
+          situation: document.getElementById("eSituation").value.trim(),
+          summary: document.getElementById("eSummary").value.trim(),
+          crossRefs: document.getElementById("eCrossRefs").value
             .split(",")
             .map(s => parseInt(s.trim(), 10))
-            .filter(n => n >= 1 && n <= 150 && n !== target.number);
-
-          saveLocal();
-          renderView();
-          showToast(`Psalm ${target.number} gespeichert`);
-          openEditModal(target.number);
+            .filter(n => n >= 1 && n <= 150 && n !== number)
         };
-      }
 
-      modal.classList.add("open");
+        const idx = psalms.findIndex(item => Number(item.number) === number);
+        if (idx >= 0) psalms[idx] = updated;
+        else psalms.push(updated);
+
+        saveData();
+        closeModal("editModal");
+        renderCurrentView();
+        showToast(`Psalm ${number} gespeichert`);
+      };
+
+      document.getElementById("editModal").classList.add("open");
     }
 
     function closeModal(id) {
@@ -1948,8 +4629,11 @@
       if (el) el.classList.remove("open");
     }
 
-    function exportJsonFile() {
-      const blob = new Blob([JSON.stringify(psalms, null, 2)], { type: "application/json" });
+    /* =====================================================================
+       7. EXPORT, IMPORT & INITIALISIERUNG
+       ===================================================================== */
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(sortedPsalms(), null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1959,78 +4643,67 @@
       showToast("psalmen.json heruntergeladen");
     }
 
-    /* =====================================================================
-       11. INITIALISIERUNG NACH DOMContentLoaded
-       ===================================================================== */
     document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+      } catch (_) {}
+
+      loadData();
+      renderCurrentView();
+
       document.querySelectorAll(".rail-btn").forEach(btn => {
         btn.addEventListener("click", () => switchView(btn.dataset.view));
       });
 
       const menuToggleBtn = document.getElementById("menuToggleBtn");
       const menuDropdown = document.getElementById("menuDropdown");
-      if (menuToggleBtn && menuDropdown) {
-        menuToggleBtn.addEventListener("click", e => {
-          e.stopPropagation();
-          menuDropdown.classList.toggle("open");
-        });
-        document.addEventListener("click", e => {
-          if (!menuDropdown.contains(e.target) && e.target !== menuToggleBtn) {
-            menuDropdown.classList.remove("open");
-          }
-        });
-      }
-
-      document.querySelectorAll("[data-mood-btn]").forEach(btn => {
-        btn.addEventListener("click", () => setMood(btn.dataset.moodBtn));
+      menuToggleBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        menuDropdown.classList.toggle("open");
+      });
+      document.addEventListener("click", e => {
+        if (!menuDropdown.contains(e.target) && !menuToggleBtn.contains(e.target)) {
+          menuDropdown.classList.remove("open");
+        }
       });
 
-      const openEditorMenuBtn = document.getElementById("openEditorMenuBtn");
-      if (openEditorMenuBtn && menuDropdown) {
-        openEditorMenuBtn.addEventListener("click", () => {
-          menuDropdown.classList.remove("open");
-          openEditModal(editSelectedNum);
-        });
-      }
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+        btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn));
+      });
 
-      const exportJsonMenuBtn = document.getElementById("exportJsonMenuBtn");
-      if (exportJsonMenuBtn && menuDropdown) {
-        exportJsonMenuBtn.addEventListener("click", () => {
-          menuDropdown.classList.remove("open");
-          exportJsonFile();
-        });
-      }
+      document.getElementById("toggleEditModeBtn").addEventListener("click", () => {
+        editMode = !editMode;
+        document.getElementById("editModeDot").classList.toggle("on", editMode);
+        showToast(editMode ? "Bearbeiten-Modus aktiv" : "Bearbeiten-Modus aus");
+      });
 
-      const importJsonInput = document.getElementById("importJsonInput");
-      if (importJsonInput && menuDropdown) {
-        importJsonInput.addEventListener("change", async e => {
-          const file = e.target.files[0];
-          menuDropdown.classList.remove("open");
-          if (!file) return;
-          try {
-            psalms = normalizeData(JSON.parse(await file.text()));
-            saveLocal();
-            pickRandomMoment();
-            renderView();
+      document.getElementById("openEditorBtn").addEventListener("click", () => {
+        menuDropdown.classList.remove("open");
+        openEditModal(featuredNumber);
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        menuDropdown.classList.remove("open");
+        exportJson();
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", async e => {
+        const file = e.target.files[0];
+        menuDropdown.classList.remove("open");
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (Array.isArray(parsed)) {
+            psalms = parsed.map(normalizePsalm);
+            saveData();
+            renderCurrentView();
             showToast("psalmen.json importiert");
-          } catch (_) {
-            showToast("Fehler: Keine gültige JSON-Datei");
           }
-          e.target.value = "";
-        });
-      }
-
-      const openInfoMenuBtn = document.getElementById("openInfoMenuBtn");
-      if (openInfoMenuBtn && menuDropdown) {
-        openInfoMenuBtn.addEventListener("click", () => {
-          menuDropdown.classList.remove("open");
-          const infoModal = document.getElementById("infoModal");
-          if (infoModal) infoModal.classList.add("open");
-        });
-      }
-
-      document.querySelectorAll("[data-close-modal]").forEach(btn => {
-        btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+        } catch (_) {
+          showToast("Fehler: Ungültige JSON-Datei");
+        }
+        e.target.value = "";
       });
 
       document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
@@ -2043,19 +4716,9 @@
         if (e.key === "Escape") {
           closeModal("detailModal");
           closeModal("editModal");
-          closeModal("infoModal");
-          if (menuDropdown) menuDropdown.classList.remove("open");
+          menuDropdown.classList.remove("open");
         }
       });
-
-      try {
-        const savedMood = localStorage.getItem(MOOD_STORAGE_KEY);
-        if (savedMood && ["day", "evening", "night"].includes(savedMood)) {
-          setMood(savedMood);
-        }
-      } catch (_) {}
-
-      loadData();
     });
   </script>
 </body>
