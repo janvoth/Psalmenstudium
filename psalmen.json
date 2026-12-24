@@ -1,25 +1,23 @@
 [
   {
     "number": 1,
-    "title": "",
+    "title": "Gehorsam zahlt sich aus",
     "book": 1,
-    "author": "Unbekannt",
-    "year": "Nachexilisch",
+    "author": "Esra?",
+    "year": "444",
     "theme": "Weisheit",
     "tags": [
-      "Zwei Wege",
-      "Gottes Wort",
-      "Beständigkeit"
+      "Gottlosigkeit",
+      "Die Gerechten",
+      "Sünde",
+      "Gesetz"
     ],
     "messianic": false,
-    "keyVerse": "Wie ein Baum, gepflanzt an Wasserbächen,\nder seine Frucht bringt zu seiner Zeit.",
     "keyVerseRef": "Psalm 1,3",
-    "situation": "",
-    "summary": "Stellt zwei Lebenswege gegenüber: Wer seine Freude am Wort Gottes hat, gleicht einem fruchtbaren Baum. Der Psalm dient als stilles Tor für den gesamten Psalter.",
-    "crossRefs": [
-      23,
-      90
-    ]
+    "keyVerse": "Der ist wie ein Baum, gepflanzt an Wasserbächen, der seine Frucht bringt zu seiner Zeit, und seine Blätter verwelken nicht, und alles, was er tut, gerät wohl",
+    "situation": "Eine Einleitung in das Buch der Psalmen",
+    "summary": "Der Gottlose und der Gerechte werden verglichen. Es wird deutlich, dass der Weg der Gerechten sehr viel begehrenswerter ist als der Weg der Gottlosen",
+    "crossRefs": []
   },
   {
     "number": 2,
@@ -393,8 +391,8 @@
       "Führung"
     ],
     "messianic": true,
-    "keyVerseRef": "Psalm 23,1",
     "keyVerse": "Der HERR ist mein Hirte;\nmir wird nichts mangeln.",
+    "keyVerseRef": "Psalm 23,1",
     "situation": "David schreibt diesen Psalm aus tiefer Dankbarkeit und Vertrauen zu seinem Hirten. Es ist kein genauer historischer Kontext bekannt",
     "summary": "In diesem bekanntesten Lobpsalm preist David Gott dafür, dass der Höchste sein persönlicher Hirte und Beistand ist",
     "crossRefs": []
