@@ -1656,6 +1656,7 @@
        1. KONSTANTEN & HILFSFUNKTIONEN
        ===================================================================== */
     const STORAGE_KEY = "psalmen_studium_minimal_v2";
+    const LOCAL_EDIT_KEY = "psalmen_studium_local_edits_v1";
     const THEME_KEY = "psalmen_studium_theme_minimal_v1";
     const PLAN_PROGRESS_KEY = "psalmen_studium_plan_progress_v1";
     const OBERTHEMEN = ["Lob", "Klage", "Vertrauen", "Frieden", "Weisheit", "Buße"];
@@ -4343,9 +4344,27 @@
       } catch (_) {}
     }
 
-    function saveData() {
+    function saveData(markLocalEdit = false) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(psalms));
+        if (markLocalEdit) localStorage.setItem(LOCAL_EDIT_KEY, "1");
+      } catch (_) {}
+    }
+
+    async function loadRemoteJson() {
+      if (location.protocol !== "http:" && location.protocol !== "https:") return;
+      try {
+        if (localStorage.getItem(LOCAL_EDIT_KEY) === "1") return;
+      } catch (_) {}
+      try {
+        const res = await fetch("psalmen.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const parsed = await res.json();
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          psalms = parsed.map(normalizePsalm);
+          saveData(false);
+          renderCurrentView();
+        }
       } catch (_) {}
     }
 
@@ -5187,7 +5206,7 @@
         if (idx >= 0) psalms[idx] = updated;
         else psalms.push(updated);
 
-        saveData();
+        saveData(true);
         closeModal("editModal");
         renderCurrentView();
         showToast(`Psalm ${number} gespeichert`);
@@ -5224,6 +5243,7 @@
       loadData();
       loadPlanProgress();
       renderCurrentView();
+      loadRemoteJson();
 
       document.querySelectorAll(".rail-btn").forEach(btn => {
         btn.addEventListener("click", () => switchView(btn.dataset.view));
@@ -5269,7 +5289,7 @@
           const parsed = JSON.parse(await file.text());
           if (Array.isArray(parsed)) {
             psalms = parsed.map(normalizePsalm);
-            saveData();
+            saveData(true);
             renderCurrentView();
             showToast("psalmen.json importiert");
           }
