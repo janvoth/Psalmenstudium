@@ -1622,10 +1622,20 @@
     }
 
     .prophecy-ref-head {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 118px 116px 1fr;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .prophecy-ref-head.no-nt {
+      grid-template-columns: 118px 1fr;
+    }
+
+    .prophecy-ref-head > .pill,
+    .prophecy-ref-head > .pill-muted {
+      justify-self: start;
+      white-space: nowrap;
     }
 
     .prophecy-ref-quote {
@@ -2052,6 +2062,11 @@
       .prophecy-ref-row {
         grid-template-columns: 1fr;
         gap: 4px;
+      }
+      .prophecy-ref-head,
+      .prophecy-ref-head.no-nt {
+        grid-template-columns: 1fr;
+        gap: 6px;
       }
       .dyn-row, .dyn-row.prophecy-edit-row {
         grid-template-columns: 1fr;
@@ -6750,21 +6765,24 @@
                 </div>
               ` : ""}
 
-              ${(p.prophecyRefs || []).length ? `
-                <div class="mm-label" style="margin-top:10px;">Vers &amp; NT-Bezug</div>
-                <div class="prophecy-refs">
-                  ${p.prophecyRefs.map(r => `
-                    <div class="prophecy-ref-row">
-                      <div class="prophecy-ref-head">
-                        <span class="pill">Psalm ${p.number}${r.verse ? `,${escapeHtml(r.verse)}` : ""}</span>
-                        <span class="pill-muted" style="font-weight:600;color:var(--text);">${escapeHtml(r.nt || "NT-Bezug")}</span>
-                        ${r.note ? `<span style="color:var(--text-muted);">${escapeHtml(r.note)}</span>` : ""}
+              ${(p.prophecyRefs || []).length ? (() => {
+                const hasAnyNt = p.prophecyRefs.some(r => r.nt);
+                return `
+                  <div class="mm-label" style="margin-top:10px;">Vers &amp; NT-Bezug</div>
+                  <div class="prophecy-refs">
+                    ${p.prophecyRefs.map(r => `
+                      <div class="prophecy-ref-row">
+                        <div class="prophecy-ref-head ${hasAnyNt ? "" : "no-nt"}">
+                          <span class="pill">Psalm ${p.number}${r.verse ? `,${escapeHtml(r.verse)}` : ""}</span>
+                          ${hasAnyNt ? (r.nt ? `<span class="pill-muted" style="font-weight:600;color:var(--text);">${escapeHtml(r.nt)}</span>` : `<span></span>`) : ""}
+                          ${r.note ? `<span style="color:var(--text-muted);">${escapeHtml(r.note)}</span>` : `<span></span>`}
+                        </div>
+                        ${r.ntText ? `<blockquote class="prophecy-ref-quote serif">„${escapeHtml(r.ntText)}“</blockquote>` : ""}
                       </div>
-                      ${r.ntText ? `<blockquote class="prophecy-ref-quote serif">„${escapeHtml(r.ntText)}“</blockquote>` : ""}
-                    </div>
-                  `).join("")}
-                </div>
-              ` : (!p.prophecyNote ? `<p style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Prophetie-Notizen hinterlegt – klicke auf „Bearbeiten“, um Versbezüge hinzuzufügen.</p>` : "")}
+                    `).join("")}
+                  </div>
+                `;
+              })() : (!p.prophecyNote ? `<p style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Prophetie-Notizen hinterlegt – klicke auf „Bearbeiten“, um Versbezüge hinzuzufügen.</p>` : "")}
             </article>
           `).join("")}
         </div>

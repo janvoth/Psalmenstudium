@@ -1,4052 +1,2979 @@
 [
   {
     "number": 1,
+    "title": "Gehorsam zahlt sich aus",
     "book": 1,
     "author": "Unbekannt",
-    "themes": [
-
+    "year": "444 v. Chr.",
+    "theme": "Weisheit",
+    "tags": [
+      "Gesetz",
+      "Gehorsam",
+      "Gottesfurcht",
+      "Gottloser",
+      "Frucht",
+      "Gericht",
+      "Sünde",
+      "Gerechtigkeit"
     ],
-    "mood": "",
     "messianic": false,
-    "epoch": "444 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerseRef": "Psalm 1,3",
+    "keyVerse": "Der ist wie ein Baum, gepflanzt an Wasserbächen, \nder seine Frucht bringt zu seiner Zeit, \nund seine Blätter verwelken nicht, \nund alles, was er tut, gerät wohl.",
+    "situation": "Dieser Psalm leitet in das Buch der Psalmen ein. Es ist kein genauer Kontext bekannt",
     "summary": "Der Gottlose und der Gerechte werden verglichen. Es wird deutlich, dass der Weg der Gerechten sehr viel begehrenswerter ist als der Weg der Gottlosen",
-    "crossrefs": [
-
+    "crossRefs": [
+      2,
+      15,
+      19,
+      26,
+      32,
+      37,
+      52,
+      73,
+      92,
+      94,
+      112,
+      119,
+      128
     ],
     "godAttributes": [
-
+      {
+        "trait": "Gott bestimmt, wann Frucht entsteht",
+        "verse": "3"
+      },
+      {
+        "trait": "Gott kennt den Weg der Gerechten",
+        "verse": "6"
+      }
     ],
     "righteousAttributes": [
-
+      {
+        "trait": "Der Gerechte bringt Frucht",
+        "verse": "3"
+      },
+      {
+        "trait": "Der Gerechte hat Gelingen",
+        "verse": "3"
+      }
     ],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 2,
+    "title": "Von Gott eingesetzt",
     "book": 1,
     "author": "Unbekannt",
-    "themes": [
-
+    "year": "1044 v. Chr.",
+    "theme": "Weisheit",
+    "tags": [
+      "Rebellion",
+      "Gottloser",
+      "Messias",
+      "Herrschaft",
+      "Warnung",
+      "Gottesfurcht",
+      "Segen",
+      "Zion",
+      "Gericht"
     ],
-    "mood": "",
     "messianic": true,
-    "epoch": "1044 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerseRef": "Psalm 2,6-7",
+    "keyVerse": "6 »Ich habe meinen König eingesetzt \nauf Zion, meinem heiligen Berg!« – \n7 Ich will den Ratschluss des HERRN verkünden; \ner hat zu mir gesagt: \n»Du bist mein Sohn, heute habe ich dich gezeugt.",
+    "situation": "Ein Thronwechsel hat stattgefunden. Nachbarvölker wittern eine Chance auf Macht und lehnen sich auf",
     "summary": "Ein Bündnis gegen Gott mündet unweigerlich in Zerstörung. Dieser Psalm spielt prophetisch auf das Ende der Drangsalszeit und die darauffolgende Herrschaft Christi im Tausendjährigen Reich an",
-    "crossrefs": [
-
+    "crossRefs": [
+      1,
+      4,
+      18,
+      21,
+      37,
+      41,
+      45,
+      46,
+      48,
+      59,
+      72,
+      89
     ],
     "godAttributes": [
-
+      {
+        "trait": "thront im Himmel",
+        "verse": "4"
+      },
+      {
+        "trait": "Zorn",
+        "verse": "5"
+      },
+      {
+        "trait": "Grimm",
+        "verse": "5"
+      },
+      {
+        "trait": "Zorn",
+        "verse": "12"
+      }
     ],
     "righteousAttributes": [
-
+      {
+        "trait": "dient dem Herrn",
+        "verse": "11"
+      },
+      {
+        "trait": "Gottesfurcht",
+        "verse": "11"
+      }
     ],
-    "prophecyNote": "",
+    "prophecyNote": "Nach William McDonald lässt sich dieser Psalm auf das Ende der Drangsalszeit und die darauffolgende Herrschaft Christi im Tausendjährigen Reich deuten",
     "prophecyRefs": [
-
+      {
+        "verse": "1-3",
+        "nt": "",
+        "note": "Ende der Drangsal, großes antigöttliches Bündnis",
+        "ntText": ""
+      },
+      {
+        "verse": "4-6",
+        "nt": "",
+        "note": "Gott wird darüber nur lachen können",
+        "ntText": ""
+      },
+      {
+        "verse": "7",
+        "nt": "",
+        "note": "Jesus gibt Zeugnis von seiner Sohnschaft",
+        "ntText": ""
+      },
+      {
+        "verse": "8",
+        "nt": "",
+        "note": "Jesus wird herrschen",
+        "ntText": ""
+      },
+      {
+        "verse": "9",
+        "nt": "",
+        "note": "Jesus wird richten",
+        "ntText": ""
+      },
+      {
+        "verse": "10-12",
+        "nt": "",
+        "note": "Appell des Heiligen Geistes",
+        "ntText": ""
+      }
     ]
   },
   {
     "number": 3,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "Trotz Klage klingt Davids Gottvertrauen in seiner schwierigen Lage ganz deutlich durch.\n\"Bei dem HERRN ist die Rettung\" (V.9)",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 4,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David spricht die Torheit seiner Widersacher direkt an und freut sich, dass er bei seinem Gott sicher wohnen kann",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 5,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "Der Gesetzlose kann vor Gott nicht bestehen. Die Gerechten aber werden \"ewig jubeln\"",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 6,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David ist mit seiner menschlichen Weisheit am Ende. Trotz des tiefen Tales findet er in Gott neue Kraft, denn \"Der HERR hat mein Flehen gehört, der HERR nimmt mein Gebet an!\"",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 7,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David klagt über die Ungerechtigkeit, die ihm widerfährt und beteuert vor Gott seine Unschuld. Trotzdem will er die Gerechtigkeit Gottes, des Höchsten lobsingen",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 8,
+    "title": "",
     "book": 1,
     "author": "David",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": true,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "David preist die Größe Gottes und stellt diese zum Verhältnis zum Menschen. \"Was ist der Mensch\"",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 9,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1063 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1063 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 10,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 11,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1062 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1062 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 12,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 13,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 14,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 15,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 16,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1044 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1044 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 17,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 18,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1019 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1019 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 19,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 20,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1036 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1036 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 21,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1036 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1036 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 22,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1044 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1044 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 23,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 24,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 25,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 26,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 27,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 28,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 29,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 30,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1017 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1017 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 31,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 32,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1034 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1034 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 33,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1034 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1034 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 34,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 35,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 36,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 37,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 38,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 39,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 40,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 41,
+    "title": "",
     "book": 1,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 42,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 43,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 44,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "710 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "710 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 45,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1044 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1044 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 46,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "896 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "896 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 47,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1004 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1004 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 48,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "515 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "515 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 49,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 50,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 51,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1034 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1034 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 52,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 53,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 54,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 55,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 56,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 57,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1058 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1058 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 58,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1058 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1058 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 59,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1061 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1061 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 60,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1040 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1040 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 61,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 62,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 63,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1058 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1058 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 64,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 65,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 66,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "535 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "535 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 67,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 68,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1045 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1045 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 69,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 70,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 71,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 72,
+    "title": "",
     "book": 2,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 73,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "710 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "710 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 74,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "588 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "588 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 75,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "710 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "710 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 76,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "710 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "710 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 77,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 78,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 79,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "588 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "588 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 80,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 81,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "515 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "515 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 82,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "897 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "897 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 83,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "588 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "588 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 84,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "535 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "535 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 85,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 86,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 87,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 88,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1531 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1531 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 89,
+    "title": "",
     "book": 3,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 90,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1489 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1489 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 91,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 92,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 93,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 94,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "588 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "588 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 95,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 96,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1051 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1051 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 97,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1004 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1004 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 98,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1004 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1004 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 99,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1004 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1004 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 100,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1004 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1004 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 101,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 102,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "538 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "538 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 103,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1034 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1034 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 104,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 105,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1051 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1051 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 106,
+    "title": "",
     "book": 4,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1051 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1051 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 107,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 108,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1040 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1040 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 109,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 110,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1044 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1044 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 111,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 112,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 113,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 114,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 115,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "896 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "896 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 116,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 117,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 118,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1044 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1044 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 119,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "444 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "444 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 120,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 121,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 122,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 123,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 124,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 125,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 126,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 127,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 128,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 129,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "535 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "535 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 130,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 131,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 132,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1051 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1051 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 133,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 134,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "536 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "536 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 135,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1004 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1004 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 136,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1004 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1004 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 137,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "539 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "539 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 138,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "519 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "519 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 139,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1048 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1048 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 140,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 141,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1055 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1055 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 142,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1060 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1060 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 143,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 144,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1023 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1023 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 145,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "1015 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "1015 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 146,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "515 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "515 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 147,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "515 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "515 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 148,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "515 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "515 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 149,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "515 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "515 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   },
   {
     "number": 150,
+    "title": "",
     "book": 5,
     "author": "",
-    "themes": [
-
-    ],
-    "mood": "",
+    "year": "515 v. Chr.",
+    "theme": "",
+    "tags": [],
     "messianic": false,
-    "epoch": "515 v. Chr.",
-    "schluesselvers": "",
-    "versangabe": "",
+    "keyVerse": "",
+    "keyVerseRef": "",
+    "situation": "",
     "summary": "",
-    "crossrefs": [
-
-    ],
-    "godAttributes": [
-
-    ],
-    "righteousAttributes": [
-
-    ],
+    "crossRefs": [],
+    "godAttributes": [],
+    "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": [
-
-    ]
+    "prophecyRefs": []
   }
 ]
