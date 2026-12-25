@@ -1215,11 +1215,12 @@
     .mindmap-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1.4fr 1fr;
+      grid-template-columns: 1fr 1.38fr 1fr;
       grid-template-areas:
         "situation center themes"
-        "summary   center crossrefs";
-      gap: 24px;
+        "summary   center crossrefs"
+        "god       center righteous";
+      gap: 20px;
       align-items: center;
     }
 
@@ -1307,6 +1308,487 @@
     .mm-themes    { grid-area: themes;    animation: floatB 8.2s ease-in-out infinite 0.4s; }
     .mm-summary   { grid-area: summary;   animation: floatB 7.8s ease-in-out infinite 0.8s; }
     .mm-crossrefs { grid-area: crossrefs; animation: floatA 8.6s ease-in-out infinite 0.2s; }
+    .mm-god       { grid-area: god;       animation: floatA 8.0s ease-in-out infinite 0.6s; }
+    .mm-righteous { grid-area: righteous; animation: floatB 8.4s ease-in-out infinite 0.3s; }
+
+    .nav-arrow-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .nav-arrow-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* =====================================================================
+       9. GOTTES WESEN, DER GERECHTE & PROPHETIE
+       ===================================================================== */
+    .trait-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .trait-hero-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid var(--border-strong);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trait-hero-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .trait-card {
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .trait-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .trait-card.is-highlighted {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-card);
+    }
+
+    .trait-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trait-card-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .trait-refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .trait-ref-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .trait-ref-btn:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+      transform: translateY(-1px);
+    }
+
+    /* Der Gerechte – dynamische Mind Map um die zentrale Figur */
+    .righteous-mindmap {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      margin-top: 8px;
+    }
+
+    .righteous-mm-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .righteous-mm-edge {
+      stroke: var(--border-strong);
+      stroke-width: 0.35;
+      stroke-dasharray: 1.2 1.2;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .righteous-mm-edge.is-active {
+      stroke: var(--accent);
+      stroke-width: 0.65;
+      stroke-dasharray: none;
+    }
+
+    .righteous-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      width: 224px;
+      padding: 30px 20px;
+      border-radius: 30px;
+      background: var(--surface-solid);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .righteous-mm-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 225px;
+      z-index: 2;
+    }
+
+    .righteous-mm-node .trait-card {
+      padding: 16px 18px;
+      animation: floatA 7.8s ease-in-out infinite;
+    }
+
+    .righteous-mm-node.alt .trait-card {
+      animation: floatB 8.4s ease-in-out infinite 0.4s;
+    }
+
+    .righteous-mm-node:hover {
+      z-index: 4;
+    }
+
+    .righteous-mm-node:hover .trait-card {
+      animation-play-state: paused;
+      transform: none;
+      border-color: var(--accent);
+    }
+
+    .righteous-figure {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid var(--border-strong);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .righteous-figure svg {
+      width: 62px;
+      height: 62px;
+    }
+
+    /* Prophetie – kompakte, subtile Kennzahlen & Detailkarten */
+    .prophecy-kpi-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .prophecy-kpi-card {
+      position: relative;
+      min-width: 185px;
+      padding: 13px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-float);
+    }
+
+    .prophecy-kpi-card.is-messianic {
+      border-color: var(--border-strong);
+    }
+
+    .prophecy-kpi-card .mm-messianic-crest {
+      top: -11px;
+      right: -11px;
+      width: 28px;
+      height: 28px;
+      border-width: 2px;
+      box-shadow: 0 3px 10px rgba(154, 116, 22, 0.16);
+      pointer-events: none;
+    }
+
+    .prophecy-kpi-card .mm-messianic-crest svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .prophecy-kpi-card .kpi-label {
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+
+    .prophecy-kpi-card .kpi-value {
+      font-size: 24px;
+    }
+
+    /* Prophetie – Detailkarten der messianischen Psalmen */
+    .prophecy-jumpbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .prophecy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .prophecy-card {
+      position: relative;
+      padding: 26px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 34px rgba(154, 116, 22, 0.14), var(--shadow-card);
+    }
+
+    .prophecy-card .mm-messianic-crest {
+      top: -15px;
+      right: -15px;
+      width: 38px;
+      height: 38px;
+      pointer-events: none;
+    }
+
+    .prophecy-card .mm-messianic-crest svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .prophecy-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prophecy-refs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .prophecy-ref-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .prophecy-ref-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prophecy-ref-quote {
+      padding-left: 12px;
+      border-left: 2px solid var(--border-strong);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .prophecy-card.is-highlighted {
+      box-shadow: 0 0 0 4px var(--accent-soft), 0 14px 36px rgba(154, 116, 22, 0.22), var(--shadow-card);
+    }
+
+    /* Messianisch-Filter mit Kreuzsymbol und On/Off-Schalter */
+    .messianic-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .messianic-filter-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .messianic-filter-btn.is-on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .messianic-filter-cross {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .messianic-filter-btn.is-on .messianic-filter-cross {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .messianic-filter-cross svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .switch-track {
+      width: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--border);
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.16s ease;
+    }
+
+    .messianic-filter-btn.is-on .switch-track {
+      background: var(--accent);
+    }
+
+    .switch-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      transform: translateX(0);
+      transition: transform 0.16s ease;
+    }
+
+    .messianic-filter-btn.is-on .switch-thumb {
+      transform: translateX(12px);
+    }
+
+    .blb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .blb-link:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+      transform: translateY(-1px);
+    }
+
+    /* Dynamische Eingabezeilen im Bearbeiten-Modal */
+    .dyn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dyn-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dyn-row.prophecy-edit-row {
+      grid-template-columns: 0.7fr 0.9fr 1.6fr auto;
+    }
+
+    .prophecy-edit-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .dyn-remove-btn {
+      width: 34px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .dyn-remove-btn:hover {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
 
     @keyframes floatA {
       0%, 100% { transform: translateY(0); }
@@ -1516,10 +1998,35 @@
           "situation"
           "themes"
           "summary"
-          "crossrefs";
+          "crossrefs"
+          "god"
+          "righteous";
         gap: 16px;
       }
-      .mm-situation, .mm-themes, .mm-summary, .mm-crossrefs {
+      .mm-situation, .mm-themes, .mm-summary, .mm-crossrefs, .mm-god, .mm-righteous {
+        animation: none;
+      }
+      .righteous-mindmap {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .righteous-mm-lines {
+        display: none;
+      }
+      .righteous-center {
+        position: static;
+        transform: none;
+        width: 100%;
+      }
+      .righteous-mm-node {
+        position: static;
+        transform: none;
+        width: 100%;
+      }
+      .righteous-mm-node .trait-card,
+      .righteous-mm-node.alt .trait-card {
         animation: none;
       }
     }
@@ -1528,10 +2035,26 @@
       .side-rail {
         left: 50%;
         top: auto;
-        bottom: 16px;
+        bottom: 14px;
         transform: translateX(-50%);
         flex-direction: row;
         border-radius: 999px;
+        max-width: calc(100vw - 20px);
+        overflow-x: auto;
+        gap: 3px;
+        padding: 6px;
+      }
+      .rail-btn {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+      }
+      .prophecy-ref-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .dyn-row, .dyn-row.prophecy-edit-row {
+        grid-template-columns: 1fr;
       }
       .rail-btn::after {
         display: none;
@@ -1557,10 +2080,29 @@
         <path d="M12 5l1.9 5.1L19 12l-5.1 1.9L12 19l-1.9-5.1L5 12l5.1-1.9L12 5z"/>
       </svg>
     </button>
-    <button class="rail-btn" type="button" data-view="discover" data-tooltip="Entdecken" aria-label="Entdecken">
+    <button class="rail-btn" type="button" data-view="discover" data-tooltip="Alle Psalmen" aria-label="Alle Psalmen">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="god" data-tooltip="Gottes Wesen" aria-label="Gottes Wesen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="10.5" r="3"/>
+        <path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/>
+        <path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="righteous" data-tooltip="Der Gerechte" aria-label="Der Gerechte">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="prophecy" data-tooltip="Prophetie" aria-label="Prophetie">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 6.8v10.4M8.5 10.6h7"/>
       </svg>
     </button>
     <button class="rail-btn" type="button" data-view="stats" data-tooltip="Statistiken" aria-label="Statistiken">
@@ -1633,6 +2175,9 @@
   <main class="main-stage">
     <section id="view-home" class="view active"></section>
     <section id="view-discover" class="view"></section>
+    <section id="view-god" class="view"></section>
+    <section id="view-righteous" class="view"></section>
+    <section id="view-prophecy" class="view"></section>
     <section id="view-stats" class="view"></section>
     <section id="view-plans" class="view"></section>
     <section id="view-history" class="view"></section>
@@ -1655,11 +2200,39 @@
     /* =====================================================================
        1. KONSTANTEN & HILFSFUNKTIONEN
        ===================================================================== */
-    const STORAGE_KEY = "psalmen_studium_minimal_v2";
+    const STORAGE_KEY = "psalmen_studium_minimal_v3";
     const LOCAL_EDIT_KEY = "psalmen_studium_local_edits_v1";
     const THEME_KEY = "psalmen_studium_theme_minimal_v1";
     const PLAN_PROGRESS_KEY = "psalmen_studium_plan_progress_v1";
     const OBERTHEMEN = ["Lob", "Klage", "Vertrauen", "Frieden", "Weisheit", "Buße"];
+
+    function normalizeTraitList(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.map(item => {
+        if (typeof item === "string") return { trait: item.trim(), verse: "" };
+        if (item && typeof item === "object") {
+          return {
+            trait: String(item.trait || item.name || "").trim(),
+            verse: String(item.verse || item.vers || "").trim()
+          };
+        }
+        return null;
+      }).filter(item => item && item.trait);
+    }
+
+    function normalizeProphecyRefs(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.map(item => {
+        if (!item || typeof item !== "object") return null;
+        const ref = {
+          verse: String(item.verse || "").trim(),
+          nt: String(item.nt || item.ref || "").trim(),
+          note: String(item.note || "").trim(),
+          ntText: String(item.ntText || item.ntVerse || item.text || "").trim()
+        };
+        return (ref.verse || ref.nt || ref.note || ref.ntText) ? ref : null;
+      }).filter(Boolean);
+    }
 
     function normalizePsalm(raw) {
       const num = Number(raw.number);
@@ -1680,8 +2253,31 @@
         keyVerseRef,
         situation: raw.situation || "",
         summary: raw.summary || "",
-        crossRefs: Array.isArray(raw.crossRefs) ? raw.crossRefs : (Array.isArray(raw.crossrefs) ? raw.crossrefs : [])
+        crossRefs: Array.isArray(raw.crossRefs) ? raw.crossRefs : (Array.isArray(raw.crossrefs) ? raw.crossrefs : []),
+        godAttributes: normalizeTraitList(raw.godAttributes || raw.gottesWesen),
+        righteousAttributes: normalizeTraitList(raw.righteousAttributes || raw.derGerechte),
+        prophecyNote: String(raw.prophecyNote || "").trim(),
+        prophecyRefs: normalizeProphecyRefs(raw.prophecyRefs)
       };
+    }
+
+    function mergeWithSeedFields(entry) {
+      const seed = DEMO_PSALMS.find(d => Number(d.number) === Number(entry.number));
+      if (!seed) return entry;
+      const merged = { ...entry };
+      if ((!merged.godAttributes || !merged.godAttributes.length) && Array.isArray(seed.godAttributes) && seed.godAttributes.length) {
+        merged.godAttributes = normalizeTraitList(seed.godAttributes);
+      }
+      if ((!merged.righteousAttributes || !merged.righteousAttributes.length) && Array.isArray(seed.righteousAttributes) && seed.righteousAttributes.length) {
+        merged.righteousAttributes = normalizeTraitList(seed.righteousAttributes);
+      }
+      if (!merged.prophecyNote && seed.prophecyNote) {
+        merged.prophecyNote = seed.prophecyNote;
+      }
+      if ((!merged.prophecyRefs || !merged.prophecyRefs.length) && Array.isArray(seed.prophecyRefs) && seed.prophecyRefs.length) {
+        merged.prophecyRefs = normalizeProphecyRefs(seed.prophecyRefs);
+      }
+      return merged;
     }
 
     function escapeHtml(str) {
@@ -1715,9 +2311,9 @@
       `;
     }
 
-    function renderMessianicCross() {
+    function renderMessianicCross(psalmNum) {
       return `
-        <button type="button" class="messianic-cross-btn" data-filter-messianic="true" title="Messianische Psalmen anzeigen" aria-label="Messianische Psalmen anzeigen">
+        <button type="button" class="messianic-cross-btn" data-open-prophecy="${psalmNum}" title="Im Prophetie-Tab studieren" aria-label="Psalm ${psalmNum} im Prophetie-Tab studieren">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
             <path d="M12 3v18M6 9h12"/>
           </svg>
@@ -1734,35 +2330,52 @@
         "book": 1,
         "author": "Unbekannt",
         "themes": [
-          "Zwei Wege",
-          "Gottes Wort",
-          "Beständigkeit"
+    
         ],
-        "mood": "Weisheit",
+        "mood": "",
         "messianic": false,
-        "epoch": "Nachexilisch",
-        "schluesselvers": "Wie ein Baum, gepflanzt an Wasserbächen,\nder seine Frucht bringt zu seiner Zeit.",
-        "versangabe": "3",
-        "summary": "Stellt zwei Lebenswege gegenüber: Wer seine Freude am Wort Gottes hat, gleicht einem fruchtbaren Baum. Der Psalm dient als stilles Tor für den gesamten Psalter.",
+        "epoch": "444 v. Chr.",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "Der Gottlose und der Gerechte werden verglichen. Es wird deutlich, dass der Weg der Gerechten sehr viel begehrenswerter ist als der Weg der Gottlosen",
         "crossrefs": [
-          23,
-          90
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
+    
         ]
       },
       {
         "number": 2,
         "book": 1,
-        "author": "",
+        "author": "Unbekannt",
         "themes": [
-          "Messianisch"
+    
         ],
         "mood": "",
         "messianic": true,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1044 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "Ein Bündnis gegen Gott mündet unweigerlich in Zerstörung. Dieser Psalm spielt prophetisch auf das Ende der Drangsalszeit und die darauffolgende Herrschaft Christi im Tausendjährigen Reich an",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -1771,16 +2384,25 @@
         "book": 1,
         "author": "David",
         "themes": [
-          "Klagepsalm",
-          "Absalom"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David muss vor seinem eigenen Sohn Absalom fliehen und schreibt diesen Klagepsalm. Trotz Klage klingt Davids Gottvertrauen ganz deutlich durch.\n\"Bei dem HERRN ist die Rettung\" (V.9)",
+        "summary": "Trotz Klage klingt Davids Gottvertrauen in seiner schwierigen Lage ganz deutlich durch.\n\"Bei dem HERRN ist die Rettung\" (V.9)",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -1789,16 +2411,25 @@
         "book": 1,
         "author": "David",
         "themes": [
-          "Klagepsalm",
-          "Absalom"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David muss vor seinem eigenen Sohn Absalom fliehen und schreibt diesen weiteren Klagepsalm. Er spricht die Torheit seiner Widersacher direkt an und freut sich, dass er bei seinem Gott sicher wohnen kann",
+        "summary": "David spricht die Torheit seiner Widersacher direkt an und freut sich, dass er bei seinem Gott sicher wohnen kann",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -1807,15 +2438,25 @@
         "book": 1,
         "author": "David",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David beschreibt in diesem Klagepsalm, wie der gesetzlose nicht vor Gott bestehen kann. Die Gerechten aber werden \"ewig jubeln\"",
+        "summary": "Der Gesetzlose kann vor Gott nicht bestehen. Die Gerechten aber werden \"ewig jubeln\"",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -1824,15 +2465,25 @@
         "book": 1,
         "author": "David",
         "themes": [
-          "Bußpsalm"
+    
         ],
-        "mood": "Buße",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David schreibt diesen Bußpsalm und ist mit seiner menschlichen Weisheit am Ende. Trotz des tiefen Tales findet er in Gott neue Kraft, denn \"Der HERR hat mein Flehen gehört, der HERR nimmt mein Gebet an!\"",
+        "summary": "David ist mit seiner menschlichen Weisheit am Ende. Trotz des tiefen Tales findet er in Gott neue Kraft, denn \"Der HERR hat mein Flehen gehört, der HERR nimmt mein Gebet an!\"",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -1841,15 +2492,25 @@
         "book": 1,
         "author": "David",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David klagt in diesem Klagepsalm über die Ungerechtigkeit, die ihm widerfährt und beteuert vor Gott seine Unschuld. Trotzdem will er die Gerechtigkeit Gottes, des Höchsten lobsingen",
+        "summary": "David klagt über die Ungerechtigkeit, die ihm widerfährt und beteuert vor Gott seine Unschuld. Trotzdem will er die Gerechtigkeit Gottes, des Höchsten lobsingen",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -1858,34 +2519,52 @@
         "book": 1,
         "author": "David",
         "themes": [
-          "Lobpsalm",
-          "Messianisch"
+    
         ],
-        "mood": "Lob",
+        "mood": "",
         "messianic": true,
-        "epoch": "Königszeit",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David preist in diesem Lobpsalm die Größe Gottes und stellt diese zum Verhältnis zum Menschen. \"Was ist der Mensch\"",
+        "summary": "David preist die Größe Gottes und stellt diese zum Verhältnis zum Menschen. \"Was ist der Mensch\"",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 9,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm",
-          "Akrostichon"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1063 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David klagt in diesem Klagepsalm darüber, dass der Gottlose in seiner Gesetzlosigkeit lebt. Dieser wird aber nicht bestehen können, weil Gott sich den Elenden zuwendet und den Gottlosen richten wird. Der Psalm ist in der Form eines Akrostichons verfasst",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -1894,398 +2573,619 @@
         "book": 1,
         "author": "",
         "themes": [
-          "Akrostichon"
+    
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "In diesem Akrostichon beschreibt der Dichter den Gottlosen mit ungefähr 12 negativen Eigenschaften. Dieser Gottlose wird nicht vor Gott bestehen, weil der HERR für immer und ewig König ist",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 11,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Lobpsalm"
+    
         ],
-        "mood": "Lob",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1062 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "In diesem Lobpsalm preist David Gott dafür, dass er \"die Gerechtigkeit liebt\". \"die Aufrichtigen werden sein Angesicht schauen\"",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 12,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David beklagt in diesem Klagepsalm, dass die Treuen verschwunden sind, es gibt nur noch Lüge und Schmeichelei. Aber \"die Worte des HERRN sind reine Worte, in irdenem Tiegel geschmolzenes Silber, siebenmal geläutert\"",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 13,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David ist erschöpft und müde von den Anfechtungen, die er erdulden muss. In diesem Klagepsalm bringt er diese Verzweiflung vor Gott und findet Gnade und Zuversicht",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 14,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "Der Narr spricht: \"Es gibt keinen Gott\". David beklagt in diesem Klagepsalm die Gottlosigkeit der Gesetzlosen wendet dann aber den hoffnungsvollen Blick auf Gott, \"weil Gott bei dem Geschlecht der Gerechten ist!\"",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 15,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
     
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David gibt in fünf Versen 10 Voraussetzungen für Kinder Gottes. \"Wer dies tut, wird ewiglich nicht wanken.\"",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 16,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Lobpsalm",
-          "Messianisch"
+    
         ],
-        "mood": "Lob",
-        "messianic": true,
-        "epoch": "Königszeit",
+        "mood": "",
+        "messianic": false,
+        "epoch": "1044 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David lobt in diesem Lobpsalm Gott als den einzig wahren Gott, dem man völlig vertrauen kann. Wenn man zu den Heiligen gehört, wird die Seele nicht dem Totenreich preisgegeben werden",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 17,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David bringt in diesem Klagepsalm seine Notlage vor Gott, weil er sich vor seinen Todfeinden fürchtet. Trotzdem ist David zuversichtlich auf seine Begegnung mit seinem Gott",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 18,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Lobpsalm"
+    
         ],
-        "mood": "Lob",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1019 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David schreibt einen Lobpsalm als Vermächtnis, nachdem Gott ihn von allen seinen Feinden errettet hat",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 19,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Lobpsalm"
+    
         ],
-        "mood": "Lob",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David lobt in diesem Lobpsalm Gott für seine Schöpfung und sein Wort. Dieses perfekte Wort gibt ihm die Pflicht und Motivation ganz nach Gottes Willen zu leben",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 20,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
     
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1036 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David verfasst diesen Psalm, in dem das Volk Fürbitte für den König vor Gott bringt. Wer auf der Seite Gottes steht, steht immer auf der Siegerseite",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 21,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Lobpsalm"
+    
         ],
-        "mood": "Lob",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1036 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "In diesem Lobpsalm verherrlicht David und das Volk Gott für seinen Beistand und seinen Segen, wenn man Ihm vertraut",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 22,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm",
-          "Messianisch"
+    
         ],
-        "mood": "Klage",
-        "messianic": true,
-        "epoch": "Königszeit",
+        "mood": "",
+        "messianic": false,
+        "epoch": "1044 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David schreibt einen Klagepsalm, der prophetisch auf das Leiden des Messias hinweist. Auf diesen Psalm wird sich auch in den Evangelien bei der Kreuzigung bezogen",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 23,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Vertrauen",
-          "Hirtenbild",
-          "Führung"
+    
         ],
-        "mood": "Frieden",
-        "messianic": true,
-        "epoch": "Königszeit",
-        "schluesselvers": "Der HERR ist mein Hirte;\nmir wird nichts mangeln.",
-        "versangabe": "1–2",
-        "summary": "Ein persönliches Bekenntnis von Geborgenheit. Gott wird als fürsorglicher Hirte und Gastgeber beschrieben, der auch im dunklen Tal Gegenwart und Orientierung schenkt.",
+        "mood": "",
+        "messianic": false,
+        "epoch": "1015 v. Chr.",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
         "crossrefs": [
-          1,
-          90
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
+    
         ]
       },
       {
         "number": 24,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Messianisch"
+    
         ],
         "mood": "",
-        "messianic": true,
-        "epoch": "Königszeit",
+        "messianic": false,
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David spricht in diesem Psalm prophetisch über das zweite Kommen von Jesus, wenn Er als \"König der Herrlichkeit\" nach der Drangsal das Zepter ergreift und im Tausendjährigen Reich herrschen wird",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 25,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm",
-          "Akrostichon"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "In diesem Klagepsalm in der Form eines Akrostichons klagt David über seine Umstände, aber vor allem über seine Sündenlast. Trotzdem besingt er das Wesen Gottes und vertraut auf ihn",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 26,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David vergleicht sich selbst in diesem Klagepsalm mit seinem gottlosen Umfeld und bittet Gott seine Lauterkeit anzusehen und ihn zu begnadigen",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 27,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm",
-          "Jesus"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "In diesem Klagepsalm beschreibt David, wie er mit Gott in tiefen Leiden spricht in seiner Gegenwart Trost findet. Der Psalm weist gedankliche Parallelen zum Gerichtsprozess von Jesus auf",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 28,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David schreibt diesen Klagepsalm, in dem er über die Gottlosigkeit seiner Widersacher klagt. Aber Gott ist sein Fels und seine rettende Festung",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 29,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
     
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "In diesem Psalm wird von David die Herrlichkeit des HERRN besungen. Wenn man sich seiner Größe bewusst wird kann man nur eines antworten: \"Herrlichkeit\" (V.9)",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 30,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Lobpsalm"
+    
         ],
-        "mood": "Lob",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1017 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David preist in diesem Lobpsalm Gott für die Heilung von einer Krankheit. Durch alle Lebenssituationen soll Gott verherrlicht werden",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 31,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "In diesem Klagepsalm bringt David tiefes Gottvertrauen zum Ausdruck, obwohl er durch sehr schweres Leid geht. Seine Zeit und sein Geist sind Gott völlig anbefohlen",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 32,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Vertrauen",
-          "Buße",
-          "Bekehrung"
+    
         ],
-        "mood": "Buße",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
-        "schluesselvers": "Vers\nUmbruch \n„Hübsch oder nicht so?“\nFlop",
-        "versangabe": "5",
-        "summary": "David jubelt in diesem Bußpsalm über seinen Rettungsjubel, als Gott ihm seine Schuld völlig vergeben hat. Sie ist zugedeckt. Die Gerechten werden mit Gnade umgeben",
+        "epoch": "1034 v. Chr.",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2298,80 +3198,129 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1034 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "Gott wird in diesem Psalm besungen und verherrlicht. Sein Wort hat alles geschaffen und seine Augen schauen auf sein Werk uns seine Kinder",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 34,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Lobpsalm",
-          "Akrostichon"
+    
         ],
-        "mood": "Lob",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David schreibt diesen Lobpsalm in Form eines Akrostichons und lobt Gott dafür, dass er ihm immer beisteht obwohl er sich an einem Tiefpunkt in seinem Leben befindet",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 35,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Fluchpsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David ruft Gott in diesem Fluchpsalm auf Gerechtigkeit walten zu lassen und die ehemaligen Freunde, die zu Verrätern geworden sind, zu strafen",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 36,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
-          "Klagepsalm"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David beschreibt in diesem Klagepsalm die Tiefen der Bosheit der Gottlosen. Dann wechselt er aber die Blickrichtung und schaut auf Gottes Gerechtigkeit und Gnade",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 37,
         "book": 1,
-        "author": "David",
+        "author": "",
         "themes": [
     
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Königszeit",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
-        "summary": "David stellt das Schicksal des Gottlosen und das des Gerechten gegenüber. Es wird deutlich, dass der Gerechte zwar in diesem Leben Grund haben könnte neidisch auf den Gottlosen zu werden, aber im Blick auf das Ende werden alle Dinge dieser Welt wertlos",
+        "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2382,13 +3331,23 @@
         "themes": [
     
         ],
-        "mood": "Buße",
+        "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2401,11 +3360,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2418,11 +3387,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2435,11 +3414,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2452,11 +3441,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2469,11 +3468,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2486,11 +3495,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "710 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2503,11 +3522,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1044 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2520,11 +3549,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "896 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2537,11 +3576,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1004 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2554,11 +3603,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "515 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2571,11 +3630,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2588,11 +3657,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2603,13 +3682,23 @@
         "themes": [
     
         ],
-        "mood": "Buße",
+        "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1034 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2622,11 +3711,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2639,11 +3738,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2656,11 +3765,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2673,11 +3792,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2690,11 +3819,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2707,11 +3846,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1058 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2724,11 +3873,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1058 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2741,11 +3900,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1061 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2758,11 +3927,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1040 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2775,11 +3954,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2792,11 +3981,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2809,11 +4008,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1058 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2826,11 +4035,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2843,11 +4062,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2860,11 +4089,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "535 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2877,11 +4116,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2894,11 +4143,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1045 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2911,11 +4170,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2928,11 +4197,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2945,11 +4224,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2962,11 +4251,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2979,11 +4278,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "710 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -2996,11 +4305,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "588 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3013,11 +4332,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "710 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3030,11 +4359,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "710 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3047,11 +4386,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3064,11 +4413,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3081,11 +4440,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "588 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3098,11 +4467,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3115,11 +4494,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "515 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3132,11 +4521,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "897 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3149,11 +4548,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "588 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3166,11 +4575,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "535 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3183,11 +4602,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3200,11 +4629,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3217,11 +4656,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3234,11 +4683,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1531 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3251,32 +4710,49 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
       {
         "number": 90,
         "book": 4,
-        "author": "Mose",
+        "author": "",
         "themes": [
-          "Vergänglichkeit",
-          "Ewigkeit",
-          "Weisheit"
+    
         ],
-        "mood": "Klage",
+        "mood": "",
         "messianic": false,
-        "epoch": "Mose/Frühzeit",
-        "schluesselvers": "Lehre uns bedenken, dass wir sterben müssen,\nauf dass wir klug werden.",
-        "versangabe": "12",
-        "summary": "Das älteste überlieferte Gebet im Psalter. Es stellt die Kürze unseres Lebens neben die Ewigkeit Gottes und bittet darum, unsere Tage weise zu zählen.",
+        "epoch": "1489 v. Chr.",
+        "schluesselvers": "",
+        "versangabe": "",
+        "summary": "",
         "crossrefs": [
-          1,
-          23
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
+    
         ]
       },
       {
@@ -3288,11 +4764,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3305,11 +4791,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3322,11 +4818,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3339,11 +4845,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "588 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3356,11 +4872,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3373,11 +4899,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1051 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3390,11 +4926,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1004 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3407,11 +4953,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1004 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3424,11 +4980,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1004 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3441,11 +5007,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1004 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3458,11 +5034,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3473,13 +5059,23 @@
         "themes": [
     
         ],
-        "mood": "Buße",
+        "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "538 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3492,11 +5088,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1034 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3509,11 +5115,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3526,11 +5142,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1051 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3543,11 +5169,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1051 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3560,11 +5196,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3577,11 +5223,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1040 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3594,11 +5250,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3611,11 +5277,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1044 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3628,11 +5304,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3645,11 +5331,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3662,11 +5358,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3679,11 +5385,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3696,11 +5412,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "896 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3713,11 +5439,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3730,11 +5466,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3747,11 +5493,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1044 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3764,11 +5520,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "444 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3779,13 +5545,23 @@
         "themes": [
     
         ],
-        "mood": "Buße",
+        "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3798,11 +5574,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3815,11 +5601,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3832,11 +5628,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3849,11 +5655,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3866,11 +5682,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3883,11 +5709,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3900,11 +5736,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3917,11 +5763,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3934,11 +5790,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "535 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3951,11 +5817,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3968,11 +5844,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -3985,11 +5871,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1051 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4002,11 +5898,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4019,11 +5925,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "536 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4036,11 +5952,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1004 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4053,11 +5979,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1004 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4070,11 +6006,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "539 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4087,11 +6033,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "519 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4104,11 +6060,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1048 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4121,11 +6087,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4138,11 +6114,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1055 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4155,11 +6141,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1060 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4170,13 +6166,23 @@
         "themes": [
     
         ],
-        "mood": "Buße",
+        "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4189,11 +6195,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1023 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4206,11 +6222,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "1015 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4223,11 +6249,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "515 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4240,11 +6276,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "515 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4257,11 +6303,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "515 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4274,11 +6330,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "515 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       },
@@ -4291,11 +6357,21 @@
         ],
         "mood": "",
         "messianic": false,
-        "epoch": "Offen/Unbekannt",
+        "epoch": "515 v. Chr.",
         "schluesselvers": "",
         "versangabe": "",
         "summary": "",
         "crossrefs": [
+    
+        ],
+        "godAttributes": [
+    
+        ],
+        "righteousAttributes": [
+    
+        ],
+        "prophecyNote": "",
+        "prophecyRefs": [
     
         ]
       }
@@ -4309,6 +6385,9 @@
     let activePlanId = null;
     let planProgress = {};
     let featuredNumber = 23;
+    let highlightedGodTrait = "";
+    let highlightedRighteousTrait = "";
+    let targetProphecyPsalm = null;
     let editMode = false;
     let filters = {
       search: "",
@@ -4361,7 +6440,7 @@
         if (!res.ok) return;
         const parsed = await res.json();
         if (Array.isArray(parsed) && parsed.length > 0) {
-          psalms = parsed.map(normalizePsalm);
+          psalms = parsed.map(item => mergeWithSeedFields(normalizePsalm(item)));
           saveData(false);
           renderCurrentView();
         }
@@ -4374,7 +6453,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            psalms = parsed.map(normalizePsalm);
+            psalms = parsed.map(item => mergeWithSeedFields(normalizePsalm(item)));
             return;
           }
         }
@@ -4420,11 +6499,11 @@
       renderCurrentView();
     }
 
-    function openMessianicFilter(event) {
+    function openProphecyView(psalmNum = null, event = null) {
       if (event) event.stopPropagation();
       closeModal("detailModal");
-      filters.onlyMessianic = true;
-      switchView("discover");
+      targetProphecyPsalm = psalmNum ? Number(psalmNum) : null;
+      switchView("prophecy");
     }
 
     function pickRandomPsalm() {
@@ -4442,9 +6521,275 @@
     function renderCurrentView() {
       if (currentView === "home") renderHome();
       else if (currentView === "discover") renderDiscover();
+      else if (currentView === "god") renderGodView();
+      else if (currentView === "righteous") renderRighteousView();
+      else if (currentView === "prophecy") renderProphecyView();
       else if (currentView === "stats") renderStats();
       else if (currentView === "plans") renderPlans();
       else if (currentView === "history") renderHistory();
+    }
+
+    function collectTraits(field) {
+      const map = new Map();
+      sortedPsalms().forEach(p => {
+        (p[field] || []).forEach(item => {
+          const key = item.trait.trim();
+          if (!key) return;
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push({ number: p.number, verse: item.verse || "" });
+        });
+      });
+      return [...map.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "de"));
+    }
+
+    function renderGodIconSvg() {
+      return `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="10.5" r="3"/>
+          <path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/>
+          <path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/>
+        </svg>
+      `;
+    }
+
+    function renderPersonIconSvg() {
+      return `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/>
+        </svg>
+      `;
+    }
+
+    function renderTraitCardHtml(trait, refs, highlighted) {
+      return `
+        <article class="trait-card ${highlighted ? "is-highlighted" : ""}" data-trait-card="${escapeHtml(trait)}">
+          <div class="trait-card-head">
+            <h2 class="trait-card-title serif">${escapeHtml(trait)}</h2>
+            <span class="pill-muted">${refs.length}</span>
+          </div>
+          <div class="trait-refs">
+            ${refs.map(r => `
+              <button type="button" class="trait-ref-btn" data-open-psalm="${r.number}">
+                Psalm ${r.number}${r.verse ? `,${escapeHtml(r.verse)}` : ""}
+              </button>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderGodView() {
+      const container = document.getElementById("view-god");
+      const traits = collectTraits("godAttributes");
+      const totalRefs = traits.reduce((sum, [, refs]) => sum + refs.length, 0);
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Gottes Wesen</h1>
+          <p class="view-sub">Eigenschaften Gottes, die sich in den Psalmen finden lassen.</p>
+        </div>
+
+        <div class="card trait-hero">
+          <div class="trait-hero-icon">${renderGodIconSvg()}</div>
+          <div>
+            <div class="serif" style="font-size:20px;font-weight:700;">${traits.length} Eigenschaften</div>
+            <div style="font-size:13px;color:var(--text-muted);">${totalRefs} verknüpfte Psalmenstellen – klicke auf eine Stelle für die Detailansicht.</div>
+          </div>
+        </div>
+
+        ${traits.length ? `
+          <div class="trait-grid">
+            ${traits.map(([trait, refs]) => renderTraitCardHtml(trait, refs, trait === highlightedGodTrait)).join("")}
+          </div>
+        ` : `
+          <div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">
+            Noch keine Eigenschaften Gottes eingetragen. Ergänze sie im Bearbeiten-Modus eines Psalms.
+          </div>
+        `}
+      `;
+
+      container.querySelectorAll("[data-open-psalm]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.openPsalm)));
+      });
+
+      if (highlightedGodTrait) {
+        const target = [...container.querySelectorAll("[data-trait-card]")].find(el => el.dataset.traitCard === highlightedGodTrait);
+        if (target) {
+          requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "center" }));
+        }
+        highlightedGodTrait = "";
+      }
+    }
+
+    function renderRighteousView() {
+      const container = document.getElementById("view-righteous");
+      const traits = collectTraits("righteousAttributes");
+      const totalRefs = traits.reduce((sum, [, refs]) => sum + refs.length, 0);
+      const count = traits.length;
+      const stageHeight = count ? Math.max(540, 440 + Math.ceil(count / 2) * 58) : 340;
+
+      const positioned = traits.map(([trait, refs], i) => {
+        const angle = (-Math.PI / 2) + (i * (2 * Math.PI / count));
+        const x = 50 + Math.cos(angle) * 35;
+        const y = 50 + Math.sin(angle) * 37;
+        return { trait, refs, x, y, i };
+      });
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Der Gerechte</h1>
+          <p class="view-sub">Eigenschaften eines Gerechten, die sich aus den Psalmen entnehmen lassen.</p>
+        </div>
+
+        <div class="righteous-mindmap" style="min-height:${stageHeight}px;">
+          ${count ? `
+            <svg class="righteous-mm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              ${positioned.map(n => `
+                <line class="righteous-mm-edge" data-edge-idx="${n.i}" x1="50" y1="50" x2="${n.x.toFixed(2)}" y2="${n.y.toFixed(2)}" />
+              `).join("")}
+            </svg>
+          ` : ""}
+
+          <div class="righteous-center">
+            <div class="righteous-figure">${renderPersonIconSvg()}</div>
+            <div class="serif" style="font-size:22px;font-weight:700;">Der Gerechte</div>
+            <span class="pill">${count} Eigenschaften · ${totalRefs} Stellen</span>
+            ${!count ? `<p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">Ergänze Eigenschaften im Bearbeiten-Modus eines Psalms – sie erscheinen dann hier als Mind Map.</p>` : ""}
+          </div>
+
+          ${positioned.map(n => `
+            <div class="righteous-mm-node ${n.i % 2 === 1 ? "alt" : ""}" data-node-idx="${n.i}" style="left:${n.x.toFixed(2)}%;top:${n.y.toFixed(2)}%;">
+              ${renderTraitCardHtml(n.trait, n.refs, n.trait === highlightedRighteousTrait)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-node-idx]").forEach(nodeEl => {
+        const edge = container.querySelector(`[data-edge-idx="${nodeEl.dataset.nodeIdx}"]`);
+        if (!edge) return;
+        nodeEl.addEventListener("mouseenter", () => edge.classList.add("is-active"));
+        nodeEl.addEventListener("mouseleave", () => edge.classList.remove("is-active"));
+      });
+
+      container.querySelectorAll("[data-open-psalm]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.openPsalm)));
+      });
+
+      if (highlightedRighteousTrait) {
+        const target = [...container.querySelectorAll("[data-trait-card]")].find(el => el.dataset.traitCard === highlightedRighteousTrait);
+        if (target) {
+          requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "center" }));
+        }
+        highlightedRighteousTrait = "";
+      }
+    }
+
+    function renderProphecyView() {
+      const container = document.getElementById("view-prophecy");
+      const list = sortedPsalms().filter(p => p.messianic);
+      const totalNtRefs = list.reduce((sum, p) => sum + (p.prophecyRefs || []).length, 0);
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Prophetie</h1>
+          <p class="view-sub">Detailliertes Studium der messianischen Psalmen und ihrer neutestamentlichen Bezüge.</p>
+        </div>
+
+        <div class="prophecy-kpi-grid">
+          <div class="prophecy-kpi-card is-messianic">
+            <span class="mm-messianic-crest" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M12 3v18M6 9h12"/>
+              </svg>
+            </span>
+            <div class="kpi-label">Messianische Psalmen</div>
+            <div class="kpi-value serif" style="color:var(--accent);">${list.length}</div>
+          </div>
+          <div class="prophecy-kpi-card">
+            <div class="kpi-label">NT-Erfüllungen &amp; Bezüge</div>
+            <div class="kpi-value serif">${totalNtRefs}</div>
+          </div>
+        </div>
+
+        <div class="prophecy-jumpbar">
+          ${list.map(p => `<button type="button" class="btn-secondary" style="padding:6px 14px;font-size:12.5px;" data-prophecy-jump="${p.number}">Psalm ${p.number}</button>`).join("")}
+        </div>
+
+        <div class="prophecy-list">
+          ${list.map(p => `
+            <article class="card prophecy-card ${targetProphecyPsalm === Number(p.number) ? "is-highlighted" : ""}" id="prophecy-psalm-${p.number}">
+              <span class="mm-messianic-crest" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M12 3v18M6 9h12"/>
+                </svg>
+              </span>
+
+              <div class="prophecy-card-head">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                    ${renderBookBadge(p.book)}
+                    ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+                    <span class="author-meta">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></span>
+                  </div>
+                  <h2 class="serif" style="font-size:26px;line-height:1.15;">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:12.5px;" data-prophecy-open="${p.number}">Detailansicht →</button>
+                  <button type="button" class="btn-primary" style="padding:7px 14px;font-size:12.5px;" data-prophecy-edit="${p.number}">Bearbeiten</button>
+                </div>
+              </div>
+
+              ${p.summary ? `<p style="font-size:13.5px;color:var(--text-muted);line-height:1.58;margin-bottom:12px;">${escapeHtml(p.summary)}</p>` : ""}
+
+              ${p.prophecyNote ? `
+                <div style="padding:14px 16px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--border-strong);margin-bottom:12px;">
+                  <div class="mm-label" style="margin-bottom:5px;">Prophetische Bedeutung</div>
+                  <p style="font-size:13.5px;line-height:1.58;">${escapeHtml(p.prophecyNote)}</p>
+                </div>
+              ` : ""}
+
+              ${(p.prophecyRefs || []).length ? `
+                <div class="mm-label" style="margin-top:10px;">Vers &amp; NT-Bezug</div>
+                <div class="prophecy-refs">
+                  ${p.prophecyRefs.map(r => `
+                    <div class="prophecy-ref-row">
+                      <div class="prophecy-ref-head">
+                        <span class="pill">Psalm ${p.number}${r.verse ? `,${escapeHtml(r.verse)}` : ""}</span>
+                        <span class="pill-muted" style="font-weight:600;color:var(--text);">${escapeHtml(r.nt || "NT-Bezug")}</span>
+                        ${r.note ? `<span style="color:var(--text-muted);">${escapeHtml(r.note)}</span>` : ""}
+                      </div>
+                      ${r.ntText ? `<blockquote class="prophecy-ref-quote serif">„${escapeHtml(r.ntText)}“</blockquote>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              ` : (!p.prophecyNote ? `<p style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Prophetie-Notizen hinterlegt – klicke auf „Bearbeiten“, um Versbezüge hinzuzufügen.</p>` : "")}
+            </article>
+          `).join("")}
+        </div>
+      `;
+
+      if (targetProphecyPsalm) {
+        const targetEl = document.getElementById(`prophecy-psalm-${targetProphecyPsalm}`);
+        if (targetEl) {
+          requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }));
+        }
+        targetProphecyPsalm = null;
+      }
+
+      container.querySelectorAll("[data-prophecy-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(`prophecy-psalm-${btn.dataset.prophecyJump}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      container.querySelectorAll("[data-prophecy-open]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.prophecyOpen)));
+      });
+      container.querySelectorAll("[data-prophecy-edit]").forEach(btn => {
+        btn.addEventListener("click", () => openEditModal(Number(btn.dataset.prophecyEdit)));
+      });
     }
 
     function renderHome() {
@@ -4469,7 +6814,7 @@
             </div>
             <div class="home-actions">
               <button type="button" class="btn-secondary" id="homeRandomBtn">Anderer Vers</button>
-              <button type="button" class="btn-primary" id="homeDiscoverBtn">Entdecken</button>
+              <button type="button" class="btn-primary" id="homeDiscoverBtn">Alle Psalmen</button>
             </div>
           </div>
         </div>
@@ -4504,7 +6849,7 @@
 
       container.innerHTML = `
         <div class="view-header">
-          <h1 class="view-title serif">Entdecken</h1>
+          <h1 class="view-title serif">Alle Psalmen</h1>
           <p class="view-sub">Durchsuchen und Filtern aller Psalmen</p>
         </div>
 
@@ -4526,10 +6871,15 @@
             <option value="">Alle Autoren</option>
             ${authors.map(a => `<option value="${escapeHtml(a)}" ${filters.author === a ? "selected" : ""}>${escapeHtml(a)}</option>`).join("")}
           </select>
-          <label class="toggle-chip">
-            <input id="fMessianic" type="checkbox" ${filters.onlyMessianic ? "checked" : ""} />
-            Nur Messianisch
-          </label>
+          <button type="button" id="fMessianicBtn" class="messianic-filter-btn ${filters.onlyMessianic ? "is-on" : ""}" aria-pressed="${filters.onlyMessianic ? "true" : "false"}" title="Nur messianische Psalmen filtern">
+            <span class="messianic-filter-cross" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M12 3v18M6 9h12"/>
+              </svg>
+            </span>
+            <span>Messianisch</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </button>
           <span class="filter-count">${filtered.length} von ${psalms.length}</span>
         </div>
 
@@ -4553,7 +6903,7 @@
               </div>
               <div class="psalm-tags">
                 ${(p.tags || []).map(t => `<span class="pill-muted">${escapeHtml(t)}</span>`).join("")}
-                ${p.messianic ? renderMessianicCross() : ""}
+                ${p.messianic ? renderMessianicCross(p.number) : ""}
               </div>
             </article>
           `).join("")}
@@ -4574,7 +6924,10 @@
       document.getElementById("fTheme").onchange = e => { filters.theme = e.target.value; renderDiscover(); };
       document.getElementById("fTag").onchange = e => { filters.tag = e.target.value; renderDiscover(); };
       document.getElementById("fAuthor").onchange = e => { filters.author = e.target.value; renderDiscover(); };
-      document.getElementById("fMessianic").onchange = e => { filters.onlyMessianic = e.target.checked; renderDiscover(); };
+      document.getElementById("fMessianicBtn").onclick = () => {
+        filters.onlyMessianic = !filters.onlyMessianic;
+        renderDiscover();
+      };
 
       container.querySelectorAll("[data-open-psalm]").forEach(card => {
         card.addEventListener("click", () => {
@@ -4583,8 +6936,8 @@
           else openDetailModal(num);
         });
       });
-      container.querySelectorAll("[data-filter-messianic]").forEach(btn => {
-        btn.addEventListener("click", openMessianicFilter);
+      container.querySelectorAll("[data-open-prophecy]").forEach(btn => {
+        btn.addEventListener("click", e => openProphecyView(Number(btn.dataset.openProphecy), e));
       });
     }
 
@@ -4614,7 +6967,15 @@
       container.innerHTML = `
         <div class="view-header">
           <h1 class="view-title serif">Historie</h1>
-          <p class="view-sub">Scrolle durch die Zeitleiste (100 Jahre pro Abschnitt) – Psalmen fliegen beim Erreichen ihres Zeitraums ein.</p>
+          <p class="view-sub">Eine vermutliche Zeitleiste, wann die Psalmen verfasst worden sind. Die Jahreszahlen richten sich nach der Ausarbeitung der BLB.</p>
+          <a class="blb-link" href="https://www.blueletterbible.org/study/parallel/paral18.cfm" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>Blue Letter Bible (BLB) – Zeitleiste</span>
+          </a>
         </div>
 
         <div class="history-stage" id="historyStage">
@@ -4794,7 +7155,7 @@
       container.innerHTML = `
         <div class="view-header">
           <h1 class="view-title serif">Lesepläne</h1>
-          <p class="view-sub">Deine thematischen Pfade durch den Psalter.</p>
+          <p class="view-sub">Thematische Lesepläne aus den Psalmen</p>
         </div>
 
         <div class="plans-grid">
@@ -4878,8 +7239,8 @@
             <div class="kpi-label">Gesamt</div>
             <div class="kpi-value serif">${total}</div>
           </div>
-          <div class="card kpi-card is-messianic" data-filter-messianic="true" role="button" tabindex="0" aria-label="Messianische Psalmen im Entdecken-Tab anzeigen">
-            <button type="button" class="mm-messianic-crest" data-filter-messianic="true" title="Messianische Psalmen anzeigen" aria-label="Messianische Psalmen anzeigen">
+          <div class="card kpi-card is-messianic" data-open-prophecy="" role="button" tabindex="0" aria-label="Messianische Psalmen im Prophetie-Tab studieren">
+            <button type="button" class="mm-messianic-crest" data-open-prophecy="" title="Zum Prophetie-Tab" aria-label="Zum Prophetie-Tab">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
                 <path d="M12 3v18M6 9h12"/>
               </svg>
@@ -4949,8 +7310,8 @@
       container.querySelectorAll("[data-stat-theme]").forEach(btn => {
         btn.addEventListener("click", () => openDiscoverWithFilter({ theme: btn.dataset.statTheme }));
       });
-      container.querySelectorAll("[data-filter-messianic]").forEach(el => {
-        el.addEventListener("click", openMessianicFilter);
+      container.querySelectorAll("[data-open-prophecy]").forEach(el => {
+        el.addEventListener("click", e => openProphecyView(el.dataset.openProphecy || null, e));
       });
     }
 
@@ -4976,7 +7337,7 @@
 
           <section class="mm-center ${p.messianic ? "is-messianic" : ""}">
             ${p.messianic ? `
-              <button type="button" class="mm-messianic-crest" data-filter-messianic="true" title="Messianische Psalmen anzeigen" aria-label="Messianische Psalmen anzeigen">
+              <button type="button" class="mm-messianic-crest" data-open-prophecy="${p.number}" title="Im Prophetie-Tab studieren" aria-label="Psalm ${p.number} im Prophetie-Tab studieren">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 3v18M6 9h12"/>
                 </svg>
@@ -5022,12 +7383,46 @@
                 : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Parallelstellen.</span>`}
             </div>
           </article>
+
+          <article class="mm-node mm-god">
+            <div class="mm-label">Gottes Wesen</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${(p.godAttributes || []).length
+                ? p.godAttributes.map(item => `
+                    <button type="button" class="trait-ref-btn" data-jump-god="${escapeHtml(item.trait)}">
+                      ${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}
+                    </button>
+                  `).join("")
+                : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften hinterlegt.</span>`}
+            </div>
+          </article>
+
+          <article class="mm-node mm-righteous">
+            <div class="mm-label">Der Gerechte</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${(p.righteousAttributes || []).length
+                ? p.righteousAttributes.map(item => `
+                    <button type="button" class="trait-ref-btn" data-jump-righteous="${escapeHtml(item.trait)}">
+                      ${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}
+                    </button>
+                  `).join("")
+                : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften hinterlegt.</span>`}
+            </div>
+          </article>
         </div>
 
         <div class="mindmap-nav">
-          <button type="button" class="btn-secondary" id="prevPsalmBtn" ${prevPsalm ? "" : "disabled"}>← Vorheriger Psalm</button>
+          <button type="button" class="btn-secondary nav-arrow-btn" id="prevPsalmBtn" title="Vorheriger Psalm" aria-label="Vorheriger Psalm" ${prevPsalm ? "" : "disabled"}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
           <button type="button" class="btn-primary" id="editCurrentPsalmBtn">Bearbeiten</button>
-          <button type="button" class="btn-secondary" id="nextPsalmBtn" ${nextPsalm ? "" : "disabled"}>Nächster Psalm →</button>
+          <button type="button" class="btn-secondary nav-arrow-btn" id="nextPsalmBtn" title="Nächster Psalm" aria-label="Nächster Psalm" ${nextPsalm ? "" : "disabled"}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
         </div>
       `;
 
@@ -5047,8 +7442,22 @@
           openDiscoverWithFilter({ tag: btn.dataset.filterTag });
         });
       });
-      sheet.querySelectorAll("[data-filter-messianic]").forEach(btn => {
-        btn.addEventListener("click", openMessianicFilter);
+      sheet.querySelectorAll("[data-jump-god]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeModal("detailModal");
+          highlightedGodTrait = btn.dataset.jumpGod;
+          switchView("god");
+        });
+      });
+      sheet.querySelectorAll("[data-jump-righteous]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeModal("detailModal");
+          highlightedRighteousTrait = btn.dataset.jumpRighteous;
+          switchView("righteous");
+        });
+      });
+      sheet.querySelectorAll("[data-open-prophecy]").forEach(btn => {
+        btn.addEventListener("click", e => openProphecyView(Number(btn.dataset.openProphecy), e));
       });
 
       document.getElementById("detailModal").classList.add("open");
@@ -5072,7 +7481,11 @@
         keyVerse: "",
         situation: "",
         summary: "",
-        crossRefs: []
+        crossRefs: [],
+        godAttributes: [],
+        righteousAttributes: [],
+        prophecyNote: "",
+        prophecyRefs: []
       };
 
       const verseOnly = (p.keyVerseRef || "").replace(/^Psalm\s+\d+\s*,\s*/i, "").trim();
@@ -5156,6 +7569,29 @@
               <label for="eCrossRefs">Parallelstellen (Nummern, kommagetrennt)</label>
               <input id="eCrossRefs" class="form-input" type="text" value="${escapeHtml((p.crossRefs || []).join(", "))}" placeholder="z. B. 1, 90" />
             </div>
+
+            <div class="form-field full">
+              <label>Gottes Wesen (Eigenschaft &amp; Versangabe)</label>
+              <div class="dyn-list" id="eGodList"></div>
+              <button type="button" class="btn-secondary" id="addGodAttrBtn" style="padding:6px 14px;font-size:12px;width:fit-content;">+ Eigenschaft Gottes hinzufügen</button>
+            </div>
+
+            <div class="form-field full">
+              <label>Der Gerechte (Eigenschaft &amp; Versangabe)</label>
+              <div class="dyn-list" id="eRighteousList"></div>
+              <button type="button" class="btn-secondary" id="addRighteousAttrBtn" style="padding:6px 14px;font-size:12px;width:fit-content;">+ Eigenschaft des Gerechten hinzufügen</button>
+            </div>
+
+            <div class="form-field full">
+              <label for="eProphecyNote">Prophetische Bedeutung (messianisches Studium)</label>
+              <textarea id="eProphecyNote" class="form-textarea" placeholder="Hinweis zur messianischen Erfüllung…">${escapeHtml(p.prophecyNote || "")}</textarea>
+            </div>
+
+            <div class="form-field full">
+              <label>Prophetie-Bezüge (Vers · NT-Stelle · Notiz)</label>
+              <div class="dyn-list" id="eProphecyRefsList"></div>
+              <button type="button" class="btn-secondary" id="addProphecyRefBtn" style="padding:6px 14px;font-size:12px;width:fit-content;">+ NT-Bezug hinzufügen</button>
+            </div>
           </div>
 
           <div class="modal-footer">
@@ -5164,6 +7600,52 @@
           </div>
         </form>
       `;
+
+      function appendTraitRow(listEl, trait = "", verse = "") {
+        const row = document.createElement("div");
+        row.className = "dyn-row";
+        row.innerHTML = `
+          <input type="text" class="form-input" data-role="trait" placeholder="z. B. Hirte, Gerechtigkeit…" value="${escapeHtml(trait)}" />
+          <div class="input-affix">
+            <span class="input-affix-text prefix">V.</span>
+            <input type="text" class="form-input" data-role="verse" placeholder="z. B. 1–2" value="${escapeHtml(verse)}" />
+          </div>
+          <button type="button" class="dyn-remove-btn" aria-label="Zeile entfernen">×</button>
+        `;
+        row.querySelector(".dyn-remove-btn").onclick = () => row.remove();
+        listEl.appendChild(row);
+      }
+
+      function appendProphecyRefRow(listEl, verse = "", nt = "", note = "", ntText = "") {
+        const item = document.createElement("div");
+        item.className = "prophecy-edit-item";
+        item.innerHTML = `
+          <div class="dyn-row prophecy-edit-row">
+            <div class="input-affix">
+              <span class="input-affix-text prefix">V.</span>
+              <input type="text" class="form-input" data-role="verse" placeholder="7" value="${escapeHtml(verse)}" />
+            </div>
+            <input type="text" class="form-input" data-role="nt" placeholder="z. B. Mt 3,17" value="${escapeHtml(nt)}" />
+            <input type="text" class="form-input" data-role="note" placeholder="Kurze Notiz…" value="${escapeHtml(note)}" />
+            <button type="button" class="dyn-remove-btn" aria-label="Zeile entfernen">×</button>
+          </div>
+          <textarea class="form-textarea" data-role="ntText" style="min-height:60px;" placeholder="Verstext des NT-Bezugs eintragen…">${escapeHtml(ntText)}</textarea>
+        `;
+        item.querySelector(".dyn-remove-btn").onclick = () => item.remove();
+        listEl.appendChild(item);
+      }
+
+      const godListEl = document.getElementById("eGodList");
+      const righteousListEl = document.getElementById("eRighteousList");
+      const prophecyRefsListEl = document.getElementById("eProphecyRefsList");
+
+      (p.godAttributes || []).forEach(item => appendTraitRow(godListEl, item.trait, item.verse));
+      (p.righteousAttributes || []).forEach(item => appendTraitRow(righteousListEl, item.trait, item.verse));
+      (p.prophecyRefs || []).forEach(item => appendProphecyRefRow(prophecyRefsListEl, item.verse, item.nt, item.note, item.ntText));
+
+      document.getElementById("addGodAttrBtn").onclick = () => appendTraitRow(godListEl);
+      document.getElementById("addRighteousAttrBtn").onclick = () => appendTraitRow(righteousListEl);
+      document.getElementById("addProphecyRefBtn").onclick = () => appendProphecyRefRow(prophecyRefsListEl);
 
       document.getElementById("eNumber").addEventListener("input", e => {
         const prefix = document.getElementById("eVersePrefix");
@@ -5183,6 +7665,23 @@
         const rawVerse = document.getElementById("eKeyVerseRef").value.trim().replace(/^Psalm\s+\d+\s*,\s*/i, "").trim();
         const keyVerseRef = rawVerse ? `Psalm ${number},${rawVerse}` : "";
 
+        const godAttributes = [...godListEl.querySelectorAll(".dyn-row")].map(row => ({
+          trait: row.querySelector('[data-role="trait"]').value.trim(),
+          verse: row.querySelector('[data-role="verse"]').value.trim()
+        })).filter(item => item.trait);
+
+        const righteousAttributes = [...righteousListEl.querySelectorAll(".dyn-row")].map(row => ({
+          trait: row.querySelector('[data-role="trait"]').value.trim(),
+          verse: row.querySelector('[data-role="verse"]').value.trim()
+        })).filter(item => item.trait);
+
+        const prophecyRefs = [...prophecyRefsListEl.querySelectorAll(".prophecy-edit-item")].map(item => ({
+          verse: item.querySelector('[data-role="verse"]').value.trim(),
+          nt: item.querySelector('[data-role="nt"]').value.trim(),
+          note: item.querySelector('[data-role="note"]').value.trim(),
+          ntText: item.querySelector('[data-role="ntText"]').value.trim()
+        })).filter(item => item.verse || item.nt || item.note || item.ntText);
+
         const updated = {
           number,
           title: document.getElementById("eTitle").value.trim(),
@@ -5199,7 +7698,11 @@
           crossRefs: document.getElementById("eCrossRefs").value
             .split(",")
             .map(s => parseInt(s.trim(), 10))
-            .filter(n => n >= 1 && n <= 150 && n !== number)
+            .filter(n => n >= 1 && n <= 150 && n !== number),
+          godAttributes,
+          righteousAttributes,
+          prophecyNote: document.getElementById("eProphecyNote").value.trim(),
+          prophecyRefs
         };
 
         const idx = psalms.findIndex(item => Number(item.number) === number);
