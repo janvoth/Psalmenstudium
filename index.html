@@ -27,6 +27,15 @@
       --input-bg: #ffffff;
       --rail-hover-bg: #ffffff;
       --rail-hover-shadow: 0 2px 10px rgba(31, 48, 74, 0.1);
+
+      /* Mosaik Oberthemen Farben (Light) */
+      --m-klage-bg: #fdeaea; --m-klage-bd: #e53935; --m-klage-tx: #9e1b18;
+      --m-lob-bg: #e8f5e9; --m-lob-bd: #2e7d32; --m-lob-tx: #1b5e20;
+      --m-geschichtlich-bg: #e1f5fe; --m-geschichtlich-bd: #29b6f6; --m-geschichtlich-tx: #026391;
+      --m-weisheit-bg: #e3edf9; --m-weisheit-bd: #1e5aa8; --m-weisheit-tx: #143f78;
+      --m-busse-bg: #fff8e1; --m-busse-bd: #fbc02d; --m-busse-tx: #7a5800;
+      --m-fluch-bg: #f3e5f5; --m-fluch-bd: #8e24aa; --m-fluch-tx: #5c1370;
+      --m-empty-bg: rgba(255,255,255,0.65); --m-empty-bd: rgba(31,41,55,0.12); --m-empty-tx: #8c95a3;
     }
 
     :root[data-theme="dark"] {
@@ -48,6 +57,15 @@
       --input-bg: #111824;
       --rail-hover-bg: rgba(255, 255, 255, 0.14);
       --rail-hover-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+
+      /* Mosaik Oberthemen Farben (Dark) */
+      --m-klage-bg: rgba(229,57,53,0.22); --m-klage-bd: #ef5350; --m-klage-tx: #ffcdd2;
+      --m-lob-bg: rgba(46,125,50,0.26); --m-lob-bd: #66bb6a; --m-lob-tx: #c8e6c9;
+      --m-geschichtlich-bg: rgba(41,182,246,0.2); --m-geschichtlich-bd: #29b6f6; --m-geschichtlich-tx: #b3e5fc;
+      --m-weisheit-bg: rgba(30,90,168,0.3); --m-weisheit-bd: #5c9ce6; --m-weisheit-tx: #d0e4fb;
+      --m-busse-bg: rgba(251,192,45,0.2); --m-busse-bd: #fbc02d; --m-busse-tx: #fff1b8;
+      --m-fluch-bg: rgba(142,36,170,0.26); --m-fluch-bd: #ba68c8; --m-fluch-tx: #e1bee7;
+      --m-empty-bg: rgba(255,255,255,0.04); --m-empty-bd: rgba(255,255,255,0.12); --m-empty-tx: #64748b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -76,19 +94,19 @@
       position: relative; width: 40px; height: 40px; border-radius: 14px; border: 1px solid transparent;
       background: transparent; color: var(--text-muted); display: inline-flex; align-items: center;
       justify-content: center; cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .rail-btn:hover { color: var(--text); background: var(--rail-hover-bg); border-color: var(--border); box-shadow: var(--rail-hover-shadow); }
     .rail-btn.active { color: var(--accent); background: var(--accent-soft); border-color: var(--border-strong); }
     .rail-btn.active:hover { color: var(--accent); background: var(--rail-hover-bg); border-color: var(--border-strong); box-shadow: var(--rail-hover-shadow); }
-    .rail-btn svg { width: 19px; height: 19px; }
+    .rail-btn svg { width: 19px; height: 19px; display: block; shape-rendering: geometricPrecision; }
     .rail-btn::after {
       content: attr(data-tooltip); position: absolute; left: 52px; padding: 5px 10px; border-radius: 10px;
       background: var(--surface-solid); color: var(--text); border: 1px solid var(--border);
       box-shadow: var(--shadow-float); font-size: 12px; font-weight: 500; white-space: nowrap;
-      opacity: 0; pointer-events: none; transform: translateX(-4px); transition: opacity 0.16s ease, transform 0.16s ease;
+      opacity: 0; pointer-events: none; transition: opacity 0.14s ease;
     }
-    .rail-btn:hover::after { opacity: 1; transform: translateX(0); }
+    .rail-btn:hover::after { opacity: 1; }
 
     /* =====================================================================
        3. TOP-RIGHT MENU
@@ -148,11 +166,18 @@
     }
     .btn-secondary:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .btn-secondary:disabled { opacity: 0.42; cursor: default; transform: none; }
+    .btn-icon-round {
+      width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-solid); color: var(--text); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; transition: border-color 0.16s ease, transform 0.15s ease, color 0.16s ease;
+    }
+    .btn-icon-round:hover { border-color: var(--border-strong); color: var(--accent); transform: translateY(-1px); }
+    .btn-icon-round svg { width: 17px; height: 17px; shape-rendering: geometricPrecision; }
     .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
     .pill-muted { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); background: var(--surface-soft); }
 
     .book-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 24px; color: var(--accent); flex-shrink: 0; }
-    .book-badge svg { width: 100%; height: 100%; overflow: visible; }
+    .book-badge svg { width: 100%; height: 100%; overflow: visible; shape-rendering: geometricPrecision; }
     .author-meta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; color: var(--text-muted); }
     .author-icon { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; flex-shrink: 0; }
     .author-icon svg { width: 100%; height: 100%; }
@@ -163,7 +188,7 @@
       cursor: pointer; flex-shrink: 0; transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
     }
     .messianic-cross-btn:hover { transform: scale(1.08); background: var(--accent); color: var(--accent-text); }
-    .messianic-cross-btn svg { width: 14px; height: 14px; }
+    .messianic-cross-btn svg { width: 14px; height: 14px; shape-rendering: geometricPrecision; }
 
     /* =====================================================================
        5. HOME VIEW
@@ -182,7 +207,6 @@
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
     .home-verse-pill:hover { transform: translateY(-1px); box-shadow: var(--shadow-float); }
-    .home-verse-author { font-weight: 400; color: var(--text-muted); }
     .home-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
     /* =====================================================================
@@ -200,17 +224,80 @@
     .filter-count { font-size: 12px; color: var(--text-muted); margin-left: auto; }
     .psalm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
     .psalm-card {
-      padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border);
+      position: relative; padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border);
       box-shadow: var(--shadow-float); cursor: pointer; display: flex; flex-direction: column;
       justify-content: space-between; min-height: 185px;
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .psalm-card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-card); }
+    .psalm-card-crest { position: absolute; top: -11px; right: -11px; z-index: 5; width: 30px; height: 30px; background: var(--surface-solid); border: 2px solid var(--accent); box-shadow: 0 4px 12px rgba(154, 116, 22, 0.18); }
     .psalm-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .psalm-num { font-size: 20px; font-weight: 700; line-height: 1.15; }
     .psalm-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--text-muted); margin-top: 6px; }
     .psalm-excerpt { font-size: 13.5px; line-height: 1.5; margin: 10px 0 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .psalm-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    /* =====================================================================
+       6b. MOSAIK DER PSALMEN (150 KACHELN + SCHARFER TOOLTIP)
+       ===================================================================== */
+    .mosaic-controls { padding: 16px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .mosaic-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .mosaic-mode-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .mosaic-mode-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--input-bg);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 500; font-family: inherit; cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .mosaic-mode-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .mosaic-mode-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+    .mosaic-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+    .mosaic-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .mosaic-swatch { width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid transparent; flex-shrink: 0; }
+    .mosaic-books { display: flex; flex-direction: column; gap: 16px; }
+    .mosaic-book-card { padding: 18px 20px 20px; }
+    .mosaic-book-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .mosaic-roman {
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--accent-soft); color: var(--accent); font-family: Georgia, serif; font-weight: 700;
+      font-size: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .mosaic-book-title { font-size: 19px; font-weight: 700; }
+    .mosaic-book-range { font-size: 12.5px; color: var(--text-muted); margin-left: 4px; }
+    .mosaic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+    .mosaic-tile {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 9px; border: 1.5px solid var(--m-empty-bd);
+      background: var(--m-empty-bg); color: var(--m-empty-tx); font-family: inherit; font-size: 11.5px;
+      font-weight: 600; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      user-select: none; transition: opacity 0.14s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .mosaic-tile:hover, .mosaic-tile:focus-visible { z-index: 4; box-shadow: 0 3px 10px rgba(0,0,0,0.12); outline: none; }
+    .mosaic-tile.is-dimmed { opacity: 0.18; }
+    .mosaic-tile.mt-Klage { background: var(--m-klage-bg); border-color: var(--m-klage-bd); color: var(--m-klage-tx); }
+    .mosaic-tile.mt-Lob { background: var(--m-lob-bg); border-color: var(--m-lob-bd); color: var(--m-lob-tx); }
+    .mosaic-tile.mt-Geschichtlich { background: var(--m-geschichtlich-bg); border-color: var(--m-geschichtlich-bd); color: var(--m-geschichtlich-tx); }
+    .mosaic-tile.mt-Weisheit { background: var(--m-weisheit-bg); border-color: var(--m-weisheit-bd); color: var(--m-weisheit-tx); }
+    .mosaic-tile.mt-Buße { background: var(--m-busse-bg); border-color: var(--m-busse-bd); color: var(--m-busse-tx); }
+    .mosaic-tile.mt-Fluch { background: var(--m-fluch-bg); border-color: var(--m-fluch-bd); color: var(--m-fluch-tx); }
+    .mosaic-tile.hl-stufen { background: var(--m-lob-bg); border-color: var(--m-lob-bd); color: var(--m-lob-tx); }
+    .mosaic-tile.hl-mess { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .mosaic-tile.has-mess-dot::after {
+      content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--accent);
+    }
+
+    /* Razor-sharp Hover-Tooltip (OHNE backdrop-filter, OHNE transform-Transition) */
+    .mosaic-tooltip {
+      position: fixed; z-index: 200; pointer-events: none; display: none;
+      padding: 9px 12px; border-radius: 12px; background: var(--surface-solid);
+      color: var(--text); border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      min-width: 155px; max-width: 245px; font-size: 12px; line-height: 1.35;
+    }
+    .mosaic-tooltip.visible { display: block; }
+    .mtt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 2px; }
+    .mtt-theme { font-size: 10.5px; font-weight: 600; color: var(--accent); }
+    .mtt-title { color: var(--text); margin-bottom: 2px; }
+    .mtt-meta { font-size: 11px; color: var(--text-muted); }
 
     /* =====================================================================
        7. HISTORY TIMELINE
@@ -313,7 +400,7 @@
     .wordmap-count { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
     /* =====================================================================
-       10. DETAIL MIND-MAP MODAL (COMPACT & ALIGN-ITEMS: FLEX-START)
+       10. DETAIL MIND-MAP MODAL (BLUR ONLY WHEN OPEN, NON-OVERLAPPING CREST)
        ===================================================================== */
     @keyframes mmFloat {
       0%, 100% {
@@ -325,12 +412,12 @@
         box-shadow: var(--shadow-card);
       }
     }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: var(--backdrop); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-    #detailModal { display: flex; align-items: flex-start; justify-content: center; padding: 20px 16px 32px; overflow-y: auto; }
-    .mindmap-wrap { width: min(1060px, 100%); max-height: none; margin: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; transform: translateY(10px) scale(0.98); transition: transform 0.24s ease; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: var(--backdrop); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    #detailModal { display: flex; align-items: flex-start; justify-content: center; padding: 28px 16px 32px; overflow-y: auto; }
+    .mindmap-wrap { width: min(1060px, 100%); max-height: none; margin: auto; padding: 20px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: translateY(10px) scale(0.98); transition: transform 0.24s ease; }
     .modal-backdrop.open .mindmap-wrap { transform: translateY(0) scale(1); }
-    .mindmap-grid { width: 100%; display: grid; grid-template-columns: 1fr 1.38fr 1fr; grid-template-areas: "situation center themes" "summary center crossrefs" "god center righteous"; gap: 12px; align-items: flex-start; }
+    .mindmap-grid { width: 100%; display: grid; grid-template-columns: 1fr 1.38fr 1fr; grid-template-areas: "situation center themes" "summary center crossrefs" "god center righteous"; gap: 18px; align-items: flex-start; }
     .mm-node {
       padding: 14px 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float); color: var(--text);
       animation: mmFloat 4.8s ease-in-out infinite;
@@ -346,7 +433,7 @@
     .tag-filter-btn { cursor: pointer; font-family: inherit; }
     .tag-filter-btn:hover { border-color: var(--border-strong); color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
     .mm-center {
-      grid-area: center; position: relative; padding: 24px 22px; border-radius: 24px; background: var(--surface-solid); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card); text-align: center;
+      grid-area: center; position: relative; z-index: 10; padding: 24px 22px; border-radius: 24px; background: var(--surface-solid); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card); text-align: center;
       animation: mmFloat 5.4s ease-in-out infinite;
       animation-delay: 0.3s;
       will-change: transform, box-shadow;
@@ -358,9 +445,9 @@
       box-shadow: var(--shadow-card);
     }
     .mm-center.is-messianic { border: 3px solid var(--accent); box-shadow: 0 0 0 1px var(--accent-soft), 0 18px 46px rgba(154, 116, 22, 0.22), var(--shadow-card); }
-    .mm-messianic-crest { position: absolute; top: -18px; right: -18px; z-index: 10; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface-solid); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(154, 116, 22, 0.25); }
+    .mm-messianic-crest { position: absolute; top: -16px; right: -12px; z-index: 20; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface-solid); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(154, 116, 22, 0.25); }
     .mm-messianic-crest:hover { transform: scale(1.08); background: var(--accent); color: var(--accent-text); }
-    .mm-messianic-crest svg { width: 18px; height: 18px; }
+    .mm-messianic-crest svg { width: 17px; height: 17px; shape-rendering: geometricPrecision; }
     .mm-situation { grid-area: situation; animation-delay: 0s; }
     .mm-themes { grid-area: themes; animation-delay: 0.7s; }
     .mm-summary { grid-area: summary; animation-delay: 1.3s; }
@@ -511,61 +598,70 @@
       .plan-map-card { height: calc(100vh - 265px); }
       .history-century { grid-template-columns: 132px 1fr; gap: 16px; min-height: 54%; }
       .history-year-label { font-size: 16px; }
+      .mosaic-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Schwebende linke Icon-Leiste -->
+  <!-- Schwebende linke Icon-Leiste (Reihenfolge: Start, Alle Psalmen, Mosaik, Statistiken, Gottes Wesen, Der Gerechte, Prophetie, Stufenlieder, Lesepläne, Historie) -->
   <nav class="side-rail" aria-label="Navigation">
     <button class="rail-btn active" type="button" data-view="home" data-tooltip="Start" aria-label="Start">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <path d="M12 5l1.9 5.1L19 12l-5.1 1.9L12 19l-1.9-5.1L5 12l5.1-1.9L12 5z"/>
       </svg>
     </button>
     <button class="rail-btn" type="button" data-view="discover" data-tooltip="Alle Psalmen" aria-label="Alle Psalmen">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
       </svg>
     </button>
+    <button class="rail-btn" type="button" data-view="mosaic" data-tooltip="Mosaik" aria-label="Mosaik">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="stats" data-tooltip="Statistiken" aria-label="Statistiken">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <path d="M6 19v-7M12 19V5M18 19v-10"/>
+      </svg>
+    </button>
     <button class="rail-btn" type="button" data-view="god" data-tooltip="Gottes Wesen" aria-label="Gottes Wesen">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <circle cx="12" cy="10.5" r="3"/>
         <path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/>
         <path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/>
       </svg>
     </button>
     <button class="rail-btn" type="button" data-view="righteous" data-tooltip="Der Gerechte" aria-label="Der Gerechte">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <circle cx="12" cy="8" r="4"/>
         <path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/>
       </svg>
     </button>
     <button class="rail-btn" type="button" data-view="prophecy" data-tooltip="Prophetie" aria-label="Prophetie">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <path d="M12 6.8v10.4M8.5 10.6h7"/>
       </svg>
     </button>
     <button class="rail-btn" type="button" data-view="stufenlieder" data-tooltip="Stufenlieder" aria-label="Stufenlieder">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <path d="M4 19h5v-5h5V9h5V5"/>
       </svg>
     </button>
-    <button class="rail-btn" type="button" data-view="stats" data-tooltip="Statistiken" aria-label="Statistiken">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 19v-7M12 19V5M18 19v-10"/>
-      </svg>
-    </button>
     <button class="rail-btn" type="button" data-view="plans" data-tooltip="Lesepläne" aria-label="Lesepläne">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <path d="M5 4a2 2 0 0 1 2-2h11v18H7a2 2 0 0 0-2 2V4z"/>
         <path d="M5 18a2 2 0 0 1 2-2h11"/>
       </svg>
     </button>
     <button class="rail-btn" type="button" data-view="history" data-tooltip="Historie" aria-label="Historie">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <polyline points="12 7 12 12 15.5 14"/>
       </svg>
@@ -575,7 +671,7 @@
   <!-- Schwebender Menü-Button oben rechts -->
   <div class="menu-anchor">
     <button class="menu-fab" type="button" id="menuToggleBtn" aria-label="Menü öffnen">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" shape-rendering="geometricPrecision" aria-hidden="true">
         <line x1="4" y1="7" x2="20" y2="7"/>
         <line x1="4" y1="12" x2="20" y2="12"/>
         <line x1="4" y1="17" x2="20" y2="17"/>
@@ -626,14 +722,18 @@
   <main class="main-stage">
     <section id="view-home" class="view active"></section>
     <section id="view-discover" class="view"></section>
+    <section id="view-mosaic" class="view"></section>
+    <section id="view-stats" class="view"></section>
     <section id="view-god" class="view"></section>
     <section id="view-righteous" class="view"></section>
     <section id="view-prophecy" class="view"></section>
     <section id="view-stufenlieder" class="view"></section>
-    <section id="view-stats" class="view"></section>
     <section id="view-plans" class="view"></section>
     <section id="view-history" class="view"></section>
   </main>
+
+  <!-- Razor-sharp Mosaik-Tooltip -->
+  <div class="mosaic-tooltip" id="mosaicTooltip" role="tooltip" aria-hidden="true"></div>
 
   <!-- Modals -->
   <div class="modal-backdrop" id="detailModal">
@@ -652,7 +752,15 @@
     const LOCAL_EDIT_KEY = "psalmen_studium_local_edits_v1";
     const THEME_KEY = "psalmen_studium_theme_minimal_v1";
     const PLAN_PROGRESS_KEY = "psalmen_studium_plan_progress_v1";
-    const OBERTHEMEN = ["Klage", "Lob", "Weisheit", "Buße", "Geschichtlich", "Fluch"];
+    const OBERTHEMEN = ["Klage", "Lob", "Geschichtlich", "Weisheit", "Buße", "Fluch"];
+    const MOSAIC_BOOKS = [
+      { id: 1, roman: "I",   label: "Buch 1", start: 1,   end: 41 },
+      { id: 2, roman: "II",  label: "Buch 2", start: 42,  end: 72 },
+      { id: 3, roman: "III", label: "Buch 3", start: 73,  end: 89 },
+      { id: 4, roman: "IV",  label: "Buch 4", start: 90,  end: 106 },
+      { id: 5, roman: "V",   label: "Buch 5", start: 107, end: 150 }
+    ];
+    const STUFENLIEDER_SET = new Set([120,121,122,123,124,125,126,127,128,129,130,131,132,133,134]);
     const DEMO_PSALMS = [];
 
     let psalms = [];
@@ -666,6 +774,8 @@
     let righteousSearchQuery = "";
     let targetProphecyPsalm = null;
     let editMode = false;
+    let mosaicMode = "themes"; // themes | stufenlieder | messianic
+    let mosaicAuthor = "";
     let filters = {
       search: "",
       book: "",
@@ -675,6 +785,8 @@
       onlyMessianic: false,
       onlyStufenlieder: false
     };
+
+    const mosaicTooltipEl = document.getElementById("mosaicTooltip");
 
     /* =====================================================================
        NORMALISIERUNG & HILFSFUNKTIONEN
@@ -745,7 +857,7 @@
       const b = [1, 2, 3, 4, 5].includes(Number(bookNum)) ? Number(bookNum) : 1;
       return `
         <span class="book-badge" title="Buch ${b}" aria-label="Buch ${b}">
-          <svg viewBox="0 0 24 26" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 24 26" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
             <path d="M4.5 3.5A2.5 2.5 0 0 1 7 1h12.5v22H7a2.5 2.5 0 0 0-2.5 2.5V3.5Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
             <path d="M4.5 21.5A2.5 2.5 0 0 1 7 19h12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             <text x="12.6" y="13.8" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">${b}</text>
@@ -765,10 +877,10 @@
       `;
     }
 
-    function renderMessianicCross(psalmNum) {
+    function renderMessianicCross(psalmNum, extraClass = "") {
       return `
-        <button type="button" class="messianic-cross-btn" data-open-prophecy="${psalmNum}" title="Im Prophetie-Tab studieren" aria-label="Psalm ${psalmNum} im Prophetie-Tab studieren">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <button type="button" class="messianic-cross-btn ${extraClass}" data-open-prophecy="${psalmNum}" title="Im Prophetie-Tab studieren" aria-label="Psalm ${psalmNum} im Prophetie-Tab studieren">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" shape-rendering="geometricPrecision" aria-hidden="true">
             <path d="M12 3v18M6 9h12"/>
           </svg>
         </button>
@@ -776,15 +888,15 @@
     }
 
     function renderStepsIconSvg() {
-      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h5v-5h5V9h5V5"/></svg>`;
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M4 19h5v-5h5V9h5V5"/></svg>`;
     }
 
     function renderGodIconSvg() {
-      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10.5" r="3"/><path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/><path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/></svg>`;
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="10.5" r="3"/><path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/><path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/></svg>`;
     }
 
     function renderPersonIconSvg() {
-      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg>`;
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg>`;
     }
 
     /* =====================================================================
@@ -819,7 +931,7 @@
 
     async function loadRemoteJson(showFeedback = false) {
       try {
-        const res = await fetch("psalmen.json", { cache: "no-store" });
+        const res = await fetch("./psalmen.json", { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const parsed = await res.json();
         if (Array.isArray(parsed)) {
@@ -875,7 +987,42 @@
       try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
     }
 
+    function hideMosaicTooltip() {
+      if (!mosaicTooltipEl) return;
+      mosaicTooltipEl.classList.remove("visible");
+      mosaicTooltipEl.setAttribute("aria-hidden", "true");
+    }
+
+    function showMosaicTooltip(targetEl, num) {
+      const p = getPsalm(num);
+      const theme = p && p.theme ? p.theme : "";
+      const title = p && p.title ? p.title : `Psalm ${num}`;
+      const author = p && p.author ? p.author : "Unbekannt";
+      const extras = [];
+      if ((p && p.stufenlied) || STUFENLIEDER_SET.has(num)) extras.push("Stufenlied");
+      if (p && p.messianic) extras.push("Messianisch");
+
+      mosaicTooltipEl.innerHTML = `
+        <div class="mtt-top">
+          <span>Psalm ${num}</span>
+          ${theme ? `<span class="mtt-theme">${escapeHtml(theme)}</span>` : ""}
+        </div>
+        <div class="mtt-title">${escapeHtml(title)}</div>
+        <div class="mtt-meta">${escapeHtml(author)}${extras.length ? ` · ${extras.join(" · ")}` : ""}</div>
+      `;
+      mosaicTooltipEl.classList.add("visible");
+      mosaicTooltipEl.setAttribute("aria-hidden", "false");
+
+      const rect = targetEl.getBoundingClientRect();
+      const ttRect = mosaicTooltipEl.getBoundingClientRect();
+      const left = Math.round(Math.min(window.innerWidth - ttRect.width - 10, Math.max(10, rect.left + rect.width / 2 - ttRect.width / 2)));
+      const top = Math.round(rect.top - ttRect.height - 8 < 10 ? rect.bottom + 8 : rect.top - ttRect.height - 8);
+      mosaicTooltipEl.style.left = `${left}px`;
+      mosaicTooltipEl.style.top = `${top}px`;
+    }
+
     function switchView(view) {
+      hideMosaicTooltip();
       currentView = view;
       document.querySelectorAll(".rail-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
       document.querySelectorAll(".view").forEach(sec => sec.classList.toggle("active", sec.id === `view-${view}`));
@@ -901,17 +1048,18 @@
     function renderCurrentView() {
       if (currentView === "home") renderHome();
       else if (currentView === "discover") renderDiscover();
+      else if (currentView === "mosaic") renderMosaic();
+      else if (currentView === "stats") renderStats();
       else if (currentView === "god") renderGodView();
       else if (currentView === "righteous") renderRighteousView();
       else if (currentView === "prophecy") renderProphecyView();
       else if (currentView === "stufenlieder") renderStufenliederView();
-      else if (currentView === "stats") renderStats();
       else if (currentView === "plans") renderPlans();
       else if (currentView === "history") renderHistory();
     }
 
     /* =====================================================================
-       VIEWS: START, ALLE PSALMEN, STUFENLIEDER
+       VIEWS: START, ALLE PSALMEN, MOSAIK, STUFENLIEDER
        ===================================================================== */
     function renderHome() {
       const container = document.getElementById("view-home");
@@ -940,12 +1088,18 @@
             <div>
               <button type="button" class="home-verse-pill" id="homeOpenBtn">
                 <span>${escapeHtml(p.keyVerseRef || `Psalm ${p.number}`)}</span>
-                <span class="home-verse-author">· ${escapeHtml(p.author || "Unbekannt")}</span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>
             <div class="home-actions">
-              <button type="button" class="btn-secondary" id="homeRandomBtn">Anderer Vers</button>
+              <button type="button" class="btn-icon-round" id="homeRandomBtn" title="Anderer Vers" aria-label="Anderer Vers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                  <path d="M16 16h5v5"/>
+                </svg>
+              </button>
               <button type="button" class="btn-primary" id="homeDiscoverBtn">Alle Psalmen</button>
             </div>
           </div>
@@ -1013,6 +1167,7 @@
           <div class="psalm-grid">
             ${filtered.map(p => `
               <article class="psalm-card" data-open-psalm="${p.number}">
+                ${p.messianic ? renderMessianicCross(p.number, "psalm-card-crest") : ""}
                 <div>
                   <div class="psalm-card-top">
                     <div>
@@ -1023,7 +1178,7 @@
                   </div>
                   <p class="psalm-excerpt">${escapeHtml(p.summary || p.keyVerse || "Noch keine Beschreibung.")}</p>
                 </div>
-                <div class="psalm-tags">${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}${(p.tags || []).map(t => `<span class="pill-muted">${escapeHtml(t)}</span>`).join("")}${p.messianic ? renderMessianicCross(p.number) : ""}</div>
+                <div class="psalm-tags">${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}${(p.tags || []).map(t => `<span class="pill-muted">${escapeHtml(t)}</span>`).join("")}</div>
               </article>`).join("")}
           </div>
         ` : `<div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">Keine Psalmen entsprechen den aktuellen Filtern.</div>`}`;
@@ -1052,6 +1207,101 @@
       container.querySelectorAll("[data-open-prophecy]").forEach(btn => btn.addEventListener("click", e => openProphecyView(Number(btn.dataset.openProphecy), e)));
     }
 
+    function renderMosaic() {
+      const container = document.getElementById("view-mosaic");
+      const authors = [...new Set(psalms.map(p => (p.author || "Unbekannt").trim()))].sort((a, b) => a.localeCompare(b, "de"));
+      const swatchVars = {
+        Klage: ["--m-klage-bg", "--m-klage-bd"],
+        Lob: ["--m-lob-bg", "--m-lob-bd"],
+        Geschichtlich: ["--m-geschichtlich-bg", "--m-geschichtlich-bd"],
+        Weisheit: ["--m-weisheit-bg", "--m-weisheit-bd"],
+        Buße: ["--m-busse-bg", "--m-busse-bd"],
+        Fluch: ["--m-fluch-bg", "--m-fluch-bd"]
+      };
+
+      const legendHtml = mosaicMode === "themes"
+        ? OBERTHEMEN.map(t => `<span class="mosaic-legend-item"><span class="mosaic-swatch" style="background:var(${swatchVars[t][0]});border-color:var(${swatchVars[t][1]});"></span><span>${t}</span></span>`).join("")
+        : mosaicMode === "stufenlieder"
+          ? `<span class="mosaic-legend-item"><span class="mosaic-swatch" style="background:var(--m-lob-bg);border-color:var(--m-lob-bd);"></span><span>Stufenlieder (120–134)</span></span>`
+          : `<span class="mosaic-legend-item"><span class="mosaic-swatch" style="background:var(--accent-soft);border-color:var(--accent);"></span><span>Messianische Psalmen</span></span>`;
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Mosaik der Psalmen</h1>
+          <p class="view-sub">Die 5 Bücher der Psalmen auf einen Blick</p>
+        </div>
+        <div class="card mosaic-controls">
+          <div class="mosaic-top-row">
+            <div class="mosaic-mode-group">
+              <button type="button" class="mosaic-mode-btn ${mosaicMode === "themes" ? "active" : ""}" data-mmode="themes">Oberthemen</button>
+              <button type="button" class="mosaic-mode-btn ${mosaicMode === "stufenlieder" ? "active" : ""}" data-mmode="stufenlieder">Stufenlieder (120–134)</button>
+              <button type="button" class="mosaic-mode-btn ${mosaicMode === "messianic" ? "active" : ""}" data-mmode="messianic">Messianisch</button>
+            </div>
+            <select id="mosaicAuthorSelect" class="filter-select" aria-label="Autor filtern">
+              <option value="">Alle Autoren</option>
+              ${authors.map(a => `<option value="${escapeHtml(a)}" ${mosaicAuthor === a ? "selected" : ""}>${escapeHtml(a)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="mosaic-legend">${legendHtml}</div>
+        </div>
+        <div class="mosaic-books">
+          ${MOSAIC_BOOKS.map(b => {
+            const tiles = [];
+            for (let n = b.start; n <= b.end; n++) {
+              const p = getPsalm(n);
+              const cls = ["mosaic-tile"];
+              const authorOk = !mosaicAuthor || ((p && (p.author || "Unbekannt").trim()) === mosaicAuthor);
+              if (mosaicMode === "themes") {
+                if (p && p.theme && OBERTHEMEN.includes(p.theme)) cls.push(`mt-${p.theme}`);
+                if (p && p.messianic) cls.push("has-mess-dot");
+                if (!authorOk) cls.push("is-dimmed");
+              } else if (mosaicMode === "stufenlieder") {
+                const isStuf = (p && p.stufenlied) || STUFENLIEDER_SET.has(n);
+                if (isStuf && authorOk) cls.push("hl-stufen");
+                else cls.push("is-dimmed");
+              } else {
+                const isMess = Boolean(p && p.messianic);
+                if (isMess && authorOk) cls.push("hl-mess");
+                else cls.push("is-dimmed");
+              }
+              tiles.push(`<button type="button" class="${cls.join(" ")}" data-mosaic-tile="${n}" aria-label="Psalm ${n}">${n}</button>`);
+            }
+            return `
+              <section class="card mosaic-book-card">
+                <div class="mosaic-book-head">
+                  <span class="mosaic-roman" aria-hidden="true">${b.roman}</span>
+                  <span class="mosaic-book-title serif">${b.label}</span>
+                  <span class="mosaic-book-range">Psalmen ${b.start}–${b.end}</span>
+                </div>
+                <div class="mosaic-grid">${tiles.join("")}</div>
+              </section>
+            `;
+          }).join("")}
+        </div>`;
+
+      container.querySelectorAll("[data-mmode]").forEach(btn => btn.addEventListener("click", () => {
+        mosaicMode = btn.dataset.mmode;
+        renderMosaic();
+      }));
+      document.getElementById("mosaicAuthorSelect").addEventListener("change", e => {
+        mosaicAuthor = e.target.value;
+        renderMosaic();
+      });
+      container.querySelectorAll("[data-mosaic-tile]").forEach(tile => {
+        const num = Number(tile.dataset.mosaicTile);
+        tile.addEventListener("mouseenter", () => showMosaicTooltip(tile, num));
+        tile.addEventListener("mouseleave", hideMosaicTooltip);
+        tile.addEventListener("focus", () => showMosaicTooltip(tile, num));
+        tile.addEventListener("blur", hideMosaicTooltip);
+        tile.addEventListener("click", () => {
+          hideMosaicTooltip();
+          if (editMode) openEditModal(num);
+          else if (getPsalm(num)) openDetailModal(num);
+          else openEditModal(null, num);
+        });
+      });
+    }
+
     function renderStufenliederView() {
       const container = document.getElementById("view-stufenlieder");
       const list = sortedPsalms().filter(p => Boolean(p.stufenlied));
@@ -1068,6 +1318,7 @@
           <div class="psalm-grid">
             ${list.map(p => `
               <article class="psalm-card" data-open-psalm="${p.number}">
+                ${p.messianic ? renderMessianicCross(p.number, "psalm-card-crest") : ""}
                 <div>
                   <div class="psalm-card-top">
                     <div>
@@ -1078,7 +1329,7 @@
                   </div>
                   <p class="psalm-excerpt">${escapeHtml(p.summary || p.keyVerse || "Noch keine Beschreibung.")}</p>
                 </div>
-                <div class="psalm-tags">${(p.tags || []).map(t => `<span class="pill-muted">${escapeHtml(t)}</span>`).join("")}${p.messianic ? renderMessianicCross(p.number) : ""}</div>
+                <div class="psalm-tags">${(p.tags || []).map(t => `<span class="pill-muted">${escapeHtml(t)}</span>`).join("")}</div>
               </article>`).join("")}
           </div>
         ` : `
@@ -1404,7 +1655,7 @@
         let y = centerY;
 
         if (idx === 0) {
-          placedBox = { left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y + h / 2 };
+          placedBox = { left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y - h / 2 + h };
         } else {
           const goldenAngle = 2.3999632297;
           const startAngle = idx * goldenAngle;
@@ -1537,7 +1788,7 @@
         <div class="mindmap-grid">
           <article class="mm-node mm-situation"><div class="mm-label">Historischer Kontext</div><p style="font-size:13.5px;line-height:1.55;">${escapeHtml(p.situation || "Noch offen — im Bearbeiten-Modus ergänzen.")}</p></article>
           <section class="mm-center ${p.messianic ? "is-messianic" : ""}">
-            ${p.messianic ? `<button type="button" class="mm-messianic-crest" data-open-prophecy="${p.number}" aria-label="Psalm ${p.number} im Prophetie-Tab studieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></button>` : ""}
+            ${p.messianic ? `<button type="button" class="mm-messianic-crest" data-open-prophecy="${p.number}" aria-label="Psalm ${p.number} im Prophetie-Tab studieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" shape-rendering="geometricPrecision"><path d="M12 3v18M6 9h12"/></svg></button>` : ""}
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;">
               ${renderBookBadge(p.book)}
               ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
@@ -1581,10 +1832,10 @@
     /* =====================================================================
        BEARBEITEN-MODAL MIT AUTO-SAVE BEI KLICK AUSSEN / ESCAPE
        ===================================================================== */
-    function openEditModal(num = null) {
+    function openEditModal(num = null, prefillNumber = "") {
       const existing = num != null ? getPsalm(num) : null;
       const p = existing || {
-        number: "", title: "", book: 1, author: "", year: "", theme: "", tags: [],
+        number: prefillNumber, title: "", book: 1, author: "", year: "", theme: "", tags: [],
         messianic: false, stufenlied: false, keyVerseRef: "", keyVerse: "", situation: "",
         summary: "", crossRefs: [], godAttributes: [], righteousAttributes: [],
         prophecyNote: "", prophecyRefs: []
@@ -1811,6 +2062,8 @@
       document.getElementById("detailModal").addEventListener("click", e => {
         if (e.target === e.currentTarget) closeModal("detailModal");
       });
+
+      window.addEventListener("scroll", hideMosaicTooltip, { passive: true });
 
       window.addEventListener("keydown", e => {
         if (e.key === "Escape") {
