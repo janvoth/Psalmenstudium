@@ -38,21 +38,21 @@
     ],
     "godAttributes": [
       {
-        "trait": "bestimmt, wann Frucht entsteht",
+        "trait": "Er bestimmt, wann Frucht entsteht",
         "verse": "3"
       },
       {
-        "trait": "kennt den Weg der Gerechten",
+        "trait": "Er kennt den Weg der Gerechten",
         "verse": "6"
       }
     ],
     "righteousAttributes": [
       {
-        "trait": "bringt Frucht",
+        "trait": "Er bringt Frucht",
         "verse": "3"
       },
       {
-        "trait": "hat Gelingen",
+        "trait": "Er hat Gelingen",
         "verse": "3"
       }
     ],
@@ -78,8 +78,8 @@
       "Gericht"
     ],
     "messianic": true,
-    "keyVerse": "6 »Ich habe meinen König eingesetzt \nauf Zion, meinem heiligen Berg!« – \n7 Ich will den Ratschluss des HERRN verkünden; \ner hat zu mir gesagt: \n»Du bist mein Sohn, heute habe ich dich gezeugt.",
     "keyVerseRef": "Psalm 2,6-7",
+    "keyVerse": "6 »Ich habe meinen König eingesetzt \nauf Zion, meinem heiligen Berg!« – \n7 Ich will den Ratschluss des HERRN verkünden; \ner hat zu mir gesagt: \n»Du bist mein Sohn, heute habe ich dich gezeugt.",
     "situation": "Ein Thronwechsel hat stattgefunden. Nachbarvölker wittern eine Chance auf Macht und lehnen sich auf",
     "summary": "Ein Bündnis gegen Gott mündet unweigerlich in Zerstörung. Dieser Psalm spielt prophetisch auf das Ende der Drangsalszeit und die darauffolgende Herrschaft Christi im Tausendjährigen Reich an",
     "crossRefs": [
@@ -98,7 +98,7 @@
     ],
     "godAttributes": [
       {
-        "trait": "thront im Himmel",
+        "trait": "Er thront im Himmel",
         "verse": "4"
       },
       {
@@ -116,7 +116,7 @@
     ],
     "righteousAttributes": [
       {
-        "trait": "dient dem Herrn",
+        "trait": "Er dient dem Herrn",
         "verse": "11"
       },
       {
@@ -243,7 +243,7 @@
         "verse": "4"
       },
       {
-        "trait": "er betet zu Gott",
+        "trait": "Er betet zu Gott",
         "verse": "5"
       },
       {
@@ -260,16 +260,81 @@
     "book": 1,
     "author": "David",
     "year": "1023 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Klage",
+    "tags": [
+      "Abendgebet",
+      "Gebet",
+      "Bedrängnis",
+      "Widerstand",
+      "Gnade",
+      "Ehre",
+      "Lüge",
+      "Stille",
+      "Freude",
+      "Frieden",
+      "Sicherheit"
+    ],
     "messianic": false,
-    "keyVerseRef": "",
-    "keyVerse": "",
-    "situation": "",
+    "keyVerseRef": "Psalm 4,9",
+    "keyVerse": "Ich werde mich in Frieden niederlegen und schlafen; denn du allein, HERR, läßt mich sicher wohnen.",
+    "situation": "Als Abendgebet bildet Psalm 4 das Gegenstück zu Psalm 3, spiegelt aber die gleiche Krisensituation wieder. Hintergrund ist der Aufstand von Davids Sohn Absalom",
     "summary": "David spricht die Torheit seiner Widersacher direkt an und freut sich, dass er bei seinem Gott sicher wohnen kann",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
+    "crossRefs": [
+      3,
+      16,
+      17,
+      18,
+      27,
+      31,
+      37,
+      43,
+      62,
+      63,
+      67,
+      89,
+      91,
+      121
+    ],
+    "godAttributes": [
+      {
+        "trait": "Macht dem Gerechten in der Bedrängnis \"Raum\"",
+        "verse": "2"
+      },
+      {
+        "trait": "Er hat den Getreuen für sich erwählt",
+        "verse": "4"
+      },
+      {
+        "trait": "Er hört das Rufen der Treuen",
+        "verse": "4"
+      },
+      {
+        "trait": "Er schenkt Freude",
+        "verse": "8"
+      },
+      {
+        "trait": "Er lässt die Gerechten sicher wohnen",
+        "verse": "9"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Er vertraut auf den HERRN",
+        "verse": "6"
+      },
+      {
+        "trait": "Er bringt Opfer der Gerechtigkeit",
+        "verse": "6"
+      },
+      {
+        "trait": "Er ist genügsam",
+        "verse": "8"
+      },
+      {
+        "trait": "Zuversicht",
+        "verse": "9"
+      }
+    ],
     "prophecyNote": "",
     "prophecyRefs": []
   },
@@ -279,16 +344,102 @@
     "book": 1,
     "author": "David",
     "year": "1023 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Klage",
+    "tags": [
+      "Morgengebet",
+      "Gebet",
+      "Erhörung",
+      "Heiligkeit",
+      "Lüge",
+      "Gerechtigkeit",
+      "Tempel",
+      "Bosheit",
+      "Heuchelei",
+      "Schutz",
+      "Segen",
+      "Schild",
+      "Freude"
+    ],
     "messianic": false,
-    "keyVerseRef": "",
-    "keyVerse": "",
-    "situation": "",
+    "keyVerseRef": "Psalm 5,12-13",
+    "keyVerse": "12 Aber alle werden sich freuen, die auf dich vertrauen; \newiglich werden sie jubeln, \ndenn du wirst sie beschirmen; \nund fröhlich werden sein in dir, \ndie deinen Namen lieben! \n13 Denn du, HERR, segnest den Gerechten; \ndu umgibst ihn mit Gnade wie mit einem Schild.",
+    "situation": "David befindet sich, wie in Psalm 3 und 4 auf der Flucht vor seinem eigenen Sohn Absalom",
     "summary": "Der Gesetzlose kann vor Gott nicht bestehen. Die Gerechten aber werden \"ewig jubeln\"",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
+    "crossRefs": [
+      1,
+      3,
+      4,
+      10,
+      15,
+      24,
+      39,
+      41,
+      44,
+      55,
+      68,
+      84,
+      130
+    ],
+    "godAttributes": [
+      {
+        "trait": "Er hört die Stimme der Gerechten",
+        "verse": "4"
+      },
+      {
+        "trait": "Er hasst Gesetzlosigkeit",
+        "verse": "5"
+      },
+      {
+        "trait": "Er hasst Übeltäter",
+        "verse": "6"
+      },
+      {
+        "trait": "Er verabscheut Lüge",
+        "verse": "7"
+      },
+      {
+        "trait": "Gnade",
+        "verse": "8"
+      },
+      {
+        "trait": "Gerechtigkeit",
+        "verse": "9"
+      },
+      {
+        "trait": "Schirm",
+        "verse": "12"
+      },
+      {
+        "trait": "Er segnet den Gerechten",
+        "verse": "13"
+      },
+      {
+        "trait": "Schild",
+        "verse": "13"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Er betet zu Gott",
+        "verse": "3"
+      },
+      {
+        "trait": "Er steht für Gott bereit",
+        "verse": "4"
+      },
+      {
+        "trait": "Gottesfurcht",
+        "verse": "8"
+      },
+      {
+        "trait": "Sie werden fröhlich sein",
+        "verse": "12"
+      },
+      {
+        "trait": "Er wird von Gott gesegnet",
+        "verse": "13"
+      }
+    ],
     "prophecyNote": "",
     "prophecyRefs": []
   },
@@ -301,8 +452,8 @@
     "theme": "",
     "tags": [],
     "messianic": false,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "David ist mit seiner menschlichen Weisheit am Ende. Trotz des tiefen Tales findet er in Gott neue Kraft, denn \"Der HERR hat mein Flehen gehört, der HERR nimmt mein Gebet an!\"",
     "crossRefs": [],
@@ -320,8 +471,8 @@
     "theme": "",
     "tags": [],
     "messianic": false,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "David klagt über die Ungerechtigkeit, die ihm widerfährt und beteuert vor Gott seine Unschuld. Trotzdem will er die Gerechtigkeit Gottes, des Höchsten lobsingen",
     "crossRefs": [],
@@ -339,8 +490,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "David preist die Größe Gottes und stellt diese zum Verhältnis zum Menschen. \"Was ist der Mensch\"",
     "crossRefs": [],
@@ -358,8 +509,8 @@
     "theme": "",
     "tags": [],
     "messianic": false,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -377,8 +528,8 @@
     "theme": "",
     "tags": [],
     "messianic": false,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -491,8 +642,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -605,8 +756,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -852,8 +1003,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -902,39 +1053,130 @@
   },
   {
     "number": 38,
-    "title": "",
+    "title": "Menschlich am Ende",
     "book": 1,
-    "author": "",
+    "author": "David",
     "year": "1015 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Buße",
+    "tags": [
+      "Sünde",
+      "Leid",
+      "Vertrauen",
+      "Widerstand",
+      "Einsamkeit"
+    ],
     "messianic": false,
-    "keyVerse": "",
-    "keyVerseRef": "",
-    "situation": "",
-    "summary": "",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
+    "keyVerseRef": "Psalm 38,19",
+    "keyVerse": "Denn ich bekenne meine Schuld und bin bekümmert wegen meiner Sünde.",
+    "situation": "David erfährt starken Gegenwind und Verrat aus den eigenen Reihen. Im Gedanken daran kommen ihm auch seine eigenen Sünden in den Sinn",
+    "summary": "David klagt über schweres körperliches und geistliches Leiden. Er kann nur noch zu Gott rufen und auf seine Gegenwart vertrauen",
+    "crossRefs": [
+      6,
+      22,
+      31,
+      39,
+      40,
+      41,
+      51,
+      69,
+      70,
+      71,
+      88,
+      143
+    ],
+    "godAttributes": [
+      {
+        "trait": "Er kennt das Seufzen seiner Kinder",
+        "verse": "10"
+      },
+      {
+        "trait": "Er kennt das Verlangen seiner Kinder",
+        "verse": "10"
+      },
+      {
+        "trait": "Er ist das Heil der Gerechten",
+        "verse": "23"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Er harrt auf den HERRN",
+        "verse": "16"
+      },
+      {
+        "trait": "Er bekennt seine Schuld",
+        "verse": "19"
+      },
+      {
+        "trait": "Er bereut seine Sünden",
+        "verse": "19"
+      },
+      {
+        "trait": "Er jagt dem Guten nach",
+        "verse": "21"
+      },
+      {
+        "trait": "Gott ist sein Heil",
+        "verse": "23"
+      }
+    ],
     "prophecyNote": "",
     "prophecyRefs": []
   },
   {
     "number": 39,
-    "title": "",
+    "title": "Der Mensch - ein Hauch",
     "book": 1,
-    "author": "",
+    "author": "David",
     "year": "1015 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Klage",
+    "tags": [
+      "Schweigen",
+      "Zunge",
+      "Selbstbeherrschung",
+      "Sünde",
+      "Vergebung",
+      "Strafe",
+      "Gnade",
+      "Tränen",
+      "Gebet",
+      "Errettung"
+    ],
     "messianic": false,
-    "keyVerse": "",
-    "keyVerseRef": "",
-    "situation": "",
-    "summary": "",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
+    "keyVerseRef": "Psalm 39,8",
+    "keyVerse": "Und nun, Herr, worauf soll ich hoffen? Meine Hoffnung gilt dir allein!",
+    "situation": "Dieser Psalm setzt den Gedanken von Psalm 38 fort und ist keinem besonderen Ereignis zugeordnet",
+    "summary": "David erkennt wie vergänglich das menschliche Leben doch ist. Er bittet Gott ihn nicht mehr so hart für seine eigene Sünde zu strafen",
+    "crossRefs": [
+      4,
+      13,
+      22,
+      25,
+      26,
+      28,
+      32,
+      35,
+      38,
+      62,
+      69,
+      77,
+      90,
+      105,
+      119,
+      144
+    ],
+    "godAttributes": [
+      {
+        "trait": "Er straft den Menschen für seine Sünde",
+        "verse": "12"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Er wird von Gott für seine Übertretungen bestraft",
+        "verse": "12"
+      }
+    ],
     "prophecyNote": "",
     "prophecyRefs": []
   },
@@ -947,8 +1189,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -966,8 +1208,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -1042,8 +1284,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -1479,8 +1721,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -1498,8 +1740,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -2258,8 +2500,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -2277,8 +2519,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
@@ -2429,8 +2671,8 @@
     "theme": "",
     "tags": [],
     "messianic": true,
-    "keyVerseRef": "",
     "keyVerse": "",
+    "keyVerseRef": "",
     "situation": "",
     "summary": "",
     "crossRefs": [],
