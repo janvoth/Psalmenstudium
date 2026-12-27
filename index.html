@@ -2134,6 +2134,23 @@
           }
           closeModal("detailModal");
           menuDropdown.classList.remove("open");
+          return;
+        }
+
+        const detailModal = document.getElementById("detailModal");
+        if (!detailModal.classList.contains("open") || editModal.classList.contains("open")) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select" || e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === "ArrowLeft") {
+          const prevBtn = document.getElementById("prevPsalmBtn");
+          if (prevBtn && !prevBtn.disabled) { e.preventDefault(); prevBtn.click(); }
+        } else if (e.key === "ArrowRight") {
+          const nextBtn = document.getElementById("nextPsalmBtn");
+          if (nextBtn && !nextBtn.disabled) { e.preventDefault(); nextBtn.click(); }
+        } else if (e.key === "e" || e.key === "E") {
+          const editBtn = document.getElementById("editCurrentPsalmBtn");
+          if (editBtn) { e.preventDefault(); editBtn.click(); }
         }
       });
     });
