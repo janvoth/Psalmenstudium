@@ -329,26 +329,33 @@
       width: 100%; perspective: 1200px; cursor: pointer;
     }
     .flashcard {
-      position: relative; width: 100%; min-height: 360px;
+      position: relative; width: 100%; min-height: 300px;
       transform-style: preserve-3d;
       transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .flashcard.is-flipped { transform: rotateY(180deg); }
     .flashcard-face {
-      position: relative; width: 100%; min-height: 360px;
+      width: 100%; min-height: 300px;
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      padding: 36px 32px; border-radius: 26px;
+      padding: 30px 28px; border-radius: 26px;
       background: var(--surface); border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .flashcard-front {
+      position: relative;
       text-align: center; align-items: center; justify-content: center;
     }
     .flashcard-back {
-      position: absolute; inset: 0;
+      position: absolute; inset: 0; height: auto; min-height: 100%;
       transform: rotateY(180deg);
       text-align: left;
+    }
+    .flashcard.is-flipped .flashcard-front {
+      position: absolute; inset: 0; height: auto; min-height: 100%;
+    }
+    .flashcard.is-flipped .flashcard-back {
+      position: relative; inset: auto;
     }
     .flashcard-top {
       width: 100%; display: flex; align-items: center; justify-content: space-between;
@@ -358,12 +365,9 @@
       font-size: clamp(20px, 2.5vw, 25px); line-height: 1.5;
       color: var(--text); margin: 0; white-space: pre-line;
     }
-    .flashcard-hint {
-      font-size: 12px; color: var(--text-muted);
-    }
     .flashcard-answer-title {
-      font-size: clamp(24px, 3vw, 32px); font-weight: 700; line-height: 1.15;
-      margin: 10px 0 6px;
+      font-size: clamp(20px, 2.2vw, 25px); font-weight: 600; line-height: 1.25;
+      letter-spacing: -0.01em; margin: 10px 0 6px;
     }
     .flashcard-section {
       padding: 12px 14px; border-radius: 16px;
@@ -726,7 +730,7 @@
       .history-century { grid-template-columns: 132px 1fr; gap: 16px; min-height: 54%; }
       .history-year-label { font-size: 16px; }
       .mosaic-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
-      .flashcard-face, .flashcard, .flashcard-scene { min-height: 310px; }
+      .flashcard-face, .flashcard, .flashcard-scene { min-height: 260px; }
       .flashcard-face { padding: 24px 20px; }
     }
   </style>
@@ -906,7 +910,7 @@
     let planProgress = {};
     let flashcardProgress = {};
     let learnDeckMode = "all"; // all | due | messianic | stufenlieder
-    let learnCardMode = "verse-to-psalm"; // verse-to-psalm | theme-to-psalm | summary-to-psalm
+    let learnCardMode = "verse-to-psalm"; // verse-to-psalm | summary-to-psalm
     let learnFlipped = false;
     let learnQueue = [];
     let learnIndex = 0;
@@ -1296,6 +1300,10 @@
         return;
       }
 
+      if (learnCardMode !== "verse-to-psalm" && learnCardMode !== "summary-to-psalm") {
+        learnCardMode = "verse-to-psalm";
+      }
+
       const basePool = sortedPsalms().filter(p => {
         if (learnDeckMode === "messianic") return p.messianic;
         if (learnDeckMode === "stufenlieder") return p.stufenlied || STUFENLIEDER_SET.has(p.number);
@@ -1315,12 +1323,13 @@
       const currentNum = learnQueue[learnIndex];
       const p = getPsalm(currentNum) || basePool[0];
 
-      let frontText = p.keyVerse || p.summary || p.title || `Psalm ${p.number}`;
-      if (learnCardMode === "theme-to-psalm") {
-        frontText = p.theme || "Kein Oberthema";
-      } else if (learnCardMode === "summary-to-psalm") {
-        frontText = p.summary || p.keyVerse || `Psalm ${p.number}`;
-      }
+      const frontText = learnCardMode === "summary-to-psalm"
+        ? (p.summary || p.keyVerse || `Psalm ${p.number}`)
+        : (p.keyVerse || p.summary || p.title || `Psalm ${p.number}`);
+
+      const questionText = learnCardMode === "summary-to-psalm"
+        ? "Zu welchem Psalm gehört diese Zusammenfassung?"
+        : "Zu welchem Psalm gehört dieser Vers?";
 
       container.innerHTML = `
         <div class="view-header">
@@ -1338,7 +1347,6 @@
           <select id="learnCardModeSelect" class="filter-select" aria-label="Kartentyp wählen">
             <option value="verse-to-psalm" ${learnCardMode === "verse-to-psalm" ? "selected" : ""}>Vers → Psalm</option>
             <option value="summary-to-psalm" ${learnCardMode === "summary-to-psalm" ? "selected" : ""}>Zusammenfassung → Psalm</option>
-            <option value="theme-to-psalm" ${learnCardMode === "theme-to-psalm" ? "selected" : ""}>Oberthema → Psalm</option>
           </select>
           <button type="button" class="btn-secondary" id="learnShuffleBtn" style="padding:8px 14px;font-size:12.5px;">Mischen</button>
           <button type="button" class="btn-secondary" id="learnResetBtn" style="padding:8px 14px;font-size:12.5px;">Fortschritt löschen</button>
@@ -1352,7 +1360,7 @@
         </div>
 
         <div class="learn-stage">
-          <p class="learn-question serif">Zu welchem Psalm gehört dieser Vers?</p>
+          <p class="learn-question serif">${escapeHtml(questionText)}</p>
 
           <div class="flashcard-scene" id="flashcardScene" role="button" tabindex="0" aria-label="Lernkarte umdrehen">
             <div class="flashcard ${learnFlipped ? "is-flipped" : ""}" id="flashcardEl">
@@ -1376,7 +1384,6 @@
                   ${p.summary ? `<div class="flashcard-section"><div class="mm-label">Zusammenfassung</div>${escapeHtml(p.summary)}</div>` : ""}
                   ${p.keyVerse ? `<div class="flashcard-section"><div class="mm-label">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><span class="serif" style="font-style:italic;">${escapeHtml(p.keyVerse)}</span></div>` : ""}
                 </div>
-                <div class="flashcard-hint">Bewerte deine Erinnerung unten</div>
               </div>
             </div>
           </div>
