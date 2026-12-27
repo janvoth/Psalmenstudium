@@ -1,15 +1,418 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psalmenstudium - Jan Voth</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS (LIGHT & DARK MODE)
+       ===================================================================== */
+    :root[data-theme="light"] {
+      --bg-gradient: linear-gradient(145deg, #e6f0fa 0%, #eef3f7 48%, #f7f2e8 100%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #fbfaf7;
+      --surface-soft: rgba(255, 255, 255, 0.72);
+      --border: rgba(31, 41, 55, 0.08);
+      --border-strong: rgba(154, 116, 22, 0.35);
+      --text: #1f242c;
+      --text-muted: #5c6675;
+      --accent: #9a7416;
+      --accent-hover: #856311;
+      --accent-soft: #f5eedb;
+      --accent-text: #ffffff;
+      --shadow-card: 0 18px 46px rgba(31, 48, 74, 0.07), 0 4px 12px rgba(31, 48, 74, 0.04);
+      --shadow-float: 0 10px 28px rgba(31, 48, 74, 0.09);
+      --backdrop: rgba(230, 240, 250, 0.58);
+      --input-bg: #ffffff;
+      --rail-hover-bg: #ffffff;
+      --rail-hover-shadow: 0 2px 10px rgba(31, 48, 74, 0.1);
+
+      /* Mosaik Oberthemen Farben (Light) */
+      --m-klage-bg: #fdeaea; --m-klage-bd: #e53935; --m-klage-tx: #9e1b18;
+      --m-lob-bg: #e8f5e9; --m-lob-bd: #2e7d32; --m-lob-tx: #1b5e20;
+      --m-geschichtlich-bg: #e1f5fe; --m-geschichtlich-bd: #29b6f6; --m-geschichtlich-tx: #026391;
+      --m-weisheit-bg: #e3edf9; --m-weisheit-bd: #1e5aa8; --m-weisheit-tx: #143f78;
+      --m-busse-bg: #fff8e1; --m-busse-bd: #fbc02d; --m-busse-tx: #7a5800;
+      --m-fluch-bg: #f3e5f5; --m-fluch-bd: #8e24aa; --m-fluch-tx: #5c1370;
+      --m-empty-bg: rgba(255,255,255,0.65); --m-empty-bd: rgba(31,41,55,0.12); --m-empty-tx: #8c95a3;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-gradient: linear-gradient(155deg, #0d1526 0%, #152136 52%, #1d2c42 100%);
+      --surface: rgba(24, 32, 44, 0.92);
+      --surface-solid: #18202c;
+      --surface-soft: rgba(24, 32, 44, 0.72);
+      --border: rgba(203, 213, 225, 0.14);
+      --border-strong: rgba(214, 178, 94, 0.45);
+      --text: #eef2f7;
+      --text-muted: #9eb0c7;
+      --accent: #d6b25e;
+      --accent-hover: #e2c276;
+      --accent-soft: rgba(214, 178, 94, 0.15);
+      --accent-text: #111827;
+      --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.42);
+      --shadow-float: 0 14px 34px rgba(0, 0, 0, 0.36);
+      --backdrop: rgba(8, 13, 24, 0.68);
+      --input-bg: #111824;
+      --rail-hover-bg: rgba(255, 255, 255, 0.14);
+      --rail-hover-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+
+      /* Mosaik Oberthemen Farben (Dark) */
+      --m-klage-bg: rgba(229,57,53,0.22); --m-klage-bd: #ef5350; --m-klage-tx: #ffcdd2;
+      --m-lob-bg: rgba(46,125,50,0.26); --m-lob-bd: #66bb6a; --m-lob-tx: #c8e6c9;
+      --m-geschichtlich-bg: rgba(41,182,246,0.2); --m-geschichtlich-bd: #29b6f6; --m-geschichtlich-tx: #b3e5fc;
+      --m-weisheit-bg: rgba(30,90,168,0.3); --m-weisheit-bd: #5c9ce6; --m-weisheit-tx: #d0e4fb;
+      --m-busse-bg: rgba(251,192,45,0.2); --m-busse-bd: #fbc02d; --m-busse-tx: #fff1b8;
+      --m-fluch-bg: rgba(142,36,170,0.26); --m-fluch-bd: #ba68c8; --m-fluch-tx: #e1bee7;
+      --m-empty-bg: rgba(255,255,255,0.04); --m-empty-bd: rgba(255,255,255,0.12); --m-empty-tx: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: color 0.25s ease;
+    }
+    .serif { font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif; }
+
+    /* =====================================================================
+       2. SIDE RAIL NAVIGATION
+       ===================================================================== */
+    .side-rail {
+      position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 40;
+      display: flex; flex-direction: column; gap: 6px; padding: 7px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .rail-btn {
+      position: relative; width: 40px; height: 40px; border-radius: 14px; border: 1px solid transparent;
+      background: transparent; color: var(--text-muted); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .rail-btn:hover { color: var(--text); background: var(--rail-hover-bg); border-color: var(--border); box-shadow: var(--rail-hover-shadow); }
+    .rail-btn.active { color: var(--accent); background: var(--accent-soft); border-color: var(--border-strong); }
+    .rail-btn.active:hover { color: var(--accent); background: var(--rail-hover-bg); border-color: var(--border-strong); box-shadow: var(--rail-hover-shadow); }
+    .rail-btn svg { width: 19px; height: 19px; display: block; shape-rendering: geometricPrecision; }
+    .rail-btn::after {
+      content: attr(data-tooltip); position: absolute; left: 52px; padding: 5px 10px; border-radius: 10px;
+      background: var(--surface-solid); color: var(--text); border: 1px solid var(--border);
+      box-shadow: var(--shadow-float); font-size: 12px; font-weight: 500; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity 0.14s ease;
+    }
+    .rail-btn:hover::after { opacity: 1; }
+
+    /* =====================================================================
+       3. TOP-RIGHT MENU
+       ===================================================================== */
+    .menu-anchor { position: fixed; top: 20px; right: 20px; z-index: 60; }
+    .menu-fab {
+      width: 42px; height: 42px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); box-shadow: var(--shadow-float);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.18s ease;
+    }
+    .menu-fab:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .menu-dropdown {
+      position: absolute; top: 52px; right: 0; width: 264px; padding: 12px; border-radius: 20px;
+      background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; gap: 6px; opacity: 0; pointer-events: none;
+      transform: translateY(-8px) scale(0.98); transform-origin: top right; transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .menu-dropdown.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .menu-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); padding: 4px 8px 2px; }
+    .menu-theme-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+    .theme-pill { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-soft); }
+    .theme-btn { width: 32px; height: 28px; border-radius: 999px; border: none; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.16s ease, color 0.16s ease; }
+    .theme-btn.active { background: var(--accent); color: var(--accent-text); }
+    .theme-btn svg { width: 15px; height: 15px; }
+    .menu-item {
+      width: 100%; padding: 9px 10px; border-radius: 12px; border: none; background: transparent;
+      color: var(--text); font-size: 13px; font-family: inherit; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: background 0.15s ease;
+    }
+    .menu-item:hover { background: var(--accent-soft); }
+    .menu-item-left { display: inline-flex; align-items: center; gap: 9px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); opacity: 0.35; }
+    .status-dot.on { background: var(--accent); opacity: 1; }
+
+    /* =====================================================================
+       4. SHARED COMPONENTS & LAYOUT
+       ===================================================================== */
+    .main-stage { min-height: 100vh; max-width: 1180px; margin: 0 auto; padding: 40px 28px 64px 88px; }
+    .view { display: none; animation: fadeUp 0.24s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow-card); }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 22px;
+      border-radius: 999px; border: none; background: var(--accent); color: var(--accent-text);
+      font-size: 13.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+      transition: background 0.16s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 20px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
+      font-size: 13.5px; font-weight: 500; font-family: inherit; cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.15s ease, background 0.16s ease;
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .btn-secondary:disabled { opacity: 0.42; cursor: default; transform: none; }
+    .btn-icon-round {
+      width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-solid); color: var(--text); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; transition: border-color 0.16s ease, transform 0.15s ease, color 0.16s ease;
+    }
+    .btn-icon-round:hover { border-color: var(--border-strong); color: var(--accent); transform: translateY(-1px); }
+    .btn-icon-round svg { width: 17px; height: 17px; shape-rendering: geometricPrecision; }
+    .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
+    .pill-muted { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); background: var(--surface-soft); }
+
+    .book-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .book-badge svg { width: 100%; height: 100%; overflow: visible; shape-rendering: geometricPrecision; }
+    .author-meta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; color: var(--text-muted); }
+    .author-icon { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; flex-shrink: 0; }
+    .author-icon svg { width: 100%; height: 100%; }
+
+    .messianic-cross-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
+      border-radius: 50%; border: 1px solid var(--border-strong); background: var(--accent-soft); color: var(--accent);
+      cursor: pointer; flex-shrink: 0; transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .messianic-cross-btn:hover { transform: scale(1.08); background: var(--accent); color: var(--accent-text); }
+    .messianic-cross-btn svg { width: 14px; height: 14px; shape-rendering: geometricPrecision; }
+
+    /* =====================================================================
+       5. HOME VIEW
+       ===================================================================== */
+    .home-stage { min-height: calc(100vh - 104px); display: flex; align-items: center; justify-content: center; }
+    .home-card {
+      width: 100%; max-width: 540px; padding: 52px 42px 44px; border-radius: 28px;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-card);
+      text-align: center; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .home-quote { font-size: clamp(22px, 2.8vw, 27px); line-height: 1.48; font-weight: 400; color: var(--text); margin-bottom: 24px; white-space: pre-line; }
+    .home-verse-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; margin-bottom: 28px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .home-verse-pill:hover { transform: translateY(-1px); box-shadow: var(--shadow-float); }
+    .home-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* =====================================================================
+       6. DISCOVER & FILTER BAR
+       ===================================================================== */
+    .view-header { margin-bottom: 22px; }
+    .view-title { font-size: clamp(26px, 3vw, 34px); font-weight: 700; margin-bottom: 4px; }
+    .view-sub { font-size: 14px; color: var(--text-muted); }
+    .filter-bar { padding: 14px 16px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .filter-input, .filter-select { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 13px; font-family: inherit; outline: none; }
+    .filter-input { flex: 1 1 210px; }
+    .filter-input:focus, .filter-select:focus { border-color: var(--accent); }
+    .toggle-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 12.5px; cursor: pointer; user-select: none; }
+    .toggle-chip input { accent-color: var(--accent); }
+    .filter-count { font-size: 12px; color: var(--text-muted); margin-left: auto; }
+    .psalm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
+    .psalm-card {
+      position: relative; padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--shadow-float); cursor: pointer; display: flex; flex-direction: column;
+      justify-content: space-between; min-height: 185px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .psalm-card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-card); }
+    .psalm-card-crest { position: absolute; top: -11px; right: -11px; z-index: 5; width: 30px; height: 30px; background: var(--surface-solid); border: 2px solid var(--accent); box-shadow: 0 4px 12px rgba(154, 116, 22, 0.18); }
+    .psalm-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .psalm-num { font-size: 20px; font-weight: 700; line-height: 1.15; }
+    .psalm-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    .psalm-excerpt { font-size: 13.5px; line-height: 1.5; margin: 10px 0 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .psalm-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    /* =====================================================================
+       6b. MOSAIK DER PSALMEN (150 KACHELN + SCHARFER TOOLTIP)
+       ===================================================================== */
+    .mosaic-controls { padding: 16px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .mosaic-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .mosaic-mode-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .mosaic-mode-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--input-bg);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 500; font-family: inherit; cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .mosaic-mode-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .mosaic-mode-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+    .mosaic-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+    .mosaic-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .mosaic-swatch { width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid transparent; flex-shrink: 0; }
+    .mosaic-books { display: flex; flex-direction: column; gap: 16px; }
+    .mosaic-book-card { padding: 18px 20px 20px; }
+    .mosaic-book-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .mosaic-roman {
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--accent-soft); color: var(--accent); font-family: Georgia, serif; font-weight: 700;
+      font-size: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .mosaic-book-title { font-size: 19px; font-weight: 700; }
+    .mosaic-book-range { font-size: 12.5px; color: var(--text-muted); margin-left: 4px; }
+    .mosaic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+    .mosaic-tile {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 9px; border: 1.5px solid var(--m-empty-bd);
+      background: var(--m-empty-bg); color: var(--m-empty-tx); font-family: inherit; font-size: 11.5px;
+      font-weight: 600; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      user-select: none; transition: opacity 0.14s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .mosaic-tile:hover, .mosaic-tile:focus-visible { z-index: 4; box-shadow: 0 3px 10px rgba(0,0,0,0.12); outline: none; }
+    .mosaic-tile.is-dimmed { opacity: 0.18; }
+    .mosaic-tile.mt-Klage { background: var(--m-klage-bg); border-color: var(--m-klage-bd); color: var(--m-klage-tx); }
+    .mosaic-tile.mt-Lob { background: var(--m-lob-bg); border-color: var(--m-lob-bd); color: var(--m-lob-tx); }
+    .mosaic-tile.mt-Geschichtlich { background: var(--m-geschichtlich-bg); border-color: var(--m-geschichtlich-bd); color: var(--m-geschichtlich-tx); }
+    .mosaic-tile.mt-Weisheit { background: var(--m-weisheit-bg); border-color: var(--m-weisheit-bd); color: var(--m-weisheit-tx); }
+    .mosaic-tile.mt-Buße { background: var(--m-busse-bg); border-color: var(--m-busse-bd); color: var(--m-busse-tx); }
+    .mosaic-tile.mt-Fluch { background: var(--m-fluch-bg); border-color: var(--m-fluch-bd); color: var(--m-fluch-tx); }
+    .mosaic-tile.hl-stufen { background: var(--m-lob-bg); border-color: var(--m-lob-bd); color: var(--m-lob-tx); }
+    .mosaic-tile.hl-mess { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .mosaic-tile.has-mess-dot::after {
+      content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--accent);
+    }
+
+    /* Razor-sharp Hover-Tooltip (OHNE backdrop-filter, OHNE transform-Transition) */
+    .mosaic-tooltip {
+      position: fixed; z-index: 200; pointer-events: none; display: none;
+      padding: 9px 12px; border-radius: 12px; background: var(--surface-solid);
+      color: var(--text); border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      min-width: 155px; max-width: 245px; font-size: 12px; line-height: 1.35;
+    }
+    .mosaic-tooltip.visible { display: block; }
+    .mtt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 2px; }
+    .mtt-theme { font-size: 10.5px; font-weight: 600; color: var(--accent); }
+    .mtt-title { color: var(--text); margin-bottom: 2px; }
+    .mtt-meta { font-size: 11px; color: var(--text-muted); }
+
+    /* =====================================================================
+       7. HISTORY TIMELINE
+       ===================================================================== */
+    .history-stage {
+      position: relative; height: calc(100vh - 165px); min-height: 380px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0; padding: 18vh 8px 22vh;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      scrollbar-width: thin;
+    }
+    .history-century { position: relative; min-height: 58%; flex-shrink: 0; display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; padding: 24px 0; border-bottom: 1px dashed var(--border); }
+    .history-century:last-child { border-bottom: none; }
+    .history-ruler { position: relative; height: 100%; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 0 12px 22px; border-left: 3px solid var(--border-strong); transition: border-color 0.25s ease; }
+    .history-century.is-current .history-ruler { border-left-color: var(--accent); }
+    .history-year-label { position: relative; font-size: 20px; font-weight: 700; white-space: nowrap; color: var(--text-muted); transition: color 0.25s ease, transform 0.25s ease; }
+    .history-year-label::before { content: ""; position: absolute; left: -29px; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translateY(-50%); background: var(--surface-solid); border: 2px solid var(--border-strong); transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease; }
+    .history-century.is-current .history-year-label { color: var(--accent); transform: translateX(4px); }
+    .history-century.is-current .history-year-label::before { background: var(--accent); border-color: var(--accent); transform: translateY(-50%) scale(1.25); }
+    .history-subticks { display: flex; flex-direction: column; gap: 24px; padding-left: 2px; }
+    .history-subtick { position: relative; font-size: 11px; color: var(--text-muted); opacity: 0.55; }
+    .history-subtick::before { content: ""; position: absolute; left: -24px; top: 50%; width: 10px; height: 1px; background: var(--border-strong); }
+    .history-fly-zone { min-height: 120px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .history-fly-card {
+      padding: 14px 18px; border-radius: 18px; border: 1px solid var(--border-strong); background: var(--surface);
+      box-shadow: var(--shadow-float); color: var(--text); text-align: left; font-family: inherit; cursor: pointer;
+      max-width: 260px; opacity: 0; pointer-events: none; transform: translateX(56px) scale(0.9);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .history-century.is-current .history-fly-card { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); }
+    .history-fly-card:hover { border-color: var(--accent); box-shadow: var(--shadow-card); }
+    .history-empty-slot { font-size: 12.5px; color: var(--text-muted); opacity: 0; transition: opacity 0.3s ease; }
+    .history-century.is-current .history-empty-slot { opacity: 0.6; }
+
+    /* =====================================================================
+       8. READING PLANS
+       ===================================================================== */
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .plan-overview-card { position: relative; padding: 24px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-align: left; font-family: inherit; color: var(--text); transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+    .plan-overview-card.is-messianic { border: 2px solid var(--accent); }
+    .plan-overview-card .mm-messianic-crest { top: -15px; right: -15px; width: 38px; height: 38px; pointer-events: none; }
+    .plan-overview-card .mm-messianic-crest svg { width: 16px; height: 16px; }
+    .plan-overview-card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-card); }
+    .plan-map-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .plan-map-card { padding: 40px 26px; height: calc(100vh - 235px); min-height: 340px; overflow-y: auto; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%); scrollbar-width: thin; }
+    .plan-map { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 6px; }
+    .plan-step { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; perspective: 700px; }
+    .plan-step:nth-of-type(4n + 1) { transform: translateX(-28px); }
+    .plan-step:nth-of-type(4n + 2) { transform: translateX(0); }
+    .plan-step:nth-of-type(4n + 3) { transform: translateX(28px); }
+    .plan-step:nth-of-type(4n + 4) { transform: translateX(0); }
+    .plan-circle {
+      width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--border-strong);
+      background: linear-gradient(180deg, var(--surface-solid) 0%, var(--accent-soft) 100%); color: var(--text);
+      font-size: 24px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transform: rotateX(48deg); transform-style: preserve-3d;
+      box-shadow: 0 5px 0 0 var(--border-strong), 0 10px 0 0 rgba(154, 116, 22, 0.18), 0 18px 26px rgba(15, 23, 42, 0.18);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .plan-circle:hover { transform: rotateX(48deg) translateY(-3px); border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
+    .plan-circle.is-done { border-color: var(--accent); background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface-solid) 100%); color: var(--accent); }
+    .plan-step-check { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted); font-size: 11px; font-family: inherit; cursor: pointer; white-space: nowrap; }
+    .plan-step-check.is-done { border-color: var(--border-strong); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .plan-connector { width: 2px; height: 24px; border-left: 2px dashed var(--border-strong); flex-shrink: 0; }
+
+    /* =====================================================================
+       9. STATISTICS & WORDMAP CLOUD
+       ===================================================================== */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .kpi-card { padding: 22px; position: relative; }
+    .kpi-card.is-messianic { border: 2px solid var(--accent); cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease; }
+    .kpi-card.is-messianic:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+    .kpi-card .mm-messianic-crest { top: -15px; right: -15px; width: 38px; height: 38px; }
+    .kpi-card .mm-messianic-crest svg { width: 16px; height: 16px; }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 34px; font-weight: 700; line-height: 1.1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .stat-card { padding: 22px; }
+    .stat-row { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-row-btn { width: calc(100% + 16px); margin: 0 -8px; padding: 10px 8px; border: none; border-bottom: 1px solid var(--border); border-radius: 10px; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+    .stat-row-btn:hover { background: var(--accent-soft); }
+    .stat-row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
+    .stat-bar-track { width: 100%; height: 6px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+    .stat-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.3s ease; }
+    .stat-pill { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+
     .wordmap-card { padding: 22px; margin-top: 18px; }
     .wordmap-cloud {
-      position: relative; width: 100%; min-height: 220px; margin-top: 6px;
-      overflow: hidden; transition: height 0.2s ease;
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      margin-top: 6px;
+      overflow: hidden;
+      transition: height 0.2s ease;
     }
     .wordmap-word {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 10px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
-      font-family: inherit; cursor: pointer; line-height: 1.15; white-space: nowrap; z-index: 10;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1.15;
+      white-space: nowrap;
+      z-index: 10;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
     .wordmap-word.is-featured {
       border-color: var(--border-strong);
@@ -17,7 +420,8 @@
       color: var(--text);
       box-shadow: 0 2px 8px rgba(154, 116, 22, 0.08);
     }
-    .wordmap-word:hover, .wordmap-word:focus-visible {
+    .wordmap-word:hover,
+    .wordmap-word:focus-visible {
       transform: translate(-50%, -50%) scale(1.07);
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -29,19 +433,1231 @@
     .wordmap-word.is-placed { visibility: visible; }
     .wordmap-word:not(.is-placed) { visibility: hidden; }
     .wordmap-count { font-size: 0.68em; font-weight: 600; color: var(--accent); }
-<!-- ... existing code ... -->
+
+    /* =====================================================================
+       10. DETAIL MIND-MAP MODAL (BLUR ONLY WHEN OPEN, NON-OVERLAPPING CREST)
+       ===================================================================== */
+    @keyframes mmFloat {
+      0%, 100% {
+        transform: translateY(0px);
+        box-shadow: var(--shadow-float);
+      }
+      50% {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-card);
+      }
+    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: var(--backdrop); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    #detailModal { display: flex; align-items: flex-start; justify-content: center; padding: 28px 16px 32px; overflow-y: auto; }
+    .mindmap-wrap { width: min(1060px, 100%); max-height: none; margin: auto; padding: 20px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: translateY(10px) scale(0.98); transition: transform 0.24s ease; }
+    .modal-backdrop.open .mindmap-wrap { transform: translateY(0) scale(1); }
+    .mindmap-grid { width: 100%; display: grid; grid-template-columns: 1fr 1.38fr 1fr; grid-template-areas: "situation center themes" "summary center crossrefs" "god center righteous"; gap: 18px; align-items: flex-start; }
+    .mm-node {
+      padding: 14px 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float); color: var(--text);
+      animation: mmFloat 4.8s ease-in-out infinite;
+      will-change: transform, box-shadow;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .mm-node:hover {
+      animation-play-state: paused;
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+    .tag-filter-btn { cursor: pointer; font-family: inherit; }
+    .tag-filter-btn:hover { border-color: var(--border-strong); color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .mm-center {
+      grid-area: center; position: relative; z-index: 10; align-self: center; padding: 24px 22px; border-radius: 24px; background: var(--surface-solid); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card); text-align: center;
+      animation: mmFloat 5.4s ease-in-out infinite;
+      animation-delay: 0.3s;
+      will-change: transform, box-shadow;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .mm-center:hover {
+      animation-play-state: paused;
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card);
+    }
+    .mm-center.is-messianic { border: 3px solid var(--accent); box-shadow: 0 0 0 1px var(--accent-soft), 0 18px 46px rgba(154, 116, 22, 0.22), var(--shadow-card); }
+    .mm-messianic-crest { position: absolute; top: -16px; right: -12px; z-index: 20; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface-solid); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(154, 116, 22, 0.25); }
+    .mm-messianic-crest:hover { transform: scale(1.08); background: var(--accent); color: var(--accent-text); }
+    .mm-messianic-crest svg { width: 17px; height: 17px; shape-rendering: geometricPrecision; }
+    .mm-situation { grid-area: situation; animation-delay: 0s; }
+    .mm-themes { grid-area: themes; animation-delay: 0.7s; }
+    .mm-summary { grid-area: summary; animation-delay: 1.3s; }
+    .mm-crossrefs { grid-area: crossrefs; animation-delay: 1.9s; }
+    .mm-god { grid-area: god; animation-delay: 2.5s; }
+    .mm-righteous { grid-area: righteous; animation-delay: 3.1s; }
+    .mm-node .pill, .mm-node .pill-muted, .mm-node .trait-ref-btn { padding: 3px 9px; font-size: 12px; line-height: 1.25; }
+    .nav-arrow-btn { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+    .nav-arrow-btn svg { width: 18px; height: 18px; }
+
+    /* Hover-Vorschau für Parallelstellen in der Mind-Map */
+    .crossref-pill { position: relative; }
+    .crossref-pill::after {
+      content: attr(data-preview);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%) translateY(4px);
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 40;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .crossref-pill:hover::after,
+    .crossref-pill:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .mm-crossrefs { overflow: visible; }
+    .mm-crossrefs:hover { z-index: 25; }
+
+    /* =====================================================================
+       11. GOTTES WESEN & DER GERECHTE (CARD GRID)
+       ===================================================================== */
+    .trait-hero { display: flex; align-items: center; gap: 18px; padding: 16px 20px; margin-bottom: 16px; flex-wrap: wrap; }
+    .trait-hero-icon { width: 50px; height: 50px; border-radius: 50%; background: var(--accent-soft); border: 2px solid var(--border-strong); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .trait-hero-icon svg { width: 26px; height: 26px; }
+    .trait-search-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .trait-search-input { flex: 1 1 220px; }
+    .trait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .trait-card { padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float); display: flex; flex-direction: column; gap: 8px; }
+    .trait-card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-card); }
+    .trait-card.is-highlighted { border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-card); }
+    .trait-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .trait-card-title { font-size: 16px; font-weight: 500; line-height: 1.3; }
+    .trait-refs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .trait-ref-btn { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 500; font-family: inherit; cursor: pointer; }
+    .trait-ref-btn:hover { background: var(--accent); color: var(--accent-text); transform: translateY(-1px); }
+
+    /* =====================================================================
+       12. PROPHETIE VIEW
+       ===================================================================== */
+    .prophecy-kpi-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .prophecy-kpi-card { position: relative; min-width: 185px; padding: 13px 18px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-float); }
+    .prophecy-kpi-card.is-messianic { border-color: var(--border-strong); }
+    .prophecy-kpi-card .mm-messianic-crest { top: -11px; right: -11px; width: 28px; height: 28px; border-width: 2px; box-shadow: 0 3px 10px rgba(154, 116, 22, 0.16); pointer-events: none; }
+    .prophecy-kpi-card .mm-messianic-crest svg { width: 13px; height: 13px; }
+    .prophecy-kpi-card .kpi-label { font-size: 10px; margin-bottom: 4px; }
+    .prophecy-kpi-card .kpi-value { font-size: 24px; }
+    .prophecy-jumpbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .prophecy-list { display: flex; flex-direction: column; gap: 20px; }
+    .prophecy-card { position: relative; padding: 26px; border: 2px solid var(--accent); box-shadow: 0 12px 34px rgba(154, 116, 22, 0.14), var(--shadow-card); }
+    .prophecy-card .mm-messianic-crest { top: -15px; right: -15px; width: 38px; height: 38px; pointer-events: none; }
+    .prophecy-card .mm-messianic-crest svg { width: 16px; height: 16px; }
+    .prophecy-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .prophecy-refs { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .prophecy-ref-row { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 13.5px; }
+    .prophecy-ref-head { display: grid; grid-template-columns: 118px 116px 1fr; align-items: center; gap: 10px; }
+    .prophecy-ref-head.no-nt { grid-template-columns: 118px 1fr; }
+    .prophecy-ref-head > .pill, .prophecy-ref-head > .pill-muted { justify-self: start; white-space: nowrap; }
+    .prophecy-ref-quote { padding-left: 12px; border-left: 2px solid var(--border-strong); font-style: italic; font-size: 15px; line-height: 1.55; color: var(--text); white-space: pre-line; }
+    .prophecy-card.is-highlighted { box-shadow: 0 0 0 4px var(--accent-soft), 0 14px 36px rgba(154, 116, 22, 0.22), var(--shadow-card); }
+
+    /* =====================================================================
+       13. TOGGLES, EDITOR, LINKS, TOAST
+       ===================================================================== */
+    .messianic-filter-btn { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 6px; border-radius: 999px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 12.5px; font-weight: 500; font-family: inherit; cursor: pointer; user-select: none; }
+    .messianic-filter-btn.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .messianic-filter-cross { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; }
+    .messianic-filter-btn.is-on .messianic-filter-cross { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .messianic-filter-cross svg { width: 12px; height: 12px; }
+    .switch-track { width: 28px; height: 16px; border-radius: 999px; background: var(--border); padding: 2px; display: inline-flex; align-items: center; }
+    .messianic-filter-btn.is-on .switch-track { background: var(--accent); }
+    .switch-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-solid); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22); transform: translateX(0); transition: transform 0.16s ease; }
+    .messianic-filter-btn.is-on .switch-thumb { transform: translateX(12px); }
+
+    .blb-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
+    .blb-link:hover { background: var(--accent); color: var(--accent-text); transform: translateY(-1px); }
+
+    .dyn-list { display: flex; flex-direction: column; gap: 8px; }
+    .dyn-row { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; align-items: center; }
+    .dyn-row.prophecy-edit-row { grid-template-columns: 0.7fr 0.9fr 1.6fr auto; }
+    .prophecy-edit-item { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); }
+    .dyn-remove-btn { width: 34px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); cursor: pointer; font-size: 15px; }
+    .dyn-remove-btn:hover { background: var(--accent-soft); color: var(--text); }
+
+    .mm-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 6px; }
+    .verse-box { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--accent-soft); border: 1px solid var(--border-strong); text-align: left; }
+    .mindmap-nav { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow-float); }
+
+    .edit-sheet { width: min(740px, 100%); max-height: 90vh; overflow-y: auto; padding: 26px; border-radius: 24px; background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow-card); color: var(--text); }
+    .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .close-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: inherit; cursor: pointer; font-size: 16px; }
+    .close-btn:hover { background: var(--accent-soft); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .form-input, .form-select, .form-textarea { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 13.5px; font-family: inherit; outline: none; }
+    .form-textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); }
+    .input-affix { display: flex; align-items: center; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); overflow: hidden; }
+    .input-affix-text { padding: 9px 10px 9px 12px; font-size: 13.5px; color: var(--text-muted); background: var(--surface-soft); white-space: nowrap; user-select: none; }
+    .input-affix-text.prefix { border-right: 1px solid var(--border); }
+    .input-affix-text.suffix { padding: 9px 12px 9px 10px; border-left: 1px solid var(--border); }
+    .input-affix .form-input { border: none; border-radius: 0; background: transparent; flex: 1; min-width: 0; }
+    .modal-footer { padding-top: 16px; margin-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); padding: 10px 20px; border-radius: 999px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--accent); font-size: 13px; box-shadow: var(--shadow-card); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 120; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .mindmap-grid { grid-template-columns: 1fr; grid-template-areas: "center" "situation" "themes" "summary" "crossrefs" "god" "righteous"; gap: 14px; }
+    }
+
+    @media (max-width: 680px) {
+      .side-rail { left: 50%; top: auto; bottom: 14px; transform: translateX(-50%); flex-direction: row; border-radius: 999px; max-width: calc(100vw - 20px); overflow-x: auto; gap: 3px; padding: 6px; }
+      .rail-btn { width: 36px; height: 36px; flex-shrink: 0; }
+      .prophecy-ref-row, .prophecy-ref-head, .prophecy-ref-head.no-nt, .dyn-row, .dyn-row.prophecy-edit-row { grid-template-columns: 1fr; gap: 6px; }
+      .rail-btn::after { display: none; }
+      .main-stage { padding: 28px 16px 92px; }
+      .home-card { padding: 38px 24px 34px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .history-stage { height: calc(100vh - 195px); }
+      .plan-map-card { height: calc(100vh - 265px); }
+      .history-century { grid-template-columns: 132px 1fr; gap: 16px; min-height: 54%; }
+      .history-year-label { font-size: 16px; }
+      .mosaic-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Schwebende linke Icon-Leiste (Reihenfolge: Start, Alle Psalmen, Mosaik, Statistiken, Gottes Wesen, Der Gerechte, Prophetie, Stufenlieder, Lesepläne, Historie) -->
+  <nav class="side-rail" aria-label="Navigation">
+    <button class="rail-btn active" type="button" data-view="home" data-tooltip="Start" aria-label="Start">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <path d="M12 5l1.9 5.1L19 12l-5.1 1.9L12 19l-1.9-5.1L5 12l5.1-1.9L12 5z"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="discover" data-tooltip="Alle Psalmen" aria-label="Alle Psalmen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="mosaic" data-tooltip="Mosaik" aria-label="Mosaik">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="stats" data-tooltip="Statistiken" aria-label="Statistiken">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <path d="M6 19v-7M12 19V5M18 19v-10"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="god" data-tooltip="Gottes Wesen" aria-label="Gottes Wesen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <circle cx="12" cy="10.5" r="3"/>
+        <path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/>
+        <path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="righteous" data-tooltip="Der Gerechte" aria-label="Der Gerechte">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="prophecy" data-tooltip="Prophetie" aria-label="Prophetie">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 6.8v10.4M8.5 10.6h7"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="stufenlieder" data-tooltip="Stufenlieder" aria-label="Stufenlieder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <path d="M4 19h5v-5h5V9h5V5"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="plans" data-tooltip="Lesepläne" aria-label="Lesepläne">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <path d="M5 4a2 2 0 0 1 2-2h11v18H7a2 2 0 0 0-2 2V4z"/>
+        <path d="M5 18a2 2 0 0 1 2-2h11"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="history" data-tooltip="Historie" aria-label="Historie">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <polyline points="12 7 12 12 15.5 14"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Schwebender Menü-Button oben rechts -->
+  <div class="menu-anchor">
+    <button class="menu-fab" type="button" id="menuToggleBtn" aria-label="Menü öffnen">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+
+    <div class="menu-dropdown" id="menuDropdown">
+      <div class="menu-label">Darstellung</div>
+      <div class="menu-theme-row">
+        <span style="font-size:13px;">Modus</span>
+        <div class="theme-pill" role="group" aria-label="Light- oder Dark-Mode">
+          <button class="theme-btn active" type="button" data-theme-btn="light" title="Light-Mode" aria-label="Light-Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+          <button class="theme-btn" type="button" data-theme-btn="dark" title="Dark-Mode" aria-label="Dark-Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-label">Daten &amp; Pflege</div>
+      <button class="menu-item" type="button" id="toggleEditModeBtn">
+        <span class="menu-item-left"><span>✎</span><span>Bearbeiten-Modus</span></span>
+        <span class="status-dot" id="editModeDot"></span>
+      </button>
+      <button class="menu-item" type="button" id="openEditorBtn">
+        <span class="menu-item-left"><span>＋</span><span>Psalm bearbeiten / neu</span></span>
+      </button>
+      <button class="menu-item" type="button" id="resetRemoteBtn">
+        <span class="menu-item-left"><span>↻</span><span>Auf GitHub-Stand zurücksetzen</span></span>
+      </button>
+      <button class="menu-item" type="button" id="exportJsonBtn">
+        <span class="menu-item-left"><span>↓</span><span>Export (psalmen.json)</span></span>
+      </button>
+      <label class="menu-item" style="cursor:pointer;">
+        <span class="menu-item-left"><span>↑</span><span>Daten importieren</span></span>
+        <input type="file" accept=".json" id="importJsonInput" hidden />
+      </label>
+    </div>
+  </div>
+
+  <!-- Hauptbereich -->
+  <main class="main-stage">
+    <section id="view-home" class="view active"></section>
+    <section id="view-discover" class="view"></section>
+    <section id="view-mosaic" class="view"></section>
+    <section id="view-stats" class="view"></section>
+    <section id="view-god" class="view"></section>
+    <section id="view-righteous" class="view"></section>
+    <section id="view-prophecy" class="view"></section>
+    <section id="view-stufenlieder" class="view"></section>
+    <section id="view-plans" class="view"></section>
+    <section id="view-history" class="view"></section>
+  </main>
+
+  <!-- Razor-sharp Mosaik-Tooltip -->
+  <div class="mosaic-tooltip" id="mosaicTooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="mindmap-wrap" id="detailSheet"></div>
+  </div>
+  <div class="modal-backdrop" id="editModal">
+    <div class="edit-sheet" id="editSheet"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       KONFIGURATION & ZUSTAND (JSON-FIRST, KEINE DEMO-DATEN)
+       ===================================================================== */
+    const STORAGE_KEY = "psalmen_studium_minimal_v3";
+    const LOCAL_EDIT_KEY = "psalmen_studium_local_edits_v1";
+    const THEME_KEY = "psalmen_studium_theme_minimal_v1";
+    const PLAN_PROGRESS_KEY = "psalmen_studium_plan_progress_v1";
+    const OBERTHEMEN = ["Klage", "Lob", "Geschichtlich", "Weisheit", "Buße", "Fluch"];
+    const MOSAIC_BOOKS = [
+      { id: 1, roman: "I",   label: "Buch 1", start: 1,   end: 41 },
+      { id: 2, roman: "II",  label: "Buch 2", start: 42,  end: 72 },
+      { id: 3, roman: "III", label: "Buch 3", start: 73,  end: 89 },
+      { id: 4, roman: "IV",  label: "Buch 4", start: 90,  end: 106 },
+      { id: 5, roman: "V",   label: "Buch 5", start: 107, end: 150 }
+    ];
+    const STUFENLIEDER_SET = new Set([120,121,122,123,124,125,126,127,128,129,130,131,132,133,134]);
+    const DEMO_PSALMS = [];
+
+    let psalms = [];
+    let currentView = "home";
+    let activePlanId = null;
+    let planProgress = {};
+    let featuredNumber = null;
+    let highlightedGodTrait = "";
+    let highlightedRighteousTrait = "";
+    let godSearchQuery = "";
+    let righteousSearchQuery = "";
+    let targetProphecyPsalm = null;
+    let editMode = false;
+    let mosaicMode = "themes"; // themes | stufenlieder | messianic
+    let mosaicAuthor = "";
+    let filters = {
+      search: "",
+      book: "",
+      theme: "",
+      tag: "",
+      author: "",
+      onlyMessianic: false,
+      onlyStufenlieder: false
+    };
+
+    const mosaicTooltipEl = document.getElementById("mosaicTooltip");
+
+    /* =====================================================================
+       NORMALISIERUNG & HILFSFUNKTIONEN
+       ===================================================================== */
+    function normalizeTraitList(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.map(item => {
+        if (typeof item === "string") return { trait: item.trim(), verse: "" };
+        if (item && typeof item === "object") {
+          return {
+            trait: String(item.trait || item.name || "").trim(),
+            verse: String(item.verse || item.vers || "").trim()
+          };
+        }
+        return null;
+      }).filter(item => item && item.trait);
+    }
+
+    function normalizeProphecyRefs(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.map(item => {
+        if (!item || typeof item !== "object") return null;
+        const ref = {
+          verse: String(item.verse || "").trim(),
+          nt: String(item.nt || item.ref || "").trim(),
+          note: String(item.note || "").trim(),
+          ntText: String(item.ntText || item.ntVerse || item.text || "").trim()
+        };
+        return (ref.verse || ref.nt || ref.note || ref.ntText) ? ref : null;
+      }).filter(Boolean);
+    }
+
+    function normalizePsalm(raw) {
+      const num = Number(raw.number);
+      const epoch = (raw.epoch || "").trim();
+      const year = raw.year || (epoch && epoch !== "Offen/Unbekannt" ? epoch : "");
+      const versangabe = (raw.versangabe || "").trim();
+      const keyVerseRef = raw.keyVerseRef || (versangabe ? `Psalm ${num},${versangabe}` : "");
+      return {
+        number: num,
+        title: (raw.title || "").trim(),
+        book: Number(raw.book) || 1,
+        author: (raw.author || "").trim(),
+        year,
+        theme: (raw.theme || raw.mood || "").trim(),
+        tags: Array.isArray(raw.tags) ? raw.tags : (Array.isArray(raw.themes) ? raw.themes : []),
+        messianic: Boolean(raw.messianic),
+        stufenlied: Boolean(raw.stufenlied),
+        keyVerse: raw.keyVerse || raw.schluesselvers || "",
+        keyVerseRef,
+        situation: raw.situation || "",
+        summary: raw.summary || "",
+        crossRefs: Array.isArray(raw.crossRefs) ? raw.crossRefs : (Array.isArray(raw.crossrefs) ? raw.crossrefs : []),
+        godAttributes: normalizeTraitList(raw.godAttributes || raw.gottesWesen),
+        righteousAttributes: normalizeTraitList(raw.righteousAttributes || raw.derGerechte),
+        prophecyNote: String(raw.prophecyNote || "").trim(),
+        prophecyRefs: normalizeProphecyRefs(raw.prophecyRefs)
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderBookBadge(bookNum) {
+      const b = [1, 2, 3, 4, 5].includes(Number(bookNum)) ? Number(bookNum) : 1;
+      return `
+        <span class="book-badge" title="Buch ${b}" aria-label="Buch ${b}">
+          <svg viewBox="0 0 24 26" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
+            <path d="M4.5 3.5A2.5 2.5 0 0 1 7 1h12.5v22H7a2.5 2.5 0 0 0-2.5 2.5V3.5Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M4.5 21.5A2.5 2.5 0 0 1 7 19h12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <text x="12.6" y="13.8" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">${b}</text>
+          </svg>
+        </span>
+      `;
+    }
+
+    function renderAuthorIcon() {
+      return `
+        <span class="author-icon" title="Autor" aria-label="Autor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/>
+          </svg>
+        </span>
+      `;
+    }
+
+    function renderMessianicCross(psalmNum, extraClass = "") {
+      return `
+        <button type="button" class="messianic-cross-btn ${extraClass}" data-open-prophecy="${psalmNum}" title="Im Prophetie-Tab studieren" aria-label="Psalm ${psalmNum} im Prophetie-Tab studieren">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" shape-rendering="geometricPrecision" aria-hidden="true">
+            <path d="M12 3v18M6 9h12"/>
+          </svg>
+        </button>
+      `;
+    }
+
+    function renderStepsIconSvg() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M4 19h5v-5h5V9h5V5"/></svg>`;
+    }
+
+    function renderGodIconSvg() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="10.5" r="3"/><path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/><path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/></svg>`;
+    }
+
+    function renderPersonIconSvg() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg>`;
+    }
+
+    /* =====================================================================
+       SPEICHERN & LADEN (JSON-FIRST)
+       ===================================================================== */
+    function loadPlanProgress() {
+      try {
+        const raw = localStorage.getItem(PLAN_PROGRESS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) planProgress = parsed;
+          else if (Array.isArray(parsed)) planProgress = { messianic: parsed };
+        }
+      } catch (_) {}
+    }
+
+    function getPlanReadSet(planId) {
+      const arr = Array.isArray(planProgress[planId]) ? planProgress[planId] : [];
+      return new Set(arr.map(Number));
+    }
+
+    function savePlanProgress() {
+      try { localStorage.setItem(PLAN_PROGRESS_KEY, JSON.stringify(planProgress)); } catch (_) {}
+    }
+
+    function saveData(markLocalEdit = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(psalms));
+        if (markLocalEdit) localStorage.setItem(LOCAL_EDIT_KEY, "1");
+      } catch (_) {}
+    }
+
+    async function loadRemoteJson(showFeedback = false) {
+      try {
+        const res = await fetch("./psalmen.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const parsed = await res.json();
+        if (Array.isArray(parsed)) {
+          psalms = parsed.map(normalizePsalm);
+          if (psalms.length && !getPsalm(featuredNumber)) featuredNumber = psalms[0].number;
+          saveData(false);
+          if (showFeedback) showToast("psalmen.json neu geladen");
+          renderCurrentView();
+          return true;
+        }
+      } catch (_) {
+        if (showFeedback) showToast("psalmen.json konnte nicht geladen werden");
+      }
+      return false;
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            psalms = parsed.map(normalizePsalm);
+            featuredNumber = psalms[0].number;
+            return;
+          }
+        }
+      } catch (_) {}
+      psalms = [...DEMO_PSALMS];
+    }
+
+    function sortedPsalms() {
+      return [...psalms].sort((a, b) => a.number - b.number);
+    }
+
+    function getPsalm(num) {
+      if (num == null) return null;
+      return psalms.find(p => Number(p.number) === Number(num)) || null;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function setTheme(theme) {
+      const next = theme === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => btn.classList.toggle("active", btn.dataset.themeBtn === next));
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    }
+
+    function hideMosaicTooltip() {
+      if (!mosaicTooltipEl) return;
+      mosaicTooltipEl.classList.remove("visible");
+      mosaicTooltipEl.setAttribute("aria-hidden", "true");
+    }
+
+    function showMosaicTooltip(targetEl, num) {
+      const p = getPsalm(num);
+      const theme = p && p.theme ? p.theme : "";
+      const title = p && p.title ? p.title : `Psalm ${num}`;
+      const author = p && p.author ? p.author : "Unbekannt";
+      const extras = [];
+      if ((p && p.stufenlied) || STUFENLIEDER_SET.has(num)) extras.push("Stufenlied");
+      if (p && p.messianic) extras.push("Messianisch");
+
+      mosaicTooltipEl.innerHTML = `
+        <div class="mtt-top">
+          <span>Psalm ${num}</span>
+          ${theme ? `<span class="mtt-theme">${escapeHtml(theme)}</span>` : ""}
+        </div>
+        <div class="mtt-title">${escapeHtml(title)}</div>
+        <div class="mtt-meta">${escapeHtml(author)}${extras.length ? ` · ${extras.join(" · ")}` : ""}</div>
+      `;
+      mosaicTooltipEl.classList.add("visible");
+      mosaicTooltipEl.setAttribute("aria-hidden", "false");
+
+      const rect = targetEl.getBoundingClientRect();
+      const ttRect = mosaicTooltipEl.getBoundingClientRect();
+      const left = Math.round(Math.min(window.innerWidth - ttRect.width - 10, Math.max(10, rect.left + rect.width / 2 - ttRect.width / 2)));
+      const top = Math.round(rect.top - ttRect.height - 8 < 10 ? rect.bottom + 8 : rect.top - ttRect.height - 8);
+      mosaicTooltipEl.style.left = `${left}px`;
+      mosaicTooltipEl.style.top = `${top}px`;
+    }
+
+    function switchView(view) {
+      hideMosaicTooltip();
+      currentView = view;
+      document.querySelectorAll(".rail-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
+      document.querySelectorAll(".view").forEach(sec => sec.classList.toggle("active", sec.id === `view-${view}`));
+      renderCurrentView();
+    }
+
+    function openProphecyView(psalmNum = null, event = null) {
+      if (event) event.stopPropagation();
+      closeModal("detailModal");
+      targetProphecyPsalm = psalmNum ? Number(psalmNum) : null;
+      switchView("prophecy");
+    }
+
+    function pickRandomPsalm() {
+      if (!psalms.length) return;
+      const withText = psalms.filter(p => (p.keyVerse || p.summary || "").trim().length > 0);
+      const source = withText.length ? withText : psalms;
+      const pool = source.filter(p => p.number !== featuredNumber);
+      const list = pool.length ? pool : source;
+      featuredNumber = list[Math.floor(Math.random() * list.length)].number;
+    }
+
+    function renderCurrentView() {
+      if (currentView === "home") renderHome();
+      else if (currentView === "discover") renderDiscover();
+      else if (currentView === "mosaic") renderMosaic();
+      else if (currentView === "stats") renderStats();
+      else if (currentView === "god") renderGodView();
+      else if (currentView === "righteous") renderRighteousView();
+      else if (currentView === "prophecy") renderProphecyView();
+      else if (currentView === "stufenlieder") renderStufenliederView();
+      else if (currentView === "plans") renderPlans();
+      else if (currentView === "history") renderHistory();
+    }
+
+    /* =====================================================================
+       VIEWS: START, ALLE PSALMEN, MOSAIK, STUFENLIEDER
+       ===================================================================== */
+    function renderHome() {
+      const container = document.getElementById("view-home");
+      if (!psalms.length) {
+        container.innerHTML = `
+          <div class="home-stage">
+            <div class="home-card">
+              <p class="home-quote serif">Keine Psalmen geladen.</p>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:24px;">
+                Lege deine <code>psalmen.json</code> neben diese Datei oder importiere sie über das Menü oben rechts.
+              </p>
+              <div class="home-actions">
+                <button type="button" class="btn-primary" id="homeNewPsalmBtn">Ersten Psalm anlegen</button>
+              </div>
+            </div>
+          </div>`;
+        const newBtn = document.getElementById("homeNewPsalmBtn");
+        if (newBtn) newBtn.onclick = () => openEditModal(null);
+        return;
+      }
+      const p = getPsalm(featuredNumber) || psalms[0];
+      container.innerHTML = `
+        <div class="home-stage">
+          <div class="home-card">
+            <p class="home-quote serif">„${escapeHtml(p.keyVerse || p.summary || `Psalm ${p.number}`)}“</p>
+            <div>
+              <button type="button" class="home-verse-pill" id="homeOpenBtn">
+                <span>${escapeHtml(p.keyVerseRef || `Psalm ${p.number}`)}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="home-actions">
+              <button type="button" class="btn-icon-round" id="homeRandomBtn" title="Anderer Vers" aria-label="Anderer Vers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                  <path d="M16 16h5v5"/>
+                </svg>
+              </button>
+              <button type="button" class="btn-primary" id="homeDiscoverBtn">Alle Psalmen</button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("homeOpenBtn").onclick = () => openDetailModal(p.number);
+      document.getElementById("homeRandomBtn").onclick = () => { pickRandomPsalm(); renderHome(); };
+      document.getElementById("homeDiscoverBtn").onclick = () => switchView("discover");
+    }
+
+    function openDiscoverWithFilter(patch) {
+      filters = {
+        search: "",
+        book: "",
+        theme: "",
+        tag: "",
+        author: "",
+        onlyMessianic: false,
+        onlyStufenlieder: false,
+        ...patch
+      };
+      switchView("discover");
+    }
+
+    function renderDiscover() {
+      const container = document.getElementById("view-discover");
+      const authors = [...new Set(psalms.map(p => (p.author || "Unbekannt").trim()))].sort((a, b) => a.localeCompare(b, "de"));
+      const allTags = [...new Set(psalms.flatMap(p => p.tags || []))].sort((a, b) => a.localeCompare(b, "de"));
+      const q = filters.search.trim().toLowerCase();
+      const filtered = sortedPsalms().filter(p => {
+        if (filters.book && String(p.book) !== filters.book) return false;
+        if (filters.theme && p.theme !== filters.theme) return false;
+        if (filters.tag && !(p.tags || []).includes(filters.tag)) return false;
+        if (filters.author && (p.author || "Unbekannt").trim() !== filters.author) return false;
+        if (filters.onlyMessianic && !p.messianic) return false;
+        if (filters.onlyStufenlieder && !p.stufenlied) return false;
+        if (q) {
+          const hay = `psalm ${p.number} ${p.title || ""} ${p.author || ""} ${p.year || ""} ${p.theme || ""} ${(p.tags || []).join(" ")} ${p.keyVerse || ""} ${p.summary || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="view-header"><h1 class="view-title serif">Alle Psalmen</h1><p class="view-sub">Durchsuchen und Filtern aller Psalmen</p></div>
+        <div class="card filter-bar">
+          <input id="fSearch" class="filter-input" type="search" value="${escapeHtml(filters.search)}" placeholder="Suche nach Nummer, Titel, Wort, Autor…" />
+          <select id="fBook" class="filter-select"><option value="">Alle Bücher</option>${[1,2,3,4,5].map(b => `<option value="${b}" ${filters.book===String(b)?"selected":""}>Buch ${b}</option>`).join("")}</select>
+          <select id="fTheme" class="filter-select"><option value="">Alle Oberthemen</option>${OBERTHEMEN.map(o => `<option value="${o}" ${filters.theme===o?"selected":""}>${o}</option>`).join("")}</select>
+          <select id="fTag" class="filter-select"><option value="">Alle Themen-Tags</option>${allTags.map(t => `<option value="${escapeHtml(t)}" ${filters.tag===t?"selected":""}>${escapeHtml(t)}</option>`).join("")}</select>
+          <select id="fAuthor" class="filter-select"><option value="">Alle Autoren</option>${authors.map(a => `<option value="${escapeHtml(a)}" ${filters.author===a?"selected":""}>${escapeHtml(a)}</option>`).join("")}</select>
+          <button type="button" id="fMessianicBtn" class="messianic-filter-btn ${filters.onlyMessianic ? "is-on" : ""}" aria-pressed="${filters.onlyMessianic ? "true" : "false"}">
+            <span class="messianic-filter-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span>
+            <span>Messianisch</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </button>
+          <button type="button" id="fStufenliedBtn" class="messianic-filter-btn ${filters.onlyStufenlieder ? "is-on" : ""}" aria-pressed="${filters.onlyStufenlieder ? "true" : "false"}">
+            <span class="messianic-filter-cross" aria-hidden="true">${renderStepsIconSvg()}</span>
+            <span>Nur Stufenlieder</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </button>
+          <button type="button" id="fResetBtn" class="btn-secondary" style="padding:7px 14px;font-size:12.5px;">Filter zurücksetzen</button>
+          <span class="filter-count">${filtered.length} von ${psalms.length}</span>
+        </div>
+        ${filtered.length ? `
+          <div class="psalm-grid">
+            ${filtered.map(p => `
+              <article class="psalm-card" data-open-psalm="${p.number}">
+                ${p.messianic ? renderMessianicCross(p.number, "psalm-card-crest") : ""}
+                <div>
+                  <div class="psalm-card-top">
+                    <div>
+                      <div class="psalm-num serif">Psalm ${p.number}</div>
+                      <div class="psalm-meta">${renderBookBadge(p.book)}${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}</span>${p.year ? `<span>· ${escapeHtml(p.year)}</span>` : ""}</div>
+                    </div>
+                    ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+                  </div>
+                  <p class="psalm-excerpt">${escapeHtml(p.summary || p.keyVerse || "Noch keine Beschreibung.")}</p>
+                </div>
+                <div class="psalm-tags">${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}${(p.tags || []).map(t => `<span class="pill-muted">${escapeHtml(t)}</span>`).join("")}</div>
+              </article>`).join("")}
+          </div>
+        ` : `<div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">Keine Psalmen entsprechen den aktuellen Filtern.</div>`}`;
+
+      const fSearch = document.getElementById("fSearch");
+      fSearch.addEventListener("input", e => {
+        filters.search = e.target.value;
+        renderDiscover();
+        const next = document.getElementById("fSearch");
+        if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+      });
+      document.getElementById("fBook").onchange = e => { filters.book = e.target.value; renderDiscover(); };
+      document.getElementById("fTheme").onchange = e => { filters.theme = e.target.value; renderDiscover(); };
+      document.getElementById("fTag").onchange = e => { filters.tag = e.target.value; renderDiscover(); };
+      document.getElementById("fAuthor").onchange = e => { filters.author = e.target.value; renderDiscover(); };
+      document.getElementById("fMessianicBtn").onclick = () => { filters.onlyMessianic = !filters.onlyMessianic; renderDiscover(); };
+      document.getElementById("fStufenliedBtn").onclick = () => { filters.onlyStufenlieder = !filters.onlyStufenlieder; renderDiscover(); };
+      document.getElementById("fResetBtn").onclick = () => {
+        filters = { search: "", book: "", theme: "", tag: "", author: "", onlyMessianic: false, onlyStufenlieder: false };
+        renderDiscover();
+      };
+      container.querySelectorAll("[data-open-psalm]").forEach(card => card.addEventListener("click", () => {
+        const num = Number(card.dataset.openPsalm);
+        if (editMode) openEditModal(num); else openDetailModal(num);
+      }));
+      container.querySelectorAll("[data-open-prophecy]").forEach(btn => btn.addEventListener("click", e => openProphecyView(Number(btn.dataset.openProphecy), e)));
+    }
+
+    function renderMosaic() {
+      const container = document.getElementById("view-mosaic");
+      const authors = [...new Set(psalms.map(p => (p.author || "Unbekannt").trim()))].sort((a, b) => a.localeCompare(b, "de"));
+      const swatchVars = {
+        Klage: ["--m-klage-bg", "--m-klage-bd"],
+        Lob: ["--m-lob-bg", "--m-lob-bd"],
+        Geschichtlich: ["--m-geschichtlich-bg", "--m-geschichtlich-bd"],
+        Weisheit: ["--m-weisheit-bg", "--m-weisheit-bd"],
+        Buße: ["--m-busse-bg", "--m-busse-bd"],
+        Fluch: ["--m-fluch-bg", "--m-fluch-bd"]
+      };
+
+      const legendHtml = mosaicMode === "themes"
+        ? OBERTHEMEN.map(t => `<span class="mosaic-legend-item"><span class="mosaic-swatch" style="background:var(${swatchVars[t][0]});border-color:var(${swatchVars[t][1]});"></span><span>${t}</span></span>`).join("")
+        : mosaicMode === "stufenlieder"
+          ? `<span class="mosaic-legend-item"><span class="mosaic-swatch" style="background:var(--m-lob-bg);border-color:var(--m-lob-bd);"></span><span>Stufenlieder (120–134)</span></span>`
+          : `<span class="mosaic-legend-item"><span class="mosaic-swatch" style="background:var(--accent-soft);border-color:var(--accent);"></span><span>Messianische Psalmen</span></span>`;
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Mosaik der Psalmen</h1>
+          <p class="view-sub">Die 5 Bücher der Psalmen auf einen Blick</p>
+        </div>
+        <div class="card mosaic-controls">
+          <div class="mosaic-top-row">
+            <div class="mosaic-mode-group">
+              <button type="button" class="mosaic-mode-btn ${mosaicMode === "themes" ? "active" : ""}" data-mmode="themes">Oberthemen</button>
+              <button type="button" class="mosaic-mode-btn ${mosaicMode === "stufenlieder" ? "active" : ""}" data-mmode="stufenlieder">Stufenlieder (120–134)</button>
+              <button type="button" class="mosaic-mode-btn ${mosaicMode === "messianic" ? "active" : ""}" data-mmode="messianic">Messianisch</button>
+            </div>
+            <select id="mosaicAuthorSelect" class="filter-select" aria-label="Autor filtern">
+              <option value="">Alle Autoren</option>
+              ${authors.map(a => `<option value="${escapeHtml(a)}" ${mosaicAuthor === a ? "selected" : ""}>${escapeHtml(a)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="mosaic-legend">${legendHtml}</div>
+        </div>
+        <div class="mosaic-books">
+          ${MOSAIC_BOOKS.map(b => {
+            const tiles = [];
+            for (let n = b.start; n <= b.end; n++) {
+              const p = getPsalm(n);
+              const cls = ["mosaic-tile"];
+              const authorOk = !mosaicAuthor || ((p && (p.author || "Unbekannt").trim()) === mosaicAuthor);
+              if (mosaicMode === "themes") {
+                if (p && p.theme && OBERTHEMEN.includes(p.theme)) cls.push(`mt-${p.theme}`);
+                if (p && p.messianic) cls.push("has-mess-dot");
+                if (!authorOk) cls.push("is-dimmed");
+              } else if (mosaicMode === "stufenlieder") {
+                const isStuf = (p && p.stufenlied) || STUFENLIEDER_SET.has(n);
+                if (isStuf && authorOk) cls.push("hl-stufen");
+                else cls.push("is-dimmed");
+              } else {
+                const isMess = Boolean(p && p.messianic);
+                if (isMess && authorOk) cls.push("hl-mess");
+                else cls.push("is-dimmed");
+              }
+              tiles.push(`<button type="button" class="${cls.join(" ")}" data-mosaic-tile="${n}" aria-label="Psalm ${n}">${n}</button>`);
+            }
+            return `
+              <section class="card mosaic-book-card">
+                <div class="mosaic-book-head">
+                  <span class="mosaic-roman" aria-hidden="true">${b.roman}</span>
+                  <span class="mosaic-book-title serif">${b.label}</span>
+                  <span class="mosaic-book-range">Psalmen ${b.start}–${b.end}</span>
+                </div>
+                <div class="mosaic-grid">${tiles.join("")}</div>
+              </section>
+            `;
+          }).join("")}
+        </div>`;
+
+      container.querySelectorAll("[data-mmode]").forEach(btn => btn.addEventListener("click", () => {
+        mosaicMode = btn.dataset.mmode;
+        renderMosaic();
+      }));
+      document.getElementById("mosaicAuthorSelect").addEventListener("change", e => {
+        mosaicAuthor = e.target.value;
+        renderMosaic();
+      });
+      container.querySelectorAll("[data-mosaic-tile]").forEach(tile => {
+        const num = Number(tile.dataset.mosaicTile);
+        tile.addEventListener("mouseenter", () => showMosaicTooltip(tile, num));
+        tile.addEventListener("mouseleave", hideMosaicTooltip);
+        tile.addEventListener("focus", () => showMosaicTooltip(tile, num));
+        tile.addEventListener("blur", hideMosaicTooltip);
+        tile.addEventListener("click", () => {
+          hideMosaicTooltip();
+          if (editMode) openEditModal(num);
+          else if (getPsalm(num)) openDetailModal(num);
+          else openEditModal(null, num);
+        });
+      });
+    }
+
+    function renderStufenliederView() {
+      const container = document.getElementById("view-stufenlieder");
+      const list = sortedPsalms().filter(p => Boolean(p.stufenlied));
+      container.innerHTML = `
+        <div class="view-header"><h1 class="view-title serif">Stufenlieder</h1><p class="view-sub">Wallfahrtspsalmen (Psalm 120–134)</p></div>
+        <div class="card trait-hero">
+          <div class="trait-hero-icon">${renderStepsIconSvg()}</div>
+          <div>
+            <div class="serif" style="font-size:20px;font-weight:700;">${list.length} ${list.length === 1 ? "Stufenlied" : "Stufenlieder"}</div>
+            <div style="font-size:13px;color:var(--text-muted);">Wallfahrtspsalmen – klicke auf eine Karte für die Detailansicht.</div>
+          </div>
+        </div>
+        ${list.length ? `
+          <div class="psalm-grid">
+            ${list.map(p => `
+              <article class="psalm-card" data-open-psalm="${p.number}">
+                ${p.messianic ? renderMessianicCross(p.number, "psalm-card-crest") : ""}
+                <div>
+                  <div class="psalm-card-top">
+                    <div>
+                      <div class="psalm-num serif">Psalm ${p.number}</div>
+                      <div class="psalm-meta">${renderBookBadge(p.book)}${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}</span>${p.year ? `<span>· ${escapeHtml(p.year)}</span>` : ""}</div>
+                    </div>
+                    <span class="pill">Stufenlied</span>
+                  </div>
+                  <p class="psalm-excerpt">${escapeHtml(p.summary || p.keyVerse || "Noch keine Beschreibung.")}</p>
+                </div>
+                <div class="psalm-tags">${(p.tags || []).map(t => `<span class="pill-muted">${escapeHtml(t)}</span>`).join("")}</div>
+              </article>`).join("")}
+          </div>
+        ` : `
+          <div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">
+            Noch keine Psalmen als Stufenlied markiert. Öffne einen Psalm im Bearbeiten-Modus und aktiviere die Checkbox „Stufenlied“.
+          </div>
+        `}`;
+      container.querySelectorAll("[data-open-psalm]").forEach(card => card.addEventListener("click", () => {
+        const num = Number(card.dataset.openPsalm);
+        if (editMode) openEditModal(num); else openDetailModal(num);
+      }));
+      container.querySelectorAll("[data-open-prophecy]").forEach(btn => btn.addEventListener("click", e => openProphecyView(Number(btn.dataset.openProphecy), e)));
+    }
+
+    /* =====================================================================
+       VIEWS: GOTTES WESEN & DER GERECHTE (SCHLANKES RASTER + LIVE-SUCHE)
+       ===================================================================== */
+    function collectTraits(field) {
+      const map = new Map();
+      sortedPsalms().forEach(p => {
+        (p[field] || []).forEach(item => {
+          const key = item.trait.trim();
+          if (!key) return;
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push({ number: p.number, verse: item.verse || "", title: p.title || "" });
+        });
+      });
+      return [...map.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "de"));
+    }
+
+    function filterTraits(traits, query) {
+      const q = String(query || "").trim().toLowerCase();
+      if (!q) return traits;
+      return traits.filter(([trait, refs]) => {
+        if (trait.toLowerCase().includes(q)) return true;
+        return refs.some(r => {
+          const hay = `psalm ${r.number} ${r.verse} ${r.title}`.toLowerCase();
+          return hay.includes(q);
+        });
+      });
+    }
+
+    function renderTraitCardHtml(trait, refs, highlighted) {
+      return `
+        <article class="trait-card ${highlighted ? "is-highlighted" : ""}" data-trait-card="${escapeHtml(trait)}">
+          <div class="trait-card-head">
+            <h2 class="trait-card-title serif">${escapeHtml(trait)}</h2>
+            <span class="pill-muted">${refs.length}</span>
+          </div>
+          <div class="trait-refs">
+            ${refs.map(r => `<button type="button" class="trait-ref-btn" data-open-psalm="${r.number}">Psalm ${r.number}${r.verse ? `,${escapeHtml(r.verse)}` : ""}</button>`).join("")}
+          </div>
+        </article>`;
+    }
+
+    function renderGodView() {
+      const container = document.getElementById("view-god");
+      const traits = collectTraits("godAttributes");
+      const totalRefs = traits.reduce((sum, [, refs]) => sum + refs.length, 0);
+      container.innerHTML = `
+        <div class="view-header"><h1 class="view-title serif">Gottes Wesen</h1><p class="view-sub">Eigenschaften Gottes, die sich in den Psalmen finden lassen.</p></div>
+        <div class="card trait-hero"><div class="trait-hero-icon">${renderGodIconSvg()}</div><div><div class="serif" style="font-size:19px;font-weight:600;">${traits.length} Eigenschaften</div><div style="font-size:13px;color:var(--text-muted);">${totalRefs} verknüpfte Psalmenstellen – klicke auf eine Stelle für die Detailansicht.</div></div></div>
+        <div class="card trait-search-bar">
+          <input id="godSearchInput" class="filter-input trait-search-input" type="search" value="${escapeHtml(godSearchQuery)}" placeholder="Nach Eigenschaft, Vers, Psalm-Nummer oder Titel suchen…" aria-label="In Gottes Wesen suchen" />
+          <span class="filter-count" id="godSearchCount">${traits.length} Einträge</span>
+        </div>
+        <div id="godTraitResults"></div>`;
+
+      const resultsEl = document.getElementById("godTraitResults");
+      const countEl = document.getElementById("godSearchCount");
+      const inputEl = document.getElementById("godSearchInput");
+
+      function updateResults() {
+        const filtered = filterTraits(traits, godSearchQuery);
+        countEl.textContent = `${filtered.length} von ${traits.length}`;
+        if (!traits.length) {
+          resultsEl.innerHTML = `<div class="card" style="padding:36px 24px;text-align:center;color:var(--text-muted);">Noch keine Eigenschaften Gottes eingetragen.</div>`;
+        } else if (!filtered.length) {
+          resultsEl.innerHTML = `<div class="card" style="padding:36px 24px;text-align:center;color:var(--text-muted);">Keine passenden Eigenschaften für „${escapeHtml(godSearchQuery.trim())}“ gefunden.</div>`;
+        } else {
+          resultsEl.innerHTML = `<div class="trait-grid">${filtered.map(([trait, refs]) => renderTraitCardHtml(trait, refs, trait === highlightedGodTrait)).join("")}</div>`;
+          resultsEl.querySelectorAll("[data-open-psalm]").forEach(btn => btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.openPsalm))));
+        }
+      }
+
+      updateResults();
+      inputEl.addEventListener("input", e => {
+        godSearchQuery = e.target.value;
+        updateResults();
+      });
+
+      if (highlightedGodTrait) {
+        const target = [...container.querySelectorAll("[data-trait-card]")].find(el => el.dataset.traitCard === highlightedGodTrait);
+        if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "center" }));
+        highlightedGodTrait = "";
+      }
+    }
+
+    function renderRighteousView() {
+      const container = document.getElementById("view-righteous");
+      const traits = collectTraits("righteousAttributes");
+      const totalRefs = traits.reduce((sum, [, refs]) => sum + refs.length, 0);
+      container.innerHTML = `
+        <div class="view-header"><h1 class="view-title serif">Der Gerechte</h1><p class="view-sub">Eigenschaften eines Gerechten, die sich aus den Psalmen entnehmen lassen.</p></div>
+        <div class="card trait-hero"><div class="trait-hero-icon">${renderPersonIconSvg()}</div><div><div class="serif" style="font-size:19px;font-weight:600;">${traits.length} Eigenschaften</div><div style="font-size:13px;color:var(--text-muted);">${totalRefs} verknüpfte Psalmenstellen – klicke auf eine Stelle für die Detailansicht.</div></div></div>
+        <div class="card trait-search-bar">
+          <input id="righteousSearchInput" class="filter-input trait-search-input" type="search" value="${escapeHtml(righteousSearchQuery)}" placeholder="Nach Eigenschaft, Vers, Psalm-Nummer oder Titel suchen…" aria-label="In Der Gerechte suchen" />
+          <span class="filter-count" id="righteousSearchCount">${traits.length} Einträge</span>
+        </div>
+        <div id="righteousTraitResults"></div>`;
+
+      const resultsEl = document.getElementById("righteousTraitResults");
+      const countEl = document.getElementById("righteousSearchCount");
+      const inputEl = document.getElementById("righteousSearchInput");
+
+      function updateResults() {
+        const filtered = filterTraits(traits, righteousSearchQuery);
+        countEl.textContent = `${filtered.length} von ${traits.length}`;
+        if (!traits.length) {
+          resultsEl.innerHTML = `<div class="card" style="padding:36px 24px;text-align:center;color:var(--text-muted);">Noch keine Eigenschaften des Gerechten eingetragen.</div>`;
+        } else if (!filtered.length) {
+          resultsEl.innerHTML = `<div class="card" style="padding:36px 24px;text-align:center;color:var(--text-muted);">Keine passenden Eigenschaften für „${escapeHtml(righteousSearchQuery.trim())}“ gefunden.</div>`;
+        } else {
+          resultsEl.innerHTML = `<div class="trait-grid">${filtered.map(([trait, refs]) => renderTraitCardHtml(trait, refs, trait === highlightedRighteousTrait)).join("")}</div>`;
+          resultsEl.querySelectorAll("[data-open-psalm]").forEach(btn => btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.openPsalm))));
+        }
+      }
+
+      updateResults();
+      inputEl.addEventListener("input", e => {
+        righteousSearchQuery = e.target.value;
+        updateResults();
+      });
+
+      if (highlightedRighteousTrait) {
+        const target = [...container.querySelectorAll("[data-trait-card]")].find(el => el.dataset.traitCard === highlightedRighteousTrait);
+        if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "center" }));
+        highlightedRighteousTrait = "";
+      }
+    }
+
+    /* =====================================================================
+       VIEW: PROPHETIE
+       ===================================================================== */
+    function renderProphecyView() {
+      const container = document.getElementById("view-prophecy");
+      const list = sortedPsalms().filter(p => p.messianic);
+      const totalNtRefs = list.reduce((sum, p) => sum + (p.prophecyRefs || []).length, 0);
+      container.innerHTML = `
+        <div class="view-header"><h1 class="view-title serif">Prophetie</h1><p class="view-sub">Detailliertes Studium der messianischen Psalmen und ihrer neutestamentlichen Bezüge.</p></div>
+        <div class="prophecy-kpi-grid">
+          <div class="prophecy-kpi-card is-messianic"><span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span><div class="kpi-label">Messianische Psalmen</div><div class="kpi-value serif" style="color:var(--accent);">${list.length}</div></div>
+          <div class="prophecy-kpi-card"><div class="kpi-label">NT-Erfüllungen &amp; Bezüge</div><div class="kpi-value serif">${totalNtRefs}</div></div>
+        </div>
+        <div class="prophecy-jumpbar">${list.map(p => `<button type="button" class="btn-secondary" style="padding:6px 14px;font-size:12.5px;" data-prophecy-jump="${p.number}">Psalm ${p.number}</button>`).join("")}</div>
+        ${list.length ? `
+          <div class="prophecy-list">
+            ${list.map(p => `
+              <article class="card prophecy-card ${targetProphecyPsalm === Number(p.number) ? "is-highlighted" : ""}" id="prophecy-psalm-${p.number}">
+                <span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span>
+                <div class="prophecy-card-head">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">${renderBookBadge(p.book)}${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}<span class="author-meta">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></span></div>
+                    <h2 class="serif" style="font-size:26px;line-height:1.15;">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:12.5px;" data-prophecy-open="${p.number}">Detailansicht →</button>
+                    <button type="button" class="btn-primary" style="padding:7px 14px;font-size:12.5px;" data-prophecy-edit="${p.number}">Bearbeiten</button>
+                  </div>
+                </div>
+                ${p.summary ? `<p style="font-size:13.5px;color:var(--text-muted);line-height:1.58;margin-bottom:12px;">${escapeHtml(p.summary)}</p>` : ""}
+                ${p.prophecyNote ? `<div style="padding:14px 16px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--border-strong);margin-bottom:12px;"><div class="mm-label" style="margin-bottom:5px;">Prophetische Bedeutung</div><p style="font-size:13.5px;line-height:1.58;">${escapeHtml(p.prophecyNote)}</p></div>` : ""}
+                ${(p.prophecyRefs || []).length ? (() => {
+                  const hasAnyNt = p.prophecyRefs.some(r => r.nt);
+                  return `<div class="mm-label" style="margin-top:10px;">Vers &amp; NT-Bezug</div><div class="prophecy-refs">${p.prophecyRefs.map(r => `<div class="prophecy-ref-row"><div class="prophecy-ref-head ${hasAnyNt ? "" : "no-nt"}"><span class="pill">Psalm ${p.number}${r.verse ? `,${escapeHtml(r.verse)}` : ""}</span>${hasAnyNt ? (r.nt ? `<span class="pill-muted" style="font-weight:600;color:var(--text);">${escapeHtml(r.nt)}</span>` : `<span></span>`) : ""}${r.note ? `<span style="color:var(--text-muted);">${escapeHtml(r.note)}</span>` : `<span></span>`}</div>${r.ntText ? `<blockquote class="prophecy-ref-quote serif">„${escapeHtml(r.ntText)}“</blockquote>` : ""}</div>`).join("")}</div>`;
+                })() : ""}
+              </article>`).join("")}
+          </div>
+        ` : `<div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">Noch keine messianischen Psalmen markiert.</div>`}`;
+
+      if (targetProphecyPsalm) {
+        const targetEl = document.getElementById(`prophecy-psalm-${targetProphecyPsalm}`);
+        if (targetEl) requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }));
+        targetProphecyPsalm = null;
+      }
+      container.querySelectorAll("[data-prophecy-jump]").forEach(btn => btn.addEventListener("click", () => {
+        const el = document.getElementById(`prophecy-psalm-${btn.dataset.prophecyJump}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+      container.querySelectorAll("[data-prophecy-open]").forEach(btn => btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.prophecyOpen))));
+      container.querySelectorAll("[data-prophecy-edit]").forEach(btn => btn.addEventListener("click", () => openEditModal(Number(btn.dataset.prophecyEdit))));
+    }
+
+    /* =====================================================================
+       VIEW: STATISTIKEN & STATISCHE THEMEN-WORDMAP
+       ===================================================================== */
+    function renderStats() {
+      const container = document.getElementById("view-stats");
+      const total = psalms.length;
+      const messianicCount = psalms.filter(p => p.messianic).length;
+      const bookCounts = [1, 2, 3, 4, 5].map(b => [b, psalms.filter(p => Number(p.book) === b).length]);
+      const themeMap = new Map();
+      const authorMap = new Map();
+      const tagMap = new Map();
+
+      psalms.forEach(p => {
+        if (p.theme) themeMap.set(p.theme, (themeMap.get(p.theme) || 0) + 1);
+        const author = (p.author || "Unbekannt").trim();
+        authorMap.set(author, (authorMap.get(author) || 0) + 1);
+        (p.tags || []).forEach(t => {
+          const tag = String(t || "").trim();
+          if (!tag) return;
+          tagMap.set(tag, (tagMap.get(tag) || 0) + 1);
+        });
+      });
+
+      const themeEntries = [...themeMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"));
+      const authorEntries = [...authorMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"));
+      const tagEntries = [...tagMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"));
+      const maxBook = Math.max(1, ...bookCounts.map(x => x[1]));
+      const maxTheme = Math.max(1, ...themeEntries.map(x => x[1]));
+      const maxAuthor = Math.max(1, ...authorEntries.map(x => x[1]));
+      const minTag = tagEntries.length ? tagEntries[tagEntries.length - 1][1] : 1;
+      const maxTag = tagEntries.length ? tagEntries[0][1] : 1;
+      const spanTag = Math.max(1, maxTag - minTag);
+
+      const wordmapHtml = `
+        <div class="card wordmap-card">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+            <h3 class="serif">Themen-Wordmap</h3>
+            <span style="font-size:12px;color:var(--text-muted);">${tagEntries.length}</span>
+          </div>
           ${tagEntries.length ? `
             <div class="wordmap-cloud" id="wordmapCloud">
               ${tagEntries.map(([tag, count]) => {
                 const ratio = (count - minTag) / spanTag;
-                const sizePx = (12.5 + ratio * 16.5).toFixed(1);
+                const baseSize = (12.5 + ratio * 16.5).toFixed(1);
                 const weight = ratio > 0.65 ? 700 : ratio > 0.25 ? 600 : 500;
-                const featured = count >= 3 ? "is-featured" : "";
-                return `<button type="button" class="wordmap-word ${featured}" data-stat-tag="${escapeHtml(tag)}" data-base-size="${sizePx}" style="font-size:${sizePx}px;font-weight:${weight};"><span>${escapeHtml(tag)}</span><span class="wordmap-count">${count}</span></button>`;
+                const feat = count >= 3 ? "is-featured" : "";
+                return `<button type="button" class="wordmap-word ${feat}" data-stat-tag="${escapeHtml(tag)}" data-base-size="${baseSize}" style="font-size:${baseSize}px;font-weight:${weight};"><span>${escapeHtml(tag)}</span><span class="wordmap-count">${count}</span></button>`;
               }).join("")}
             </div>
           ` : `<p style="font-size:13.5px;color:var(--text-muted);">Noch keine Tags vorhanden.</p>`}
-<!-- ... existing code ... -->
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div class="view-header"><h1 class="view-title serif">Statistiken</h1><p class="view-sub">Überblick über deine gepflegten Psalmen</p></div>
+        <div class="kpi-grid">
+          <div class="card kpi-card"><div class="kpi-label">Erfasste Psalmen</div><div class="kpi-value serif">${total}</div></div>
+          <div class="card kpi-card is-messianic" id="statMessianicCard" role="button" tabindex="0">
+            <span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span>
+            <div class="kpi-label">Messianisch</div>
+            <div class="kpi-value serif" style="color:var(--accent);">${messianicCount}</div>
+          </div>
+          <div class="card kpi-card"><div class="kpi-label">Autoren</div><div class="kpi-value serif">${authorEntries.length}</div></div>
+          <div class="card kpi-card"><div class="kpi-label">Themen-Tags</div><div class="kpi-value serif">${tagEntries.length}</div></div>
+        </div>
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <h3 class="serif" style="margin-bottom:10px;">Nach Büchern</h3>
+            ${bookCounts.map(([b, c]) => `<button type="button" class="stat-row stat-row-btn" data-stat-book="${b}"><div class="stat-row-head"><span>Buch ${b}</span><span class="stat-pill">${c}</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${(c/maxBook*100).toFixed(1)}%;"></div></div></button>`).join("")}
+          </div>
+          <div class="card stat-card">
+            <h3 class="serif" style="margin-bottom:10px;">Oberthemen</h3>
+            ${themeEntries.length ? themeEntries.map(([t, c]) => `<button type="button" class="stat-row stat-row-btn" data-stat-theme="${escapeHtml(t)}"><div class="stat-row-head"><span>${escapeHtml(t)}</span><span class="stat-pill">${c}</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${(c/maxTheme*100).toFixed(1)}%;"></div></div></button>`).join("") : `<p style="font-size:13px;color:var(--text-muted);">Keine Oberthemen vergeben.</p>`}
+          </div>
+          <div class="card stat-card">
+            <h3 class="serif" style="margin-bottom:10px;">Autoren</h3>
+            ${authorEntries.length ? authorEntries.map(([a, c]) => `<button type="button" class="stat-row stat-row-btn" data-stat-author="${escapeHtml(a)}"><div class="stat-row-head"><span>${escapeHtml(a)}</span><span class="stat-pill">${c}</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${(c/maxAuthor*100).toFixed(1)}%;"></div></div></button>`).join("") : `<p style="font-size:13px;color:var(--text-muted);">Keine Autoren vorhanden.</p>`}
+          </div>
+        </div>
+        ${wordmapHtml}
+      `;
+
+      document.getElementById("statMessianicCard").onclick = () => openDiscoverWithFilter({ onlyMessianic: true });
+      container.querySelectorAll("[data-stat-book]").forEach(btn => btn.addEventListener("click", () => openDiscoverWithFilter({ book: btn.dataset.statBook })));
+      container.querySelectorAll("[data-stat-theme]").forEach(btn => btn.addEventListener("click", () => openDiscoverWithFilter({ theme: btn.dataset.statTheme })));
+      container.querySelectorAll("[data-stat-author]").forEach(btn => btn.addEventListener("click", () => openDiscoverWithFilter({ author: btn.dataset.statAuthor })));
+      container.querySelectorAll("[data-stat-tag]").forEach(btn => btn.addEventListener("click", () => openDiscoverWithFilter({ tag: btn.dataset.statTag })));
+
+      const cloudEl = document.getElementById("wordmapCloud");
+      if (cloudEl) {
+        requestAnimationFrame(() => layoutWordmapCloud(cloudEl));
+        if (window.__wordmapResizeHandler) window.removeEventListener("resize", window.__wordmapResizeHandler);
+        window.__wordmapResizeHandler = () => {
+          const el = document.getElementById("wordmapCloud");
+          if (currentView === "stats" && el) layoutWordmapCloud(el);
+        };
+        window.addEventListener("resize", window.__wordmapResizeHandler);
+      }
+    }
+
     function layoutWordmapCloud(cloudEl) {
       const nodes = [...cloudEl.querySelectorAll(".wordmap-word")];
       if (!nodes.length) return;
@@ -134,4 +1750,393 @@
         p.el.classList.add("is-placed");
       });
     }
-<!-- ... existing code ... -->
+
+    /* =====================================================================
+       VIEW: LESEPLÄNE & HISTORIE
+       ===================================================================== */
+    const READING_PLANS = [
+      { id: "messianic", title: "Messianische Psalmen", description: "Alle messianischen Psalmen in chronologischer Reihenfolge nacheinander lesen.", subtitle: "Die messianischen Psalmen in chronologischer Reihenfolge", emptyText: "Noch keine messianischen Psalmen markiert.", filter: p => Boolean(p.messianic) },
+      { id: "david", title: "Die Schatzkammer Davids", description: "Alle Psalmen Davids in chronologischer Reihenfolge nacheinander lesen.", subtitle: "Alle Psalmen Davids in chronologischer Reihenfolge", emptyText: "Noch keine Psalmen von David vorhanden.", filter: p => (p.author || "").trim().toLowerCase() === "david" },
+      { id: "stufenlieder", title: "Die Stufenlieder", description: "Alle Psalmen mit Markierung „Stufenlied“ in chronologischer Reihenfolge.", subtitle: "Alle Stufenlieder in chronologischer Reihenfolge", emptyText: "Noch keine Stufenlieder vorhanden.", filter: p => Boolean(p.stufenlied) || (p.tags || []).some(t => t.trim().toLowerCase() === "stufenlied") }
+    ];
+
+    function renderPlans(preserveScroll = null) {
+      const container = document.getElementById("view-plans");
+      const ordered = sortedPsalms();
+      if (activePlanId) {
+        const plan = READING_PLANS.find(pl => pl.id === activePlanId) || READING_PLANS[0];
+        const list = ordered.filter(plan.filter);
+        const readSet = getPlanReadSet(plan.id);
+        const doneCount = list.filter(p => readSet.has(p.number)).length;
+        container.innerHTML = `
+          <div class="plan-map-topbar"><button type="button" class="btn-secondary" id="backToPlansBtn">← Alle Lesepläne</button><span class="pill">${doneCount} / ${list.length} gelesen</span></div>
+          <div class="view-header"><h1 class="view-title serif">${escapeHtml(plan.title)}</h1><p class="view-sub">${escapeHtml(plan.subtitle)}</p></div>
+          <div class="card plan-map-card" id="planMapCard">${list.length ? `<div class="plan-map">${list.map((p, idx) => { const isDone = readSet.has(p.number); return `<div class="plan-step"><button type="button" class="plan-circle serif ${isDone ? "is-done" : ""}" data-plan-open="${p.number}">${p.number}</button><button type="button" class="plan-step-check ${isDone ? "is-done" : ""}" data-plan-toggle="${p.number}">${isDone ? "Gelesen ✓" : "Offen"}</button></div>${idx < list.length - 1 ? `<span class="plan-connector" aria-hidden="true"></span>` : ""}`; }).join("")}</div>` : `<p style="text-align:center;color:var(--text-muted);font-size:14px;">${escapeHtml(plan.emptyText)}</p>`}</div>`;
+        const mapCard = document.getElementById("planMapCard");
+        document.getElementById("backToPlansBtn").onclick = () => { activePlanId = null; renderPlans(); };
+        container.querySelectorAll("[data-plan-open]").forEach(btn => btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.planOpen))));
+        container.querySelectorAll("[data-plan-toggle]").forEach(btn => btn.addEventListener("click", () => {
+          const num = Number(btn.dataset.planToggle);
+          const next = getPlanReadSet(plan.id);
+          if (next.has(num)) next.delete(num); else next.add(num);
+          planProgress[plan.id] = [...next];
+          savePlanProgress();
+          renderPlans(mapCard ? mapCard.scrollTop : null);
+        }));
+        if (mapCard) requestAnimationFrame(() => { mapCard.scrollTop = preserveScroll !== null ? preserveScroll : mapCard.scrollHeight; });
+        return;
+      }
+      container.innerHTML = `
+        <div class="view-header"><h1 class="view-title serif">Lesepläne</h1><p class="view-sub">Thematische Lesepläne aus den Psalmen</p></div>
+        <div class="plans-grid">${READING_PLANS.map(plan => { const list = ordered.filter(plan.filter); const readSet = getPlanReadSet(plan.id); const doneCount = list.filter(p => readSet.has(p.number)).length; return `<button type="button" class="card plan-overview-card ${plan.id === "messianic" ? "is-messianic" : ""}" data-open-plan="${plan.id}">${plan.id === "messianic" ? `<span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span>` : ""}<div><h2 class="serif" style="font-size:22px;margin:0 0 6px;">${escapeHtml(plan.title)}</h2><p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">${escapeHtml(plan.description)}</p></div><div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);width:100%;"><span style="font-size:12.5px;color:var(--text-muted);">${list.length} Psalmen · ${doneCount} gelesen</span><span style="font-size:13px;font-weight:600;color:var(--accent);">Pfad öffnen →</span></div></button>`; }).join("")}</div>`;
+      container.querySelectorAll("[data-open-plan]").forEach(btn => btn.addEventListener("click", () => { activePlanId = btn.dataset.openPlan; renderPlans(); }));
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("view-history");
+      const byCentury = new Map();
+      let minYear = 1100, maxYear = 400;
+      sortedPsalms().forEach(p => {
+        const m = (p.year || "").trim().match(/\d+/);
+        if (!m) return;
+        const num = parseInt(m[0], 10);
+        const century = Math.floor(num / 100) * 100;
+        if (century > minYear) minYear = century;
+        if (century < maxYear) maxYear = century;
+        if (!byCentury.has(century)) byCentury.set(century, []);
+        byCentury.get(century).push(p);
+      });
+      const centuries = [];
+      for (let c = minYear; c >= maxYear; c -= 100) centuries.push(c);
+      container.innerHTML = `
+        <div class="view-header"><h1 class="view-title serif">Historie</h1><p class="view-sub">Eine vermutliche Zeitleiste, wann die Psalmen verfasst worden sind. Die Jahreszahlen richten sich nach der Ausarbeitung der BLB.</p><a class="blb-link" href="https://www.blueletterbible.org/study/parallel/paral18.cfm" target="_blank" rel="noopener noreferrer">Blue Letter Bible (BLB) – Zeitleiste</a></div>
+        <div class="history-stage" id="historyStage">
+          ${centuries.map((c, idx) => {
+            const list = byCentury.get(c) || [];
+            return `<section class="history-century ${idx === 0 ? "is-current" : ""}" data-century="${c}"><div class="history-ruler"><div class="history-year-label serif">${c} v. Chr.</div><div class="history-subticks" aria-hidden="true"><span class="history-subtick">${c - 25}</span><span class="history-subtick">${c - 50}</span><span class="history-subtick">${c - 75}</span></div></div><div class="history-fly-zone">${list.length ? list.map((p, i) => `<button type="button" class="history-fly-card" style="transition-delay:${Math.min(i * 60, 360)}ms;" data-open-psalm="${p.number}"><div class="serif" style="font-size:17px;font-weight:700;margin-bottom:3px;">Psalm ${p.number}</div><div style="font-size:12px;color:var(--text-muted);">${escapeHtml(p.year)}${p.author ? ` · ${escapeHtml(p.author)}` : ""}</div></button>`).join("") : `<span class="history-empty-slot">Keine Psalmen mit Jahreszahl in diesem Jahrhundert</span>`}</div></section>`;
+          }).join("")}
+        </div>`;
+      const stage = document.getElementById("historyStage");
+      const sections = [...container.querySelectorAll(".history-century")];
+      let rafPending = false;
+      function updateCurrentCentury() {
+        rafPending = false;
+        if (currentView !== "history" || !stage || !sections.length) return;
+        const midY = stage.getBoundingClientRect().top + stage.getBoundingClientRect().height * 0.48;
+        let best = sections[0], bestDist = Infinity;
+        sections.forEach(sec => { const r = sec.getBoundingClientRect(); const d = Math.abs((r.top + r.height / 2) - midY); if (d < bestDist) { bestDist = d; best = sec; } });
+        sections.forEach(sec => sec.classList.toggle("is-current", sec === best));
+      }
+      if (stage) stage.addEventListener("scroll", () => { if (!rafPending) { rafPending = true; requestAnimationFrame(updateCurrentCentury); } }, { passive: true });
+      requestAnimationFrame(updateCurrentCentury);
+      container.querySelectorAll("[data-open-psalm]").forEach(btn => btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.openPsalm))));
+    }
+
+    /* =====================================================================
+       DETAIL MIND-MAP MODAL
+       ===================================================================== */
+    function openDetailModal(num) {
+      const ordered = sortedPsalms();
+      const idx = ordered.findIndex(p => Number(p.number) === Number(num));
+      const p = idx >= 0 ? ordered[idx] : ordered[0];
+      if (!p) return;
+      const prevPsalm = idx > 0 ? ordered[idx - 1] : null;
+      const nextPsalm = idx < ordered.length - 1 ? ordered[idx + 1] : null;
+      const sheet = document.getElementById("detailSheet");
+
+      sheet.innerHTML = `
+        <div class="mindmap-grid">
+          <article class="mm-node mm-situation"><div class="mm-label">Historischer Kontext</div><p style="font-size:13.5px;line-height:1.55;">${escapeHtml(p.situation || "Noch offen — im Bearbeiten-Modus ergänzen.")}</p></article>
+          <section class="mm-center ${p.messianic ? "is-messianic" : ""}">
+            ${p.messianic ? `<button type="button" class="mm-messianic-crest" data-open-prophecy="${p.number}" aria-label="Psalm ${p.number} im Prophetie-Tab studieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" shape-rendering="geometricPrecision"><path d="M12 3v18M6 9h12"/></svg></button>` : ""}
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;">
+              ${renderBookBadge(p.book)}
+              ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+              ${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}
+            </div>
+            <h2 class="serif" style="font-size:32px;line-height:1.12;margin-bottom:6px;">Psalm ${p.number}</h2>
+            ${p.title ? `<div style="font-size:14.5px;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(p.title)}</div>` : ""}
+            <p class="author-meta">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></p>
+            ${p.keyVerse ? `<div class="verse-box"><div class="mm-label" style="margin-bottom:5px;">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><p class="serif" style="font-size:15.5px;font-style:italic;line-height:1.5;white-space:pre-line;">${escapeHtml(p.keyVerse)}</p></div>` : ""}
+          </section>
+          <article class="mm-node mm-themes"><div class="mm-label">Themen</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.tags || []).length ? p.tags.map(t => `<button type="button" class="${t === p.theme ? "pill" : "pill-muted"} tag-filter-btn" data-filter-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Themen vergeben.</span>`}</div></article>
+          <article class="mm-node mm-summary"><div class="mm-label">Zusammenfassung</div><p style="font-size:13.5px;line-height:1.55;">${escapeHtml(p.summary || "Noch keine Zusammenfassung vorhanden.")}</p></article>
+          <article class="mm-node mm-crossrefs"><div class="mm-label">Parallelstellen</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.crossRefs || []).length ? p.crossRefs.map(q => {
+            const refPsalm = getPsalm(q);
+            const parts = refPsalm ? [refPsalm.title, refPsalm.theme].filter(Boolean) : [];
+            const previewText = parts.length ? parts.join(" · ") : (refPsalm ? "Kein Titel / Oberthema" : "Noch nicht gepflegt");
+            return `<button type="button" class="btn-secondary crossref-pill" style="padding:4px 11px;font-size:12px;" data-jump-psalm="${q}" data-preview="${escapeHtml(previewText)}" aria-label="Psalm ${q}: ${escapeHtml(previewText)}">Psalm ${q}</button>`;
+          }).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Parallelstellen.</span>`}</div></article>
+          <article class="mm-node mm-god"><div class="mm-label">Gottes Wesen</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.godAttributes || []).length ? p.godAttributes.map(item => `<button type="button" class="trait-ref-btn" data-jump-god="${escapeHtml(item.trait)}">${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}</button>`).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften hinterlegt.</span>`}</div></article>
+          <article class="mm-node mm-righteous"><div class="mm-label">Der Gerechte</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.righteousAttributes || []).length ? p.righteousAttributes.map(item => `<button type="button" class="trait-ref-btn" data-jump-righteous="${escapeHtml(item.trait)}">${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}</button>`).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften hinterlegt.</span>`}</div></article>
+        </div>
+        <div class="mindmap-nav">
+          <button type="button" class="btn-secondary nav-arrow-btn" id="prevPsalmBtn" ${prevPsalm ? "" : "disabled"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="btn-primary" id="editCurrentPsalmBtn">Bearbeiten</button>
+          <button type="button" class="btn-secondary nav-arrow-btn" id="nextPsalmBtn" ${nextPsalm ? "" : "disabled"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>`;
+
+      if (prevPsalm) document.getElementById("prevPsalmBtn").onclick = () => openDetailModal(prevPsalm.number);
+      if (nextPsalm) document.getElementById("nextPsalmBtn").onclick = () => openDetailModal(nextPsalm.number);
+      document.getElementById("editCurrentPsalmBtn").onclick = () => { closeModal("detailModal"); openEditModal(p.number); };
+      sheet.querySelectorAll("[data-jump-psalm]").forEach(btn => btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.jumpPsalm))));
+      sheet.querySelectorAll("[data-filter-tag]").forEach(btn => btn.addEventListener("click", () => { closeModal("detailModal"); openDiscoverWithFilter({ tag: btn.dataset.filterTag }); }));
+      sheet.querySelectorAll("[data-jump-god]").forEach(btn => btn.addEventListener("click", () => { closeModal("detailModal"); highlightedGodTrait = btn.dataset.jumpGod; switchView("god"); }));
+      sheet.querySelectorAll("[data-jump-righteous]").forEach(btn => btn.addEventListener("click", () => { closeModal("detailModal"); highlightedRighteousTrait = btn.dataset.jumpRighteous; switchView("righteous"); }));
+      sheet.querySelectorAll("[data-open-prophecy]").forEach(btn => btn.addEventListener("click", e => openProphecyView(Number(btn.dataset.openProphecy), e)));
+      const modal = document.getElementById("detailModal");
+      modal.scrollTop = 0;
+      modal.classList.add("open");
+    }
+
+    /* =====================================================================
+       BEARBEITEN-MODAL MIT AUTO-SAVE BEI KLICK AUSSEN / ESCAPE
+       ===================================================================== */
+    function openEditModal(num = null, prefillNumber = "") {
+      const existing = num != null ? getPsalm(num) : null;
+      const p = existing || {
+        number: prefillNumber, title: "", book: 1, author: "", year: "", theme: "", tags: [],
+        messianic: false, stufenlied: false, keyVerseRef: "", keyVerse: "", situation: "",
+        summary: "", crossRefs: [], godAttributes: [], righteousAttributes: [],
+        prophecyNote: "", prophecyRefs: []
+      };
+      const verseOnly = (p.keyVerseRef || "").replace(/^Psalm\s+\d+\s*,\s*/i, "").trim();
+      const yearMatch = (p.year || "").match(/\d+/);
+      const yearNumOnly = yearMatch ? yearMatch[0] : "";
+      const sheet = document.getElementById("editSheet");
+
+      sheet.innerHTML = `
+        <div class="modal-top">
+          <div><h2 class="serif" style="font-size:24px;">${existing ? `Psalm ${p.number} bearbeiten` : "Psalm hinzufügen / bearbeiten"}</h2><p style="font-size:12.5px;color:var(--text-muted);">Klick daneben oder Escape speichert automatisch. „Abbrechen“ / ✕ verwirft.</p></div>
+          <button type="button" class="close-btn" id="closeEditTopBtn">✕</button>
+        </div>
+        <form id="editForm">
+          <div class="form-grid">
+            <div class="form-field"><label for="eNumber">Nummer (1–150)</label><input id="eNumber" class="form-input" type="number" min="1" max="150" required value="${escapeHtml(p.number)}" /></div>
+            <div class="form-field"><label for="eBook">Buch (1–5)</label><select id="eBook" class="form-select">${[1,2,3,4,5].map(b => `<option value="${b}" ${Number(p.book)===b?"selected":""}>Buch ${b}</option>`).join("")}</select></div>
+            <div class="form-field full"><label for="eTitle">Titel</label><input id="eTitle" class="form-input" type="text" value="${escapeHtml(p.title)}" /></div>
+            <div class="form-field"><label for="eAuthor">Autor</label><input id="eAuthor" class="form-input" type="text" value="${escapeHtml(p.author)}" /></div>
+            <div class="form-field"><label for="eYear">vermutliches Verfassungsjahr</label><div class="input-affix"><input id="eYear" class="form-input" type="number" min="1" max="9999" value="${escapeHtml(yearNumOnly)}" /><span class="input-affix-text suffix">v. Chr.</span></div></div>
+            <div class="form-field"><label for="eTheme">Oberthema</label><select id="eTheme" class="form-select"><option value="">– Keines –</option>${OBERTHEMEN.map(o => `<option value="${o}" ${p.theme===o?"selected":""}>${o}</option>`).join("")}</select></div>
+            <div class="form-field" style="justify-content:flex-end;flex-direction:row;align-items:flex-end;gap:10px;flex-wrap:wrap;">
+              <label class="toggle-chip" style="padding:9px 12px;width:fit-content;"><input id="eMessianic" type="checkbox" ${p.messianic?"checked":""} />Messianisch</label>
+              <label class="toggle-chip" style="padding:9px 12px;width:fit-content;"><input id="eStufenlied" type="checkbox" ${p.stufenlied?"checked":""} />Stufenlied</label>
+            </div>
+            <div class="form-field full"><label for="eTags">Themen (kommagetrennt)</label><input id="eTags" class="form-input" type="text" value="${escapeHtml((p.tags || []).join(", "))}" /></div>
+            <div class="form-field full"><label for="eKeyVerseRef">Schlüsselvers (Vers / Verse)</label><div class="input-affix"><span class="input-affix-text prefix" id="eVersePrefix">Psalm ${escapeHtml(p.number || "…")},</span><input id="eKeyVerseRef" class="form-input" type="text" value="${escapeHtml(verseOnly)}" /></div></div>
+            <div class="form-field full"><label for="eKeyVerse">Schlüsselvers Text</label><textarea id="eKeyVerse" class="form-textarea">${escapeHtml(p.keyVerse)}</textarea></div>
+            <div class="form-field full"><label for="eSituation">Historischer Kontext / Notizen</label><textarea id="eSituation" class="form-textarea">${escapeHtml(p.situation)}</textarea></div>
+            <div class="form-field full"><label for="eSummary">Zusammenfassung</label><textarea id="eSummary" class="form-textarea">${escapeHtml(p.summary)}</textarea></div>
+            <div class="form-field full"><label for="eCrossRefs">Parallelstellen (Nummern, kommagetrennt)</label><input id="eCrossRefs" class="form-input" type="text" value="${escapeHtml((p.crossRefs || []).join(", "))}" /></div>
+            <div class="form-field full"><label>Gottes Wesen</label><div class="dyn-list" id="eGodList"></div><button type="button" class="btn-secondary" id="addGodAttrBtn" style="padding:6px 14px;font-size:12px;width:fit-content;">+ Eigenschaft Gottes hinzufügen</button></div>
+            <div class="form-field full"><label>Der Gerechte</label><div class="dyn-list" id="eRighteousList"></div><button type="button" class="btn-secondary" id="addRighteousAttrBtn" style="padding:6px 14px;font-size:12px;width:fit-content;">+ Eigenschaft des Gerechten hinzufügen</button></div>
+            <div class="form-field full"><label for="eProphecyNote">Prophetische Bedeutung</label><textarea id="eProphecyNote" class="form-textarea">${escapeHtml(p.prophecyNote || "")}</textarea></div>
+            <div class="form-field full"><label>Prophetie-Bezüge</label><div class="dyn-list" id="eProphecyRefsList"></div><button type="button" class="btn-secondary" id="addProphecyRefBtn" style="padding:6px 14px;font-size:12px;width:fit-content;">+ NT-Bezug hinzufügen</button></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn-secondary" id="cancelEditBtn">Abbrechen</button><button type="submit" class="btn-primary">Speichern</button></div>
+        </form>`;
+
+      function appendTraitRow(listEl, trait = "", verse = "") {
+        const row = document.createElement("div"); row.className = "dyn-row";
+        row.innerHTML = `<input type="text" class="form-input" data-role="trait" value="${escapeHtml(trait)}" /><div class="input-affix"><span class="input-affix-text prefix">V.</span><input type="text" class="form-input" data-role="verse" value="${escapeHtml(verse)}" /></div><button type="button" class="dyn-remove-btn">×</button>`;
+        row.querySelector(".dyn-remove-btn").onclick = () => row.remove();
+        listEl.appendChild(row);
+      }
+
+      function appendProphecyRefRow(listEl, verse = "", nt = "", note = "", ntText = "") {
+        const item = document.createElement("div"); item.className = "prophecy-edit-item";
+        item.innerHTML = `<div class="dyn-row prophecy-edit-row"><div class="input-affix"><span class="input-affix-text prefix">V.</span><input type="text" class="form-input" data-role="verse" value="${escapeHtml(verse)}" /></div><input type="text" class="form-input" data-role="nt" value="${escapeHtml(nt)}" /><input type="text" class="form-input" data-role="note" value="${escapeHtml(note)}" /><button type="button" class="dyn-remove-btn">×</button></div><textarea class="form-textarea" data-role="ntText" style="min-height:60px;">${escapeHtml(ntText)}</textarea>`;
+        item.querySelector(".dyn-remove-btn").onclick = () => item.remove();
+        listEl.appendChild(item);
+      }
+
+      const godListEl = document.getElementById("eGodList");
+      const righteousListEl = document.getElementById("eRighteousList");
+      const prophecyRefsListEl = document.getElementById("eProphecyRefsList");
+
+      (p.godAttributes || []).forEach(item => appendTraitRow(godListEl, item.trait, item.verse));
+      (p.righteousAttributes || []).forEach(item => appendTraitRow(righteousListEl, item.trait, item.verse));
+      (p.prophecyRefs || []).forEach(item => appendProphecyRefRow(prophecyRefsListEl, item.verse, item.nt, item.note, item.ntText));
+
+      document.getElementById("addGodAttrBtn").onclick = () => appendTraitRow(godListEl);
+      document.getElementById("addRighteousAttrBtn").onclick = () => appendTraitRow(righteousListEl);
+      document.getElementById("addProphecyRefBtn").onclick = () => appendProphecyRefRow(prophecyRefsListEl);
+      document.getElementById("eNumber").addEventListener("input", e => {
+        const prefix = document.getElementById("eVersePrefix");
+        if (prefix) prefix.textContent = `Psalm ${e.target.value.trim() || "…"},`;
+      });
+
+      function saveEditForm(closeAfter = true) {
+        const numInput = document.getElementById("eNumber");
+        if (!numInput) return false;
+        const number = parseInt(numInput.value, 10);
+        if (!number || number < 1 || number > 150) return false;
+
+        const rawYear = document.getElementById("eYear").value.trim();
+        const year = rawYear ? `${rawYear} v. Chr.` : (existing && existing.year && !/\d/.test(existing.year) ? existing.year : "");
+        const rawVerse = document.getElementById("eKeyVerseRef").value.trim().replace(/^Psalm\s+\d+\s*,\s*/i, "").trim();
+        const keyVerseRef = rawVerse ? `Psalm ${number},${rawVerse}` : "";
+        const godAttributes = [...godListEl.querySelectorAll(".dyn-row")].map(row => ({ trait: row.querySelector('[data-role="trait"]').value.trim(), verse: row.querySelector('[data-role="verse"]').value.trim() })).filter(i => i.trait);
+        const righteousAttributes = [...righteousListEl.querySelectorAll(".dyn-row")].map(row => ({ trait: row.querySelector('[data-role="trait"]').value.trim(), verse: row.querySelector('[data-role="verse"]').value.trim() })).filter(i => i.trait);
+        const prophecyRefs = [...prophecyRefsListEl.querySelectorAll(".prophecy-edit-item")].map(item => ({ verse: item.querySelector('[data-role="verse"]').value.trim(), nt: item.querySelector('[data-role="nt"]').value.trim(), note: item.querySelector('[data-role="note"]').value.trim(), ntText: item.querySelector('[data-role="ntText"]').value.trim() })).filter(i => i.verse || i.nt || i.note || i.ntText);
+
+        const updated = {
+          number,
+          title: document.getElementById("eTitle").value.trim(),
+          book: Number(document.getElementById("eBook").value),
+          author: document.getElementById("eAuthor").value.trim(),
+          year,
+          theme: document.getElementById("eTheme").value,
+          tags: document.getElementById("eTags").value.split(",").map(s => s.trim()).filter(Boolean),
+          messianic: document.getElementById("eMessianic").checked,
+          stufenlied: document.getElementById("eStufenlied").checked,
+          keyVerseRef,
+          keyVerse: document.getElementById("eKeyVerse").value.trim(),
+          situation: document.getElementById("eSituation").value.trim(),
+          summary: document.getElementById("eSummary").value.trim(),
+          crossRefs: document.getElementById("eCrossRefs").value.split(",").map(s => parseInt(s.trim(), 10)).filter(n => n >= 1 && n <= 150 && n !== number),
+          godAttributes,
+          righteousAttributes,
+          prophecyNote: document.getElementById("eProphecyNote").value.trim(),
+          prophecyRefs
+        };
+
+        const idx = psalms.findIndex(item => Number(item.number) === number);
+        if (idx >= 0) psalms[idx] = updated; else psalms.push(updated);
+        if (!featuredNumber) featuredNumber = number;
+        saveData(true);
+        if (closeAfter) {
+          closeModal("editModal");
+          renderCurrentView();
+          showToast(`Psalm ${number} gespeichert`);
+        }
+        return true;
+      }
+
+      window.__autoSaveEdit = () => saveEditForm(true);
+      document.getElementById("closeEditTopBtn").onclick = () => closeModal("editModal");
+      document.getElementById("cancelEditBtn").onclick = () => closeModal("editModal");
+      document.getElementById("editForm").onsubmit = e => { e.preventDefault(); saveEditForm(true); };
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(sortedPsalms(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "psalmen.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("psalmen.json heruntergeladen");
+    }
+
+    /* =====================================================================
+       INITIALISIERUNG & GLOBALE EVENTS
+       ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+      } catch (_) {}
+
+      loadData();
+      loadPlanProgress();
+      renderCurrentView();
+
+      if (!localStorage.getItem(LOCAL_EDIT_KEY)) {
+        loadRemoteJson(false);
+      }
+
+      document.querySelectorAll(".rail-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+
+      const menuToggleBtn = document.getElementById("menuToggleBtn");
+      const menuDropdown = document.getElementById("menuDropdown");
+      menuToggleBtn.addEventListener("click", e => { e.stopPropagation(); menuDropdown.classList.toggle("open"); });
+      document.addEventListener("click", e => {
+        if (!menuDropdown.contains(e.target) && !menuToggleBtn.contains(e.target)) menuDropdown.classList.remove("open");
+      });
+
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn)));
+      document.getElementById("toggleEditModeBtn").addEventListener("click", () => {
+        editMode = !editMode;
+        document.getElementById("editModeDot").classList.toggle("on", editMode);
+        showToast(editMode ? "Bearbeiten-Modus aktiv" : "Bearbeiten-Modus aus");
+      });
+      document.getElementById("openEditorBtn").addEventListener("click", () => {
+        menuDropdown.classList.remove("open");
+        openEditModal(featuredNumber);
+      });
+      document.getElementById("resetRemoteBtn").addEventListener("click", async () => {
+        menuDropdown.classList.remove("open");
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(LOCAL_EDIT_KEY);
+          localStorage.removeItem(PLAN_PROGRESS_KEY);
+        } catch (_) {}
+        planProgress = {};
+        psalms = [];
+        const ok = await loadRemoteJson(true);
+        if (!ok) renderCurrentView();
+      });
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        menuDropdown.classList.remove("open");
+        exportJson();
+      });
+      document.getElementById("importJsonInput").addEventListener("change", async e => {
+        const file = e.target.files[0];
+        menuDropdown.classList.remove("open");
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (Array.isArray(parsed)) {
+            psalms = parsed.map(normalizePsalm);
+            if (psalms.length) featuredNumber = psalms[0].number;
+            saveData(true);
+            renderCurrentView();
+            showToast("psalmen.json importiert");
+          }
+        } catch (_) {
+          showToast("Fehler: Ungültige JSON-Datei");
+        }
+        e.target.value = "";
+      });
+
+      let mouseDownOnEditBackdrop = false;
+      const editModal = document.getElementById("editModal");
+      editModal.addEventListener("mousedown", e => { mouseDownOnEditBackdrop = e.target === editModal; });
+      editModal.addEventListener("click", e => {
+        if (e.target === editModal && mouseDownOnEditBackdrop) {
+          if (typeof window.__autoSaveEdit !== "function" || !window.__autoSaveEdit()) {
+            closeModal("editModal");
+          }
+        }
+        mouseDownOnEditBackdrop = false;
+      });
+
+      document.getElementById("detailModal").addEventListener("click", e => {
+        if (e.target === e.currentTarget) closeModal("detailModal");
+      });
+
+      window.addEventListener("scroll", hideMosaicTooltip, { passive: true });
+
+      window.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (editModal.classList.contains("open")) {
+            if (typeof window.__autoSaveEdit !== "function" || !window.__autoSaveEdit()) {
+              closeModal("editModal");
+            }
+          }
+          closeModal("detailModal");
+          menuDropdown.classList.remove("open");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
