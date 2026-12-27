@@ -300,6 +300,88 @@
     .mtt-meta { font-size: 11px; color: var(--text-muted); }
 
     /* =====================================================================
+       6c. LERNKARTENMODUS (LERNEN TAB)
+       ===================================================================== */
+    .learn-toolbar {
+      padding: 14px 16px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .learn-stats-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+    }
+    .learn-progress-track {
+      flex: 1 1 200px; height: 8px; border-radius: 999px;
+      background: var(--accent-soft); overflow: hidden; border: 1px solid var(--border);
+    }
+    .learn-progress-fill {
+      height: 100%; border-radius: 999px; background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .learn-stage {
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      max-width: 680px; margin: 0 auto;
+    }
+    .flashcard-scene {
+      width: 100%; perspective: 1200px; cursor: pointer;
+    }
+    .flashcard {
+      position: relative; width: 100%; min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flashcard.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: relative; width: 100%; min-height: 360px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      padding: 36px 32px; border-radius: 26px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flashcard-front { text-align: center; align-items: center; }
+    .flashcard-back {
+      position: absolute; inset: 0;
+      transform: rotateY(180deg);
+      text-align: left;
+    }
+    .flashcard-top {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .flashcard-prompt {
+      font-size: clamp(20px, 2.5vw, 25px); line-height: 1.5;
+      color: var(--text); margin: 22px 0; white-space: pre-line;
+    }
+    .flashcard-hint {
+      font-size: 12px; color: var(--text-muted);
+    }
+    .flashcard-answer-title {
+      font-size: clamp(24px, 3vw, 32px); font-weight: 700; line-height: 1.15;
+      margin: 10px 0 6px;
+    }
+    .flashcard-section {
+      padding: 12px 14px; border-radius: 16px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      margin-top: 10px; font-size: 13.5px; line-height: 1.55;
+    }
+    .learn-rating-row {
+      width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    }
+    .rate-btn {
+      padding: 12px 10px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--surface-solid); color: var(--text); font-family: inherit;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .rate-btn:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--accent-soft); }
+    .rate-btn strong { font-size: 13.5px; }
+    .rate-btn span { font-size: 11px; color: var(--text-muted); }
+    .learn-nav-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* =====================================================================
        7. HISTORY TIMELINE
        ===================================================================== */
     .history-stage {
@@ -634,12 +716,15 @@
       .history-century { grid-template-columns: 132px 1fr; gap: 16px; min-height: 54%; }
       .history-year-label { font-size: 16px; }
       .mosaic-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
+      .learn-rating-row { grid-template-columns: repeat(2, 1fr); }
+      .flashcard-face, .flashcard, .flashcard-scene { min-height: 310px; }
+      .flashcard-face { padding: 24px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Schwebende linke Icon-Leiste (Reihenfolge: Start, Alle Psalmen, Mosaik, Statistiken, Gottes Wesen, Der Gerechte, Prophetie, Stufenlieder, Lesepläne, Historie) -->
+  <!-- Schwebende linke Icon-Leiste -->
   <nav class="side-rail" aria-label="Navigation">
     <button class="rail-btn active" type="button" data-view="home" data-tooltip="Start" aria-label="Start">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
@@ -658,6 +743,12 @@
         <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
         <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
         <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+      </svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="learn" data-tooltip="Lernen" aria-label="Lernen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <rect x="5" y="6" width="14" height="14" rx="2.5"/>
+        <path d="M8 3.5h8"/>
       </svg>
     </button>
     <button class="rail-btn" type="button" data-view="stats" data-tooltip="Statistiken" aria-label="Statistiken">
@@ -758,6 +849,7 @@
     <section id="view-home" class="view active"></section>
     <section id="view-discover" class="view"></section>
     <section id="view-mosaic" class="view"></section>
+    <section id="view-learn" class="view"></section>
     <section id="view-stats" class="view"></section>
     <section id="view-god" class="view"></section>
     <section id="view-righteous" class="view"></section>
@@ -787,6 +879,7 @@
     const LOCAL_EDIT_KEY = "psalmen_studium_local_edits_v1";
     const THEME_KEY = "psalmen_studium_theme_minimal_v1";
     const PLAN_PROGRESS_KEY = "psalmen_studium_plan_progress_v1";
+    const FLASHCARD_PROGRESS_KEY = "psalmen_studium_flashcards_v1";
     const OBERTHEMEN = ["Klage", "Lob", "Geschichtlich", "Weisheit", "Buße", "Fluch"];
     const MOSAIC_BOOKS = [
       { id: 1, roman: "I",   label: "Buch 1", start: 1,   end: 41 },
@@ -802,6 +895,13 @@
     let currentView = "home";
     let activePlanId = null;
     let planProgress = {};
+    let flashcardProgress = {};
+    let learnDeckMode = "all"; // all | due | messianic | stufenlieder
+    let learnCardMode = "verse-to-psalm"; // verse-to-psalm | theme-to-psalm | summary-to-psalm
+    let learnFlipped = false;
+    let learnQueue = [];
+    let learnIndex = 0;
+    let learnQueueSignature = "";
     let featuredNumber = null;
     let highlightedGodTrait = "";
     let highlightedRighteousTrait = "";
@@ -948,6 +1048,20 @@
       } catch (_) {}
     }
 
+    function loadFlashcardProgress() {
+      try {
+        const raw = localStorage.getItem(FLASHCARD_PROGRESS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) flashcardProgress = parsed;
+        }
+      } catch (_) {}
+    }
+
+    function saveFlashcardProgress() {
+      try { localStorage.setItem(FLASHCARD_PROGRESS_KEY, JSON.stringify(flashcardProgress)); } catch (_) {}
+    }
+
     function getPlanReadSet(planId) {
       const arr = Array.isArray(planProgress[planId]) ? planProgress[planId] : [];
       return new Set(arr.map(Number));
@@ -972,6 +1086,7 @@
         if (Array.isArray(parsed)) {
           psalms = parsed.map(normalizePsalm);
           if (psalms.length && !getPsalm(featuredNumber)) featuredNumber = psalms[0].number;
+          learnQueueSignature = "";
           saveData(false);
           if (showFeedback) showToast("psalmen.json neu geladen");
           renderCurrentView();
@@ -1084,6 +1199,7 @@
       if (currentView === "home") renderHome();
       else if (currentView === "discover") renderDiscover();
       else if (currentView === "mosaic") renderMosaic();
+      else if (currentView === "learn") renderLearnView();
       else if (currentView === "stats") renderStats();
       else if (currentView === "god") renderGodView();
       else if (currentView === "righteous") renderRighteousView();
@@ -1091,6 +1207,248 @@
       else if (currentView === "stufenlieder") renderStufenliederView();
       else if (currentView === "plans") renderPlans();
       else if (currentView === "history") renderHistory();
+    }
+
+    /* =====================================================================
+       LERNKARTENMODUS (SPACED REPETITION / LERNEN TAB)
+       ===================================================================== */
+    function getCardMeta(num) {
+      const entry = flashcardProgress[String(num)];
+      return {
+        box: entry && typeof entry.box === "number" ? entry.box : 0,
+        nextReview: entry && typeof entry.nextReview === "number" ? entry.nextReview : 0
+      };
+    }
+
+    function buildLearnQueue(shuffle = false) {
+      const now = Date.now();
+      let pool = sortedPsalms();
+      if (learnDeckMode === "messianic") pool = pool.filter(p => p.messianic);
+      else if (learnDeckMode === "stufenlieder") pool = pool.filter(p => p.stufenlied || STUFENLIEDER_SET.has(p.number));
+      else if (learnDeckMode === "due") {
+        const duePool = pool.filter(p => getCardMeta(p.number).nextReview <= now);
+        pool = duePool.length ? duePool : pool;
+      }
+      const nums = pool.map(p => p.number);
+      if (shuffle) {
+        for (let i = nums.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [nums[i], nums[j]] = [nums[j], nums[i]];
+        }
+      }
+      learnQueue = nums;
+      learnIndex = 0;
+      learnFlipped = false;
+      learnQueueSignature = `${learnDeckMode}|${nums.join(",")}`;
+    }
+
+    function rateCurrentCard(quality) {
+      const num = learnQueue[learnIndex];
+      if (!num) return;
+      const now = Date.now();
+      const dayMs = 86400000;
+      const prev = getCardMeta(num);
+      let nextBox = prev.box;
+      let intervalMs = dayMs;
+      let label = "1 Tag";
+
+      if (quality === "again") {
+        nextBox = 0;
+        intervalMs = 10 * 60 * 1000;
+        label = "in 10 Min.";
+      } else if (quality === "hard") {
+        nextBox = Math.max(1, prev.box);
+        intervalMs = 12 * 60 * 60 * 1000;
+        label = "in 12 Std.";
+      } else if (quality === "good") {
+        nextBox = Math.min(4, prev.box + 1);
+        const days = [1, 3, 7, 14, 30][nextBox];
+        intervalMs = days * dayMs;
+        label = days === 1 ? "in 1 Tag" : `in ${days} Tagen`;
+      } else if (quality === "easy") {
+        nextBox = Math.min(4, prev.box + 2);
+        const days = [4, 7, 14, 30, 60][nextBox];
+        intervalMs = days * dayMs;
+        label = `in ${days} Tagen`;
+      }
+
+      flashcardProgress[String(num)] = { box: nextBox, nextReview: now + intervalMs };
+      saveFlashcardProgress();
+      learnFlipped = false;
+      if (learnIndex < learnQueue.length - 1) learnIndex++;
+      else learnIndex = 0;
+      renderLearnView();
+      showToast(`Psalm ${num}: ${label}`);
+    }
+
+    function renderLearnView() {
+      const container = document.getElementById("view-learn");
+      if (!psalms.length) {
+        container.innerHTML = `
+          <div class="view-header"><h1 class="view-title serif">Lernen</h1><p class="view-sub">Lernkarten mit Wiederholungsstufen</p></div>
+          <div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">Noch keine Psalmen geladen.</div>
+        `;
+        return;
+      }
+
+      const basePool = sortedPsalms().filter(p => {
+        if (learnDeckMode === "messianic") return p.messianic;
+        if (learnDeckMode === "stufenlieder") return p.stufenlied || STUFENLIEDER_SET.has(p.number);
+        return true;
+      });
+      const sigProbe = `${learnDeckMode}|${basePool.map(p => p.number).join(",")}`;
+      if (!learnQueue.length || (learnDeckMode !== "due" && learnQueueSignature !== sigProbe)) {
+        buildLearnQueue(false);
+      }
+
+      const now = Date.now();
+      const totalInDeck = basePool.length;
+      const dueCount = basePool.filter(p => getCardMeta(p.number).nextReview <= now).length;
+      const masteredCount = basePool.filter(p => getCardMeta(p.number).box >= 3).length;
+      const pct = totalInDeck ? Math.round((masteredCount / totalInDeck) * 100) : 0;
+
+      const currentNum = learnQueue[learnIndex];
+      const p = getPsalm(currentNum) || basePool[0];
+      const meta = p ? getCardMeta(p.number) : { box: 0, nextReview: 0 };
+
+      let frontLabel = "Schlüsselvers → Psalm";
+      let frontText = p.keyVerse || p.summary || p.title || `Psalm ${p.number}`;
+      let frontSub = p.keyVerseRef || "";
+
+      if (learnCardMode === "theme-to-psalm") {
+        frontLabel = "Oberthema & Tags → Psalm";
+        frontText = p.theme || "Kein Oberthema";
+        frontSub = (p.tags || []).join(" · ");
+      } else if (learnCardMode === "summary-to-psalm") {
+        frontLabel = "Zusammenfassung → Psalm";
+        frontText = p.summary || p.keyVerse || `Psalm ${p.number}`;
+        frontSub = p.title || "";
+      }
+
+      container.innerHTML = `
+        <div class="view-header">
+          <h1 class="view-title serif">Lernen</h1>
+          <p class="view-sub">Lernkarten mit Wiederholungsstufen · Leertaste dreht · 1–4 bewertet</p>
+        </div>
+
+        <div class="card learn-toolbar">
+          <select id="learnDeckSelect" class="filter-select" aria-label="Stapel wählen">
+            <option value="all" ${learnDeckMode === "all" ? "selected" : ""}>Alle Psalmen</option>
+            <option value="due" ${learnDeckMode === "due" ? "selected" : ""}>Fällige Karten</option>
+            <option value="messianic" ${learnDeckMode === "messianic" ? "selected" : ""}>Messianisch</option>
+            <option value="stufenlieder" ${learnDeckMode === "stufenlieder" ? "selected" : ""}>Stufenlieder</option>
+          </select>
+          <select id="learnCardModeSelect" class="filter-select" aria-label="Kartentyp wählen">
+            <option value="verse-to-psalm" ${learnCardMode === "verse-to-psalm" ? "selected" : ""}>Vers → Psalm</option>
+            <option value="summary-to-psalm" ${learnCardMode === "summary-to-psalm" ? "selected" : ""}>Zusammenfassung → Psalm</option>
+            <option value="theme-to-psalm" ${learnCardMode === "theme-to-psalm" ? "selected" : ""}>Oberthema → Psalm</option>
+          </select>
+          <button type="button" class="btn-secondary" id="learnShuffleBtn" style="padding:8px 14px;font-size:12.5px;">Mischen</button>
+          <button type="button" class="btn-secondary" id="learnResetBtn" style="padding:8px 14px;font-size:12.5px;">Fortschritt löschen</button>
+        </div>
+
+        <div class="learn-stats-bar">
+          <span class="pill">Fällig: ${dueCount}</span>
+          <span class="pill-muted">Gefestigt: ${masteredCount} / ${totalInDeck}</span>
+          <div class="learn-progress-track"><div class="learn-progress-fill" style="width:${pct}%;"></div></div>
+          <span class="filter-count">${learnQueue.length ? `${learnIndex + 1} / ${learnQueue.length}` : "0 / 0"}</span>
+        </div>
+
+        <div class="learn-stage">
+          <div class="flashcard-scene" id="flashcardScene" role="button" tabindex="0" aria-label="Lernkarte umdrehen">
+            <div class="flashcard ${learnFlipped ? "is-flipped" : ""}" id="flashcardEl">
+              <div class="flashcard-face flashcard-front">
+                <div class="flashcard-top">
+                  <span class="pill">${escapeHtml(frontLabel)}</span>
+                  <span class="pill-muted">Stufe ${meta.box}</span>
+                </div>
+                <div>
+                  <p class="flashcard-prompt serif">„${escapeHtml(frontText)}“</p>
+                  ${frontSub ? `<div class="flashcard-hint">${escapeHtml(frontSub)}</div>` : ""}
+                </div>
+                <div class="flashcard-hint">Klicken oder Leertaste zum Umdrehen</div>
+              </div>
+
+              <div class="flashcard-face flashcard-back">
+                <div class="flashcard-top">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    ${renderBookBadge(p.book)}
+                    ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+                    ${p.messianic ? `<span class="pill">Messianisch</span>` : ""}
+                    ${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}
+                  </div>
+                  <button type="button" class="btn-secondary" id="learnOpenDetailBtn" style="padding:6px 12px;font-size:12px;">Mind-Map →</button>
+                </div>
+                <div>
+                  <h2 class="flashcard-answer-title serif">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2>
+                  <p class="author-meta" style="justify-content:flex-start;">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></p>
+                  ${p.summary ? `<div class="flashcard-section"><div class="mm-label">Zusammenfassung</div>${escapeHtml(p.summary)}</div>` : ""}
+                  ${p.keyVerse ? `<div class="flashcard-section"><div class="mm-label">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><span class="serif" style="font-style:italic;">${escapeHtml(p.keyVerse)}</span></div>` : ""}
+                </div>
+                <div class="flashcard-hint">Bewerte deine Erinnerung unten (1–4)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="learn-rating-row">
+            <button type="button" class="rate-btn" data-rate="again"><strong>Nochmal</strong><span>1 · 10 Min.</span></button>
+            <button type="button" class="rate-btn" data-rate="hard"><strong>Schwer</strong><span>2 · 12 Std.</span></button>
+            <button type="button" class="rate-btn" data-rate="good"><strong>Gut</strong><span>3 · Nächste Stufe</span></button>
+            <button type="button" class="rate-btn" data-rate="easy"><strong>Leicht</strong><span>4 · Weit vor</span></button>
+          </div>
+
+          <div class="learn-nav-row">
+            <button type="button" class="btn-secondary" id="learnPrevBtn" ${learnIndex <= 0 ? "disabled" : ""}>← Vorherige</button>
+            <button type="button" class="btn-primary" id="learnFlipBtn">${learnFlipped ? "Vorderseite zeigen" : "Antwort zeigen"}</button>
+            <button type="button" class="btn-secondary" id="learnNextBtn" ${learnIndex >= learnQueue.length - 1 ? "disabled" : ""}>Nächste →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("learnDeckSelect").onchange = e => {
+        learnDeckMode = e.target.value;
+        buildLearnQueue(false);
+        renderLearnView();
+      };
+      document.getElementById("learnCardModeSelect").onchange = e => {
+        learnCardMode = e.target.value;
+        learnFlipped = false;
+        renderLearnView();
+      };
+      document.getElementById("learnShuffleBtn").onclick = () => {
+        buildLearnQueue(true);
+        renderLearnView();
+        showToast("Stapel gemischt");
+      };
+      document.getElementById("learnResetBtn").onclick = () => {
+        flashcardProgress = {};
+        saveFlashcardProgress();
+        buildLearnQueue(false);
+        renderLearnView();
+        showToast("Lernkarten-Fortschritt gelöscht");
+      };
+
+      const toggleFlip = () => { learnFlipped = !learnFlipped; renderLearnView(); };
+      document.getElementById("flashcardScene").onclick = toggleFlip;
+      document.getElementById("flashcardScene").onkeydown = e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); }
+      };
+      document.getElementById("learnFlipBtn").onclick = toggleFlip;
+
+      const openDetailBtn = document.getElementById("learnOpenDetailBtn");
+      if (openDetailBtn) {
+        openDetailBtn.onclick = e => { e.stopPropagation(); openDetailModal(p.number); };
+      }
+
+      container.querySelectorAll("[data-rate]").forEach(btn => {
+        btn.addEventListener("click", () => rateCurrentCard(btn.dataset.rate));
+      });
+      document.getElementById("learnPrevBtn").onclick = () => {
+        if (learnIndex > 0) { learnIndex--; learnFlipped = false; renderLearnView(); }
+      };
+      document.getElementById("learnNextBtn").onclick = () => {
+        if (learnIndex < learnQueue.length - 1) { learnIndex++; learnFlipped = false; renderLearnView(); }
+      };
     }
 
     /* =====================================================================
@@ -2004,6 +2362,7 @@
         const idx = psalms.findIndex(item => Number(item.number) === number);
         if (idx >= 0) psalms[idx] = updated; else psalms.push(updated);
         if (!featuredNumber) featuredNumber = number;
+        learnQueueSignature = "";
         saveData(true);
         if (closeAfter) {
           closeModal("editModal");
@@ -2047,6 +2406,7 @@
 
       loadData();
       loadPlanProgress();
+      loadFlashcardProgress();
       renderCurrentView();
 
       if (!localStorage.getItem(LOCAL_EDIT_KEY)) {
@@ -2078,8 +2438,11 @@
           localStorage.removeItem(STORAGE_KEY);
           localStorage.removeItem(LOCAL_EDIT_KEY);
           localStorage.removeItem(PLAN_PROGRESS_KEY);
+          localStorage.removeItem(FLASHCARD_PROGRESS_KEY);
         } catch (_) {}
         planProgress = {};
+        flashcardProgress = {};
+        learnQueueSignature = "";
         psalms = [];
         const ok = await loadRemoteJson(true);
         if (!ok) renderCurrentView();
@@ -2097,6 +2460,7 @@
           if (Array.isArray(parsed)) {
             psalms = parsed.map(normalizePsalm);
             if (psalms.length) featuredNumber = psalms[0].number;
+            learnQueueSignature = "";
             saveData(true);
             renderCurrentView();
             showToast("psalmen.json importiert");
@@ -2138,19 +2502,41 @@
         }
 
         const detailModal = document.getElementById("detailModal");
-        if (!detailModal.classList.contains("open") || editModal.classList.contains("open")) return;
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
         if (tag === "input" || tag === "textarea" || tag === "select" || e.metaKey || e.ctrlKey || e.altKey) return;
 
-        if (e.key === "ArrowLeft") {
-          const prevBtn = document.getElementById("prevPsalmBtn");
-          if (prevBtn && !prevBtn.disabled) { e.preventDefault(); prevBtn.click(); }
-        } else if (e.key === "ArrowRight") {
-          const nextBtn = document.getElementById("nextPsalmBtn");
-          if (nextBtn && !nextBtn.disabled) { e.preventDefault(); nextBtn.click(); }
-        } else if (e.key === "e" || e.key === "E") {
-          const editBtn = document.getElementById("editCurrentPsalmBtn");
-          if (editBtn) { e.preventDefault(); editBtn.click(); }
+        if (detailModal.classList.contains("open") && !editModal.classList.contains("open")) {
+          if (e.key === "ArrowLeft") {
+            const prevBtn = document.getElementById("prevPsalmBtn");
+            if (prevBtn && !prevBtn.disabled) { e.preventDefault(); prevBtn.click(); }
+          } else if (e.key === "ArrowRight") {
+            const nextBtn = document.getElementById("nextPsalmBtn");
+            if (nextBtn && !nextBtn.disabled) { e.preventDefault(); nextBtn.click(); }
+          } else if (e.key === "e" || e.key === "E") {
+            const editBtn = document.getElementById("editCurrentPsalmBtn");
+            if (editBtn) { e.preventDefault(); editBtn.click(); }
+          }
+          return;
+        }
+
+        if (currentView === "learn" && !detailModal.classList.contains("open") && !editModal.classList.contains("open")) {
+          if (e.key === " ") {
+            e.preventDefault();
+            learnFlipped = !learnFlipped;
+            renderLearnView();
+          } else if (e.key === "1") {
+            rateCurrentCard("again");
+          } else if (e.key === "2") {
+            rateCurrentCard("hard");
+          } else if (e.key === "3") {
+            rateCurrentCard("good");
+          } else if (e.key === "4") {
+            rateCurrentCard("easy");
+          } else if (e.key === "ArrowLeft" && learnIndex > 0) {
+            e.preventDefault(); learnIndex--; learnFlipped = false; renderLearnView();
+          } else if (e.key === "ArrowRight" && learnIndex < learnQueue.length - 1) {
+            e.preventDefault(); learnIndex++; learnFlipped = false; renderLearnView();
+          }
         }
       });
     });

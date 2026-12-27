@@ -709,8 +709,8 @@
     ],
     "messianic": false,
     "stufenlied": false,
-    "keyVerseRef": "Psalm 9,11",
     "keyVerse": "Darum vertrauen auf dich, die deinen Namen kennen; denn du hast nicht verlassen, die dich, HERR, suchten!",
+    "keyVerseRef": "Psalm 9,11",
     "situation": "Vermutlich ein Siegeslied eines Heeres, nachdem die Bundeslade schon in Jerusalem war. Eine genaue Zuordnung ist nicht möglich",
     "summary": "David klagt darüber, dass der Gottlose in seiner Gesetzlosigkeit lebt. Dieser wird aber nicht bestehen können, weil Gott sich den Elenden zuwendet und den Gottlosen richten wird.",
     "crossRefs": [
@@ -801,18 +801,79 @@
     "number": 10,
     "title": "Gottlose herrschen - Gott beherrscht sie",
     "book": 1,
-    "author": "",
+    "author": "Unbekannt",
     "year": "539 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Klage",
+    "tags": [
+      "Not",
+      "Hochmut",
+      "Verachtung",
+      "Trug",
+      "Hinterhalt",
+      "Verzweiflung",
+      "Vertrauen",
+      "Elende",
+      "Unterdrückte",
+      "Gericht",
+      "Recht",
+      "Erhörung"
+    ],
     "messianic": false,
     "stufenlied": false,
-    "keyVerseRef": "",
-    "keyVerse": "",
-    "situation": "",
-    "summary": "",
-    "crossRefs": [],
-    "godAttributes": [],
+    "keyVerseRef": "Psalm 10,14",
+    "keyVerse": "Du hast es wohl gesehen! Denn du gibst auf Elend und Kränkung acht, um es in deine Hand zu nehmen; der Wehrlose überläßt es dir, der du der Helfer der Waisen bist!",
+    "situation": "In Psalm 9 geht es hauptsächlich um Feinde von außen. In Psalm 10 hingegen geht es um Widersacher aus den eigenen Reihen. Man kann Zusammenhänge mit dem Absalom-Aufstand vermuten",
+    "summary": "In diesem Akrostichon beschreibt der Dichter den Gottlosen mit ungefähr 12 negativen Eigenschaften. Dieser Gottlose wird nicht vor Gott bestehen, weil der HERR für immer und ewig König ist",
+    "crossRefs": [
+      9,
+      11,
+      14,
+      22,
+      25,
+      30,
+      36,
+      44,
+      73,
+      94
+    ],
+    "godAttributes": [
+      {
+        "trait": "Er kann sich zeitweise verbergen",
+        "verse": "1"
+      },
+      {
+        "trait": "Er sieht alles",
+        "verse": "14"
+      },
+      {
+        "trait": "Er nimmt Elend und Kränkung seiner Kinder in seine Hand",
+        "verse": "14"
+      },
+      {
+        "trait": "Helfer der Waisen",
+        "verse": "14"
+      },
+      {
+        "trait": "König",
+        "verse": "15"
+      },
+      {
+        "trait": "Ewig",
+        "verse": "15"
+      },
+      {
+        "trait": "Er hört das Verlangen der Elenden",
+        "verse": "17"
+      },
+      {
+        "trait": "Er macht das Herz der Elenden fest",
+        "verse": "17"
+      },
+      {
+        "trait": "Er leiht den Elenden sein Ohr",
+        "verse": "17"
+      }
+    ],
     "righteousAttributes": [],
     "prophecyNote": "",
     "prophecyRefs": []
