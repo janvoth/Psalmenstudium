@@ -344,60 +344,121 @@
   },
   {
     "number": 5,
-    "title": "Gehorsam zahlt sich aus",
+    "title": "Die Beziehung der ewigen Freude",
     "book": 1,
-    "author": "Unbekannt",
-    "year": "444 v. Chr.",
-    "theme": "Weisheit",
+    "author": "David",
+    "year": "1023 v. Chr.",
+    "theme": "Klage",
     "tags": [
-      "Gesetz",
-      "Gehorsam",
+      "Gebet",
+      "Heiligkeit",
+      "Gesetzlosigkeit",
+      "Lüge",
+      "Gnade",
       "Gottesfurcht",
-      "Gottloser",
-      "Frucht",
-      "Gericht",
-      "Sünde",
-      "Gerechtigkeit"
+      "Gerechtigkeit",
+      "Führung",
+      "Heuchelei",
+      "Freude",
+      "Schutz",
+      "Segen",
+      "Schild"
     ],
     "messianic": false,
     "stufenlied": false,
-    "keyVerse": "Der ist wie ein Baum, gepflanzt an Wasserbächen, \nder seine Frucht bringt zu seiner Zeit, \nund seine Blätter verwelken nicht, \nund alles, was er tut, gerät wohl.",
-    "keyVerseRef": "Psalm 5,3",
-    "situation": "Dieser Psalm leitet in das Buch der Psalmen ein. Es ist kein genauer Kontext bekannt",
-    "summary": "Der Gottlose und der Gerechte werden verglichen. Es wird deutlich, dass der Weg der Gerechten sehr viel begehrenswerter ist als der Weg der Gottlosen",
+    "keyVerse": "Aber alle werden sich freuen, die auf dich vertrauen; ewiglich werden sie jubeln, denn du wirst sie beschirmen; und fröhlich werden sein in dir, die deinen Namen lieben!",
+    "keyVerseRef": "Psalm 5,12",
+    "situation": "Die äußere Lage Davids entspricht der aus Psalm 3 und 4. Er wird von seinem eigenen Sohn Absalom verfolgt und verraten",
+    "summary": "David beschreibt, wie der Gesetzlose nicht vor Gott bestehen kann. Die Gerechten aber werden \"ewig jubeln\"",
     "crossRefs": [
-      2,
+      1,
+      3,
+      4,
+      10,
       15,
-      19,
-      26,
-      32,
-      37,
-      52,
-      73,
-      92,
-      94,
-      112,
-      119,
-      128
+      24,
+      39,
+      41,
+      44,
+      55,
+      68,
+      84,
+      130
     ],
     "godAttributes": [
       {
-        "trait": "Er bestimmt, wann Frucht entsteht",
-        "verse": "3"
+        "trait": "Er hört die Stimme der Gerechten",
+        "verse": "4"
       },
       {
-        "trait": "Er kennt den Weg der Gerechten",
+        "trait": "Er hasst Gesetzlosigkeit",
+        "verse": "5"
+      },
+      {
+        "trait": "Er hasst Übeltäter",
         "verse": "6"
+      },
+      {
+        "trait": "Prahler bestehen vor seinen Augen nicht",
+        "verse": "6"
+      },
+      {
+        "trait": "Er vertilgt Lügner",
+        "verse": "7"
+      },
+      {
+        "trait": "Er verabscheut den Blutgierigen",
+        "verse": "7"
+      },
+      {
+        "trait": "Er verabscheut den Falschen",
+        "verse": "7"
+      },
+      {
+        "trait": "Gnade",
+        "verse": "8"
+      },
+      {
+        "trait": "Gerechtigkeit",
+        "verse": "9"
+      },
+      {
+        "trait": "Schirm",
+        "verse": "12"
+      },
+      {
+        "trait": "Er segnet den Gerechten",
+        "verse": "13"
+      },
+      {
+        "trait": "Gnade",
+        "verse": "13"
+      },
+      {
+        "trait": "Schild",
+        "verse": "13"
       }
     ],
     "righteousAttributes": [
       {
-        "trait": "Er bringt Frucht",
+        "trait": "Er betet zu Gott",
         "verse": "3"
       },
       {
-        "trait": "Er hat Gelingen",
-        "verse": "3"
+        "trait": "Dienstbereitschaft",
+        "verse": "4"
+      },
+      {
+        "trait": "Gottesfurcht",
+        "verse": "8"
+      },
+      {
+        "trait": "Er liebt Gottes Namen",
+        "verse": "12"
+      },
+      {
+        "trait": "Er wird von Gott gesegnet",
+        "verse": "13"
       }
     ],
     "prophecyNote": "",
@@ -820,8 +881,8 @@
     ],
     "messianic": false,
     "stufenlied": false,
-    "keyVerseRef": "Psalm 10,14",
     "keyVerse": "Du hast es wohl gesehen! Denn du gibst auf Elend und Kränkung acht, um es in deine Hand zu nehmen; der Wehrlose überläßt es dir, der du der Helfer der Waisen bist!",
+    "keyVerseRef": "Psalm 10,14",
     "situation": "In Psalm 9 geht es hauptsächlich um Feinde von außen. In Psalm 10 hingegen geht es um Widersacher aus den eigenen Reihen. Man kann Zusammenhänge mit dem Absalom-Aufstand vermuten",
     "summary": "In diesem Akrostichon beschreibt der Dichter den Gottlosen mit ungefähr 12 negativen Eigenschaften. Dieser Gottlose wird nicht vor Gott bestehen, weil der HERR für immer und ewig König ist",
     "crossRefs": [
@@ -1551,23 +1612,226 @@
   },
   {
     "number": 40,
-    "title": "",
+    "title": "Die Zuversicht der Geretteten",
     "book": 1,
-    "author": "",
+    "author": "David",
     "year": "1015 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Klage",
+    "tags": [
+      "Opfer",
+      "Gehorsam",
+      "Wunder",
+      "Vertrauen",
+      "Fels",
+      "Errettung",
+      "Gesetz",
+      "Herz",
+      "Gerechtigkeit",
+      "Gnade",
+      "Wahrheit",
+      "Sünde",
+      "Bewahrung",
+      "Friede",
+      "Widerstand",
+      "Feinde"
+    ],
     "messianic": true,
     "stufenlied": false,
-    "keyVerse": "",
-    "keyVerseRef": "",
-    "situation": "",
-    "summary": "",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
-    "prophecyNote": "",
-    "prophecyRefs": []
+    "keyVerseRef": "Psalm 40,6",
+    "keyVerse": "HERR, mein Gott, [wie] zahlreich sind die Wunder, die du getan hast, \nund deine Pläne, die du für uns gemacht hast; \ndir ist nichts gleich!",
+    "situation": "Der Psalm ist keiner bestimmten Situation in Davids Leben zugeteilt. Er befindet sich in einer schweren Lage durch Anfeindungen von außen, aber auch durch innere Kämpfe",
+    "summary": "In diesem Klagepsalm schreibt David über seinen geretteten Zustand, der aber immer noch durch äußere und innere Schwierigkeiten gekennzeichnet ist. Dieser Psalm lässt auch prophetische Deutungen auf Jesus Christus zu und wird in diesem Sinne im Hebräerbrief zitiert",
+    "crossRefs": [
+      9,
+      25,
+      35,
+      38,
+      50,
+      51,
+      69,
+      70,
+      71,
+      72,
+      92,
+      104,
+      106,
+      139
+    ],
+    "godAttributes": [
+      {
+        "trait": "Er rettet den Menschen",
+        "verse": "3"
+      },
+      {
+        "trait": "Er festigt den Gerechten",
+        "verse": "3"
+      },
+      {
+        "trait": "Seine Wunder sind zahlreich",
+        "verse": "6"
+      },
+      {
+        "trait": "Seine Pläne sind zahlreich",
+        "verse": "6"
+      },
+      {
+        "trait": "Unvergleichbarkeit",
+        "verse": "6"
+      },
+      {
+        "trait": "Gerechtigkeit",
+        "verse": "10"
+      },
+      {
+        "trait": "Allwissenheit",
+        "verse": "10"
+      },
+      {
+        "trait": "Gerechtigkeit",
+        "verse": "11"
+      },
+      {
+        "trait": "Wahrheit",
+        "verse": "11"
+      },
+      {
+        "trait": "Heil",
+        "verse": "11"
+      },
+      {
+        "trait": "Gnade",
+        "verse": "11"
+      },
+      {
+        "trait": "Wahrheit",
+        "verse": "11"
+      },
+      {
+        "trait": "Gnade",
+        "verse": "12"
+      },
+      {
+        "trait": "Wahrheit",
+        "verse": "12"
+      },
+      {
+        "trait": "Er ist groß",
+        "verse": "17"
+      },
+      {
+        "trait": "Hilfe",
+        "verse": "18"
+      },
+      {
+        "trait": "Retter",
+        "verse": "18"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Er harrt auf Gott",
+        "verse": "2"
+      },
+      {
+        "trait": "Standhaftigkeit",
+        "verse": "2"
+      },
+      {
+        "trait": "Vertrauen",
+        "verse": "5"
+      },
+      {
+        "trait": "Er wendet sich von Aufgeblasenen und Lügnern ab",
+        "verse": "5"
+      },
+      {
+        "trait": "Er verkündet Gottes Wesen",
+        "verse": "10"
+      },
+      {
+        "trait": "Freude",
+        "verse": "17"
+      },
+      {
+        "trait": "Er wird von Gott versorgt",
+        "verse": "18"
+      }
+    ],
+    "prophecyNote": "Anhand von den Versen 7-9 lässt der Psalm sich den messianischen Psalmen zuordnen. Diese werden nämlich in genau diesem Zusammenhang in Hebräer 5 zitiert. Somit lassen sich im ganzen Psalm Parallelen zu Jesus Christus feststellen. Diese Parallelen basieren auf den Ausarbeitungen von William McDonald",
+    "prophecyRefs": [
+      {
+        "verse": "1-2",
+        "nt": "",
+        "note": "Jesus Christus wartet beharrlich auf die Erhörung seiner Gebete. Er bittet um die Errettung vom Tod",
+        "ntText": ""
+      },
+      {
+        "verse": "3",
+        "nt": "",
+        "note": "Jesus vergleicht den Übergang vom Tod zum Leben mit dem Herausziehen aus der Grube und dem Schlamm des Verderbens",
+        "ntText": ""
+      },
+      {
+        "verse": "5",
+        "nt": "Joh 14,6",
+        "note": "Der auferstandene Jesus spricht Gottes Wahrheiten aus",
+        "ntText": "Jesus spricht zu ihm: Ich bin der Weg und die Wahrheit und das Leben; niemand kommt zum Vater als nur durch mich!"
+      },
+      {
+        "verse": "6",
+        "nt": "",
+        "note": "Jesus denkt an die Wunder Gottes",
+        "ntText": ""
+      },
+      {
+        "verse": "7",
+        "nt": "Hebr 10,5",
+        "note": "Diese Worte werden vom Sohn Gottes gesprochen, als er in die Welt kam. Die Opfer des Volkes Israels reichten nicht aus um ihnen die Sünden völlig zu vergeben. Es musste ein vollkommenes Opfer her",
+        "ntText": "Darum spricht er bei seinem Eintritt in die Welt: »Opfer und Gaben hast du nicht gewollt; einen Leib aber hast du mir bereitet."
+      },
+      {
+        "verse": "8-9",
+        "nt": "Hebr 10,7",
+        "note": "Jesus sagt von sich selbst, dass in der Buchrolle von Ihm geschrieben wurde. Er möchte diesen Plan erfüllen und Gottes Heilsplan ausführen. Dieser Wille war tief in sein Herz geschrieben",
+        "ntText": "Da sprach ich: Siehe, ich komme – in der Buchrolle steht von mir geschrieben –, um deinen Willen, o Gott, zu tun!«"
+      },
+      {
+        "verse": "10-11",
+        "nt": "",
+        "note": "Diese Verse beschreiben Jesu Dienst auf der Erde. Er verkündet Gottes Wesen dem Volk Israel und schweigt nicht über die Gnade und die Wahrheit, die in Gott ist",
+        "ntText": ""
+      },
+      {
+        "verse": "12",
+        "nt": "",
+        "note": "Ab Vers 12 wird das Leiden Jesu am Kreuz beleuchtet",
+        "ntText": ""
+      },
+      {
+        "verse": "13",
+        "nt": "2. Kor 5,21",
+        "note": "Jesus hat die ganze Schuld der Menschheit auf sich und leidet sehr darunter",
+        "ntText": "Denn er hat den, der von keiner Sünde wusste, für uns zur Sünde gemacht, damit wir in ihm [zur] Gerechtigkeit Gottes würden."
+      },
+      {
+        "verse": "14",
+        "nt": "Mt 27,46",
+        "note": "Jesus bittet in seiner Einsamkeit Gott um schnelle Errettung",
+        "ntText": "Und um die neunte Stunde rief Jesus mit lauter Stimme: Eli, Eli, lama sabachthani, das heißt: »Mein Gott, mein Gott, warum hast du mich verlassen?«"
+      },
+      {
+        "verse": "17",
+        "nt": "Mt 5,12a",
+        "note": "Jesus bittet darum, dass seine Freunde sich ewig freuen dürfen",
+        "ntText": "Freut euch und jubelt, denn euer Lohn ist groß im Himmel"
+      },
+      {
+        "verse": "18",
+        "nt": "",
+        "note": "Trotz Todesqualen ist Jesus sich sicher, dass er sich auf den Heilsplan seines Vaters verlassen kann",
+        "ntText": ""
+      }
+    ]
   },
   {
     "number": 41,
