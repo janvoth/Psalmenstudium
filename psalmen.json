@@ -1837,21 +1837,79 @@
     "number": 41,
     "title": "",
     "book": 1,
-    "author": "",
+    "author": "David",
     "year": "1015 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Klage",
+    "tags": [
+      "Krankheit",
+      "Barmherzigkeit",
+      "Fürsorge",
+      "Bewahrung",
+      "Heilung",
+      "Gnade",
+      "Sünde",
+      "Feinde",
+      "Widerstand",
+      "Lüge",
+      "Verrat",
+      "Untreue",
+      "Lauterkeit. Ewigkeit"
+    ],
     "messianic": true,
     "stufenlied": false,
-    "keyVerse": "",
-    "keyVerseRef": "",
-    "situation": "",
-    "summary": "",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
-    "prophecyNote": "",
-    "prophecyRefs": []
+    "keyVerseRef": "Psalm 41,13",
+    "keyVerse": "Mich aber hast du in meiner Lauterkeit erhalten und läßt mich vor deinem Angesicht stehen auf ewig.",
+    "situation": "David schaut in diesem Psalm betend auf überwundene Schwierigkeiten zurück. Außerdem ist er krank und klagt er über den Verrat seiner engen Freunde, was auf den Verrat Ahitophels (2. Sam 16) hinweisen könnte. David hat wieder Zugang zum Heiligtum",
+    "summary": "David ist krank und seine Feinde wünschen ihm den Tod. Er wird von engen Freunden verraten und seine innerer Zustand macht ihm auch zu schaffen. Trotzdem findet er Trost in den Verheißungen Gottes",
+    "crossRefs": [
+      1,
+      2,
+      16,
+      20,
+      31,
+      34,
+      35,
+      38,
+      40,
+      65
+    ],
+    "godAttributes": [
+      {
+        "trait": "Er errettet und segnet den, der sich der Armen annimmt",
+        "verse": "2-4"
+      },
+      {
+        "trait": "Er segnet die Lauteren auf ewig",
+        "verse": "13"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Er nimmt sich des Armen an",
+        "verse": "2"
+      },
+      {
+        "trait": "Bußfertigkeit",
+        "verse": "5"
+      },
+      {
+        "trait": "Lauterkeit",
+        "verse": "13"
+      },
+      {
+        "trait": "Ewiges Leben",
+        "verse": "13"
+      }
+    ],
+    "prophecyNote": "Der zehnte Vers aus dem Psalm wird von Jesus in Johannes 13 zitiert. Er bezieht ihn wörtlich auf Judas, damit die Schrift erfüllt wird",
+    "prophecyRefs": [
+      {
+        "verse": "10",
+        "nt": "Joh 13,18",
+        "note": "Jesus über Judas",
+        "ntText": "Ich rede nicht von euch allen; ich weiß, welche ich erwählt habe. Doch muss die Schrift erfüllt werden: »Der mit mir das Brot isst, hat seine Ferse gegen mich erhoben«."
+      }
+    ]
   },
   {
     "number": 42,
