@@ -1835,7 +1835,7 @@
   },
   {
     "number": 41,
-    "title": "",
+    "title": "Bedrängnis in jeder Hinsicht",
     "book": 1,
     "author": "David",
     "year": "1015 v. Chr.",
@@ -1853,7 +1853,8 @@
       "Lüge",
       "Verrat",
       "Untreue",
-      "Lauterkeit. Ewigkeit"
+      "Lauterkeit",
+      "Ewigkeit"
     ],
     "messianic": true,
     "stufenlied": false,
@@ -1881,6 +1882,10 @@
       {
         "trait": "Er segnet die Lauteren auf ewig",
         "verse": "13"
+      },
+      {
+        "trait": "Gott Israels",
+        "verse": "14"
       }
     ],
     "righteousAttributes": [
@@ -1913,23 +1918,92 @@
   },
   {
     "number": 42,
-    "title": "",
+    "title": "Durst nach Gottes Gegenwart",
     "book": 2,
-    "author": "",
+    "author": "Söhne Korahs",
     "year": "1023 v. Chr.",
-    "theme": "",
-    "tags": [],
-    "messianic": false,
+    "theme": "Klage",
+    "tags": [
+      "Sehnsucht",
+      "Tempel",
+      "Angesicht",
+      "Tränen",
+      "Spott",
+      "Widerstand",
+      "Unruhe",
+      "Bedrängnis",
+      "Hoffnung",
+      "Vertrauen",
+      "Dankbarkeit",
+      "Zuversicht",
+      "Gnade",
+      "Fels",
+      "Rettung"
+    ],
+    "messianic": true,
     "stufenlied": false,
-    "keyVerse": "",
-    "keyVerseRef": "",
-    "situation": "",
-    "summary": "",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
-    "prophecyNote": "",
-    "prophecyRefs": []
+    "keyVerseRef": "Psalm 42,6",
+    "keyVerse": "Was betrübst du dich, meine Seele, und bist so unruhig in mir? Harre auf Gott, denn ich werde ihm noch danken für die Hilfe, die von seinem Angesicht kommt!",
+    "situation": "Der Beter dieses Psalms befindet sich weit entfernt vom Heiligtum (V.7) und erfährt Spott von gottlosen Feinden",
+    "summary": "Trotz Hohn und Spott der Bedränger, die die Existenz des einzig wahren Gottes anzweifeln, ist Er der Gott des Lebens und der, dem seine Kinder später danken werden, weil Er die Rettung ist",
+    "crossRefs": [
+      13,
+      23,
+      26,
+      36,
+      40,
+      43,
+      44,
+      55,
+      63,
+      77,
+      84
+    ],
+    "godAttributes": [
+      {
+        "trait": "Er ist lebendig",
+        "verse": "3"
+      },
+      {
+        "trait": "Retter",
+        "verse": "6"
+      },
+      {
+        "trait": "Gnade",
+        "verse": "9"
+      },
+      {
+        "trait": "Fels",
+        "verse": "10"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Seine Seele lechzt nach Gott",
+        "verse": "2-3"
+      },
+      {
+        "trait": "Er geht gerne in das Haus Gottes",
+        "verse": "5"
+      },
+      {
+        "trait": "Er wird Gott in Zukunft für die Rettung danken",
+        "verse": "6"
+      },
+      {
+        "trait": "Er harrt auf Gott",
+        "verse": "12"
+      }
+    ],
+    "prophecyNote": "Der Vorwurf der Bedränger in diesem Psalm ist der gleiche, der Jesus Christus am Kreuz vorgeworfen wurde. \"Wo ist nun dein Gott?\"",
+    "prophecyRefs": [
+      {
+        "verse": "4.11",
+        "nt": "Mt 27,43",
+        "note": "Der gleiche Vorwurf",
+        "ntText": "Er hat auf Gott vertraut; der befreie ihn jetzt, wenn er Lust an ihm hat; denn er hat ja gesagt: Ich bin Gottes Sohn!"
+      }
+    ]
   },
   {
     "number": 43,

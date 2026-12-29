@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Psalmenstudium - Jan Voth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
        1. DESIGN TOKENS (LIGHT & DARK MODE)
@@ -174,6 +177,12 @@
     .btn-icon-round:hover { border-color: var(--border-strong); color: var(--accent); transform: translateY(-1px); }
     .btn-icon-round svg { width: 17px; height: 17px; shape-rendering: geometricPrecision; }
     .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
+    .pill.theme-Klage { background: var(--m-klage-bg); border-color: var(--m-klage-bd); color: var(--m-klage-tx); }
+    .pill.theme-Lob { background: var(--m-lob-bg); border-color: var(--m-lob-bd); color: var(--m-lob-tx); }
+    .pill.theme-Geschichtlich { background: var(--m-geschichtlich-bg); border-color: var(--m-geschichtlich-bd); color: var(--m-geschichtlich-tx); }
+    .pill.theme-Weisheit { background: var(--m-weisheit-bg); border-color: var(--m-weisheit-bd); color: var(--m-weisheit-tx); }
+    .pill.theme-Buße { background: var(--m-busse-bg); border-color: var(--m-busse-bd); color: var(--m-busse-tx); }
+    .pill.theme-Fluch { background: var(--m-fluch-bg); border-color: var(--m-fluch-bd); color: var(--m-fluch-tx); }
     .pill-muted { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); background: var(--surface-soft); }
 
     .book-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 24px; color: var(--accent); flex-shrink: 0; }
@@ -213,7 +222,8 @@
        6. DISCOVER & FILTER BAR
        ===================================================================== */
     .view-header { margin-bottom: 22px; }
-    .view-title { font-size: clamp(26px, 3vw, 34px); font-weight: 700; margin-bottom: 4px; }
+    .view-title { font-family: "Fraunces", Georgia, serif; font-size: clamp(26px, 3vw, 34px); font-weight: 500; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .app-title { font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
     .view-sub { font-size: 14px; color: var(--text-muted); }
     .filter-bar { padding: 14px 16px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .filter-input, .filter-select { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 13px; font-family: inherit; outline: none; }
@@ -492,6 +502,7 @@
     }
     .wordmap-word {
       position: absolute;
+      font-weight: 400;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
@@ -904,6 +915,49 @@
     const STUFENLIEDER_SET = new Set([120,121,122,123,124,125,126,127,128,129,130,131,132,133,134]);
     const DEMO_PSALMS = [];
 
+    const VALID_VIEWS = new Set([
+      "home", "discover", "mosaic", "learn", "stats",
+      "god", "righteous", "prophecy", "stufenlieder", "plans", "history"
+    ]);
+    let isApplyingHash = false;
+
+    function setHashSilently(nextHash) {
+      if (isApplyingHash) return;
+      const target = nextHash ? `#${nextHash}` : "";
+      if (window.location.hash === target) return;
+      try {
+        window.history.replaceState(null, "", target || window.location.pathname + window.location.search);
+      } catch (_) {
+        window.location.hash = nextHash;
+      }
+    }
+
+    function applyHashRoute() {
+      const raw = (window.location.hash || "").replace(/^#\/?/, "").trim();
+      if (!raw) return false;
+      isApplyingHash = true;
+      try {
+        const psalmMatch = raw.match(/^psalm\/(\d+)$/i);
+        if (psalmMatch) {
+          const num = Number(psalmMatch[1]);
+          if (getPsalm(num)) {
+            openDetailModal(num);
+            return true;
+          }
+          return false;
+        }
+        const viewMatch = raw.match(/^view\/([a-z]+)$/i);
+        if (viewMatch && VALID_VIEWS.has(viewMatch[1].toLowerCase())) {
+          closeModal("detailModal");
+          switchView(viewMatch[1].toLowerCase());
+          return true;
+        }
+      } finally {
+        isApplyingHash = false;
+      }
+      return false;
+    }
+
     let psalms = [];
     let currentView = "home";
     let activePlanId = null;
@@ -999,6 +1053,16 @@
       return String(str || "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    function themePillClass(theme) {
+      return OBERTHEMEN.includes(theme) ? `pill theme-${theme}` : "pill";
+    }
+
+    function renderThemePill(theme, extraClass = "") {
+      if (!theme) return "";
+      const cls = `${themePillClass(theme)} ${extraClass}`.trim();
+      return `<span class="${cls}">${escapeHtml(theme)}</span>`;
     }
 
     function renderBookBadge(bookNum) {
@@ -1190,6 +1254,7 @@
       document.querySelectorAll(".rail-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
       document.querySelectorAll(".view").forEach(sec => sec.classList.toggle("active", sec.id === `view-${view}`));
       renderCurrentView();
+      setHashSilently(view === "home" ? "" : `view/${view}`);
     }
 
     function openProphecyView(psalmNum = null, event = null) {
@@ -1309,7 +1374,7 @@
       const container = document.getElementById("view-learn");
       if (!psalms.length) {
         container.innerHTML = `
-          <div class="view-header"><h1 class="view-title serif">Lernen</h1><p class="view-sub">Lernkarten mit Wiederholungsstufen</p></div>
+          <div class="view-header"><h1 class="view-title app-title">Lernen</h1><p class="view-sub">Lernkarten mit Wiederholungsstufen</p></div>
           <div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">Noch keine Psalmen geladen.</div>
         `;
         return;
@@ -1336,7 +1401,7 @@
 
       container.innerHTML = `
         <div class="view-header">
-          <h1 class="view-title serif">Lernen</h1>
+          <h1 class="view-title app-title">Lernen</h1>
           <p class="view-sub">Zufällige Lernkarten für Psalmen mit Schlüsselvers und Zusammenfassung</p>
         </div>
 
@@ -1380,14 +1445,14 @@
                     <div class="flashcard-top">
                       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                         ${renderBookBadge(p.book)}
-                        ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+                        ${renderThemePill(p.theme)}
                         ${p.messianic ? `<span class="pill">Messianisch</span>` : ""}
                         ${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}
                       </div>
                       <button type="button" class="btn-secondary" id="learnOpenDetailBtn" style="padding:6px 12px;font-size:12px;">Mind-Map →</button>
                     </div>
                     <div>
-                      <h2 class="flashcard-answer-title serif">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2>
+                      <h2 class="flashcard-answer-title app-title">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2>
                       <p class="author-meta" style="justify-content:flex-start;">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></p>
                       <div class="flashcard-section"><div class="mm-label">Zusammenfassung</div>${escapeHtml(p.summary)}</div>
                       <div class="flashcard-section"><div class="mm-label">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><span class="serif" style="font-style:italic;">${escapeHtml(p.keyVerse)}</span></div>
@@ -1547,7 +1612,7 @@
       });
 
       container.innerHTML = `
-        <div class="view-header"><h1 class="view-title serif">Alle Psalmen</h1><p class="view-sub">Durchsuchen und Filtern aller Psalmen</p></div>
+        <div class="view-header"><h1 class="view-title app-title">Alle Psalmen</h1><p class="view-sub">Durchsuchen und Filtern aller Psalmen</p></div>
         <div class="card filter-bar">
           <input id="fSearch" class="filter-input" type="search" value="${escapeHtml(filters.search)}" placeholder="Suche nach Nummer, Titel, Wort, Autor…" />
           <select id="fBook" class="filter-select"><option value="">Alle Bücher</option>${[1,2,3,4,5].map(b => `<option value="${b}" ${filters.book===String(b)?"selected":""}>Buch ${b}</option>`).join("")}</select>
@@ -1575,10 +1640,10 @@
                 <div>
                   <div class="psalm-card-top">
                     <div>
-                      <div class="psalm-num serif">Psalm ${p.number}</div>
+                      <div class="psalm-num app-title">Psalm ${p.number}</div>
                       <div class="psalm-meta">${renderBookBadge(p.book)}${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}</span>${p.year ? `<span>· ${escapeHtml(p.year)}</span>` : ""}</div>
                     </div>
-                    ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+                    ${renderThemePill(p.theme)}
                   </div>
                   <p class="psalm-excerpt">${escapeHtml(p.summary || p.keyVerse || "Noch keine Beschreibung.")}</p>
                 </div>
@@ -1631,7 +1696,7 @@
 
       container.innerHTML = `
         <div class="view-header">
-          <h1 class="view-title serif">Mosaik der Psalmen</h1>
+          <h1 class="view-title app-title">Mosaik der Psalmen</h1>
           <p class="view-sub">Die 5 Bücher der Psalmen auf einen Blick</p>
         </div>
         <div class="card mosaic-controls">
@@ -1674,7 +1739,7 @@
               <section class="card mosaic-book-card">
                 <div class="mosaic-book-head">
                   <span class="mosaic-roman" aria-hidden="true">${b.roman}</span>
-                  <span class="mosaic-book-title serif">${b.label}</span>
+                  <span class="mosaic-book-title app-title">${b.label}</span>
                   <span class="mosaic-book-range">Psalmen ${b.start}–${b.end}</span>
                 </div>
                 <div class="mosaic-grid">${tiles.join("")}</div>
@@ -1710,11 +1775,11 @@
       const container = document.getElementById("view-stufenlieder");
       const list = sortedPsalms().filter(p => Boolean(p.stufenlied));
       container.innerHTML = `
-        <div class="view-header"><h1 class="view-title serif">Stufenlieder</h1><p class="view-sub">Wallfahrtspsalmen (Psalm 120–134)</p></div>
+        <div class="view-header"><h1 class="view-title app-title">Stufenlieder</h1><p class="view-sub">Wallfahrtspsalmen (Psalm 120–134)</p></div>
         <div class="card trait-hero">
           <div class="trait-hero-icon">${renderStepsIconSvg()}</div>
           <div>
-            <div class="serif" style="font-size:20px;font-weight:700;">${list.length} ${list.length === 1 ? "Stufenlied" : "Stufenlieder"}</div>
+            <div class="app-title" style="font-size:20px;">${list.length} ${list.length === 1 ? "Stufenlied" : "Stufenlieder"}</div>
             <div style="font-size:13px;color:var(--text-muted);">Wallfahrtspsalmen – klicke auf eine Karte für die Detailansicht.</div>
           </div>
         </div>
@@ -1726,7 +1791,7 @@
                 <div>
                   <div class="psalm-card-top">
                     <div>
-                      <div class="psalm-num serif">Psalm ${p.number}</div>
+                      <div class="psalm-num app-title">Psalm ${p.number}</div>
                       <div class="psalm-meta">${renderBookBadge(p.book)}${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}</span>${p.year ? `<span>· ${escapeHtml(p.year)}</span>` : ""}</div>
                     </div>
                     <span class="pill">Stufenlied</span>
@@ -1780,7 +1845,7 @@
       return `
         <article class="trait-card ${highlighted ? "is-highlighted" : ""}" data-trait-card="${escapeHtml(trait)}">
           <div class="trait-card-head">
-            <h2 class="trait-card-title serif">${escapeHtml(trait)}</h2>
+            <h2 class="trait-card-title app-title">${escapeHtml(trait)}</h2>
             <span class="pill-muted">${refs.length}</span>
           </div>
           <div class="trait-refs">
@@ -1794,8 +1859,8 @@
       const traits = collectTraits("godAttributes");
       const totalRefs = traits.reduce((sum, [, refs]) => sum + refs.length, 0);
       container.innerHTML = `
-        <div class="view-header"><h1 class="view-title serif">Gottes Wesen</h1><p class="view-sub">Eigenschaften Gottes, die sich in den Psalmen finden lassen.</p></div>
-        <div class="card trait-hero"><div class="trait-hero-icon">${renderGodIconSvg()}</div><div><div class="serif" style="font-size:19px;font-weight:600;">${traits.length} Eigenschaften</div><div style="font-size:13px;color:var(--text-muted);">${totalRefs} verknüpfte Psalmenstellen – klicke auf eine Stelle für die Detailansicht.</div></div></div>
+        <div class="view-header"><h1 class="view-title app-title">Gottes Wesen</h1><p class="view-sub">Eigenschaften Gottes, die sich in den Psalmen finden lassen.</p></div>
+        <div class="card trait-hero"><div class="trait-hero-icon">${renderGodIconSvg()}</div><div><div class="app-title" style="font-size:19px;">${traits.length} Eigenschaften</div><div style="font-size:13px;color:var(--text-muted);">${totalRefs} verknüpfte Psalmenstellen – klicke auf eine Stelle für die Detailansicht.</div></div></div>
         <div class="card trait-search-bar">
           <input id="godSearchInput" class="filter-input trait-search-input" type="search" value="${escapeHtml(godSearchQuery)}" placeholder="Nach Eigenschaft, Vers, Psalm-Nummer oder Titel suchen…" aria-label="In Gottes Wesen suchen" />
           <span class="filter-count" id="godSearchCount">${traits.length} Einträge</span>
@@ -1837,8 +1902,8 @@
       const traits = collectTraits("righteousAttributes");
       const totalRefs = traits.reduce((sum, [, refs]) => sum + refs.length, 0);
       container.innerHTML = `
-        <div class="view-header"><h1 class="view-title serif">Der Gerechte</h1><p class="view-sub">Eigenschaften eines Gerechten, die sich aus den Psalmen entnehmen lassen.</p></div>
-        <div class="card trait-hero"><div class="trait-hero-icon">${renderPersonIconSvg()}</div><div><div class="serif" style="font-size:19px;font-weight:600;">${traits.length} Eigenschaften</div><div style="font-size:13px;color:var(--text-muted);">${totalRefs} verknüpfte Psalmenstellen – klicke auf eine Stelle für die Detailansicht.</div></div></div>
+        <div class="view-header"><h1 class="view-title app-title">Der Gerechte</h1><p class="view-sub">Eigenschaften eines Gerechten, die sich aus den Psalmen entnehmen lassen.</p></div>
+        <div class="card trait-hero"><div class="trait-hero-icon">${renderPersonIconSvg()}</div><div><div class="app-title" style="font-size:19px;">${traits.length} Eigenschaften</div><div style="font-size:13px;color:var(--text-muted);">${totalRefs} verknüpfte Psalmenstellen – klicke auf eine Stelle für die Detailansicht.</div></div></div>
         <div class="card trait-search-bar">
           <input id="righteousSearchInput" class="filter-input trait-search-input" type="search" value="${escapeHtml(righteousSearchQuery)}" placeholder="Nach Eigenschaft, Vers, Psalm-Nummer oder Titel suchen…" aria-label="In Der Gerechte suchen" />
           <span class="filter-count" id="righteousSearchCount">${traits.length} Einträge</span>
@@ -1883,7 +1948,7 @@
       const list = sortedPsalms().filter(p => p.messianic);
       const totalNtRefs = list.reduce((sum, p) => sum + (p.prophecyRefs || []).length, 0);
       container.innerHTML = `
-        <div class="view-header"><h1 class="view-title serif">Prophetie</h1><p class="view-sub">Detailliertes Studium der messianischen Psalmen und ihrer neutestamentlichen Bezüge.</p></div>
+        <div class="view-header"><h1 class="view-title app-title">Prophetie</h1><p class="view-sub">Detailliertes Studium der messianischen Psalmen und ihrer neutestamentlichen Bezüge.</p></div>
         <div class="prophecy-kpi-grid">
           <div class="prophecy-kpi-card is-messianic"><span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span><div class="kpi-label">Messianische Psalmen</div><div class="kpi-value serif" style="color:var(--accent);">${list.length}</div></div>
           <div class="prophecy-kpi-card"><div class="kpi-label">NT-Erfüllungen &amp; Bezüge</div><div class="kpi-value serif">${totalNtRefs}</div></div>
@@ -1896,8 +1961,8 @@
                 <span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span>
                 <div class="prophecy-card-head">
                   <div>
-                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">${renderBookBadge(p.book)}${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}<span class="author-meta">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></span></div>
-                    <h2 class="serif" style="font-size:26px;line-height:1.15;">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">${renderBookBadge(p.book)}${renderThemePill(p.theme)}<span class="author-meta">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></span></div>
+                    <h2 class="app-title" style="font-size:26px;line-height:1.15;">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2>
                   </div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:12.5px;" data-prophecy-open="${p.number}">Detailansicht →</button>
@@ -1963,7 +2028,7 @@
       const wordmapHtml = `
         <div class="card wordmap-card">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
-            <h3 class="serif">Themen-Wordmap</h3>
+            <h3 class="app-title">Themen-Wordmap</h3>
             <span style="font-size:12px;color:var(--text-muted);">${tagEntries.length}</span>
           </div>
           ${tagEntries.length ? `
@@ -1971,7 +2036,7 @@
               ${tagEntries.map(([tag, count]) => {
                 const ratio = (count - minTag) / spanTag;
                 const baseSize = (12.5 + ratio * 16.5).toFixed(1);
-                const weight = ratio > 0.65 ? 700 : ratio > 0.25 ? 600 : 500;
+                const weight = ratio > 0.65 ? 500 : ratio > 0.25 ? 400 : 400;
                 const feat = count >= 3 ? "is-featured" : "";
                 return `<button type="button" class="wordmap-word ${feat}" data-stat-tag="${escapeHtml(tag)}" data-base-size="${baseSize}" style="font-size:${baseSize}px;font-weight:${weight};"><span>${escapeHtml(tag)}</span><span class="wordmap-count">${count}</span></button>`;
               }).join("")}
@@ -1981,35 +2046,30 @@
       `;
 
       container.innerHTML = `
-        <div class="view-header"><h1 class="view-title serif">Statistiken</h1><p class="view-sub">Überblick über deine gepflegten Psalmen</p></div>
-        <div class="kpi-grid">
-          <div class="card kpi-card"><div class="kpi-label">Erfasste Psalmen</div><div class="kpi-value serif">${total}</div></div>
-          <div class="card kpi-card is-messianic" id="statMessianicCard" role="button" tabindex="0">
-            <span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span>
-            <div class="kpi-label">Messianisch</div>
-            <div class="kpi-value serif" style="color:var(--accent);">${messianicCount}</div>
-          </div>
-          <div class="card kpi-card"><div class="kpi-label">Autoren</div><div class="kpi-value serif">${authorEntries.length}</div></div>
-          <div class="card kpi-card"><div class="kpi-label">Themen-Tags</div><div class="kpi-value serif">${tagEntries.length}</div></div>
-        </div>
+        <div class="view-header"><h1 class="view-title app-title">Statistiken</h1><p class="view-sub">Überblick über deine gepflegten Psalmen</p></div>
         <div class="stats-grid">
           <div class="card stat-card">
-            <h3 class="serif" style="margin-bottom:10px;">Nach Büchern</h3>
+            <h3 class="app-title" style="margin-bottom:10px;">Nach Büchern</h3>
             ${bookCounts.map(([b, c]) => `<button type="button" class="stat-row stat-row-btn" data-stat-book="${b}"><div class="stat-row-head"><span>Buch ${b}</span><span class="stat-pill">${c}</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${(c/maxBook*100).toFixed(1)}%;"></div></div></button>`).join("")}
           </div>
           <div class="card stat-card">
-            <h3 class="serif" style="margin-bottom:10px;">Oberthemen</h3>
-            ${themeEntries.length ? themeEntries.map(([t, c]) => `<button type="button" class="stat-row stat-row-btn" data-stat-theme="${escapeHtml(t)}"><div class="stat-row-head"><span>${escapeHtml(t)}</span><span class="stat-pill">${c}</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${(c/maxTheme*100).toFixed(1)}%;"></div></div></button>`).join("") : `<p style="font-size:13px;color:var(--text-muted);">Keine Oberthemen vergeben.</p>`}
+            <h3 class="app-title" style="margin-bottom:10px;">Oberthemen</h3>
+            ${themeEntries.length ? themeEntries.map(([t, c]) => {
+              const tv = { Klage: "klage", Lob: "lob", Geschichtlich: "geschichtlich", Weisheit: "weisheit", "Buße": "busse", Fluch: "fluch" }[t];
+              const pillHtml = tv ? `<span class="stat-pill" style="background:var(--m-${tv}-bg);color:var(--m-${tv}-tx);border:1px solid var(--m-${tv}-bd);">${c}</span>` : `<span class="stat-pill">${c}</span>`;
+              const trackStyle = tv ? ` style="background:var(--m-${tv}-bg);"` : "";
+              const fillStyle = tv ? `width:${(c/maxTheme*100).toFixed(1)}%;background:var(--m-${tv}-bd);` : `width:${(c/maxTheme*100).toFixed(1)}%;`;
+              return `<button type="button" class="stat-row stat-row-btn" data-stat-theme="${escapeHtml(t)}"><div class="stat-row-head"><span>${escapeHtml(t)}</span>${pillHtml}</div><div class="stat-bar-track"${trackStyle}><div class="stat-bar-fill" style="${fillStyle}"></div></div></button>`;
+            }).join("") : `<p style="font-size:13px;color:var(--text-muted);">Keine Oberthemen vergeben.</p>`}
           </div>
           <div class="card stat-card">
-            <h3 class="serif" style="margin-bottom:10px;">Autoren</h3>
+            <h3 class="app-title" style="margin-bottom:10px;">Autoren</h3>
             ${authorEntries.length ? authorEntries.map(([a, c]) => `<button type="button" class="stat-row stat-row-btn" data-stat-author="${escapeHtml(a)}"><div class="stat-row-head"><span>${escapeHtml(a)}</span><span class="stat-pill">${c}</span></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${(c/maxAuthor*100).toFixed(1)}%;"></div></div></button>`).join("") : `<p style="font-size:13px;color:var(--text-muted);">Keine Autoren vorhanden.</p>`}
           </div>
         </div>
         ${wordmapHtml}
       `;
 
-      document.getElementById("statMessianicCard").onclick = () => openDiscoverWithFilter({ onlyMessianic: true });
       container.querySelectorAll("[data-stat-book]").forEach(btn => btn.addEventListener("click", () => openDiscoverWithFilter({ book: btn.dataset.statBook })));
       container.querySelectorAll("[data-stat-theme]").forEach(btn => btn.addEventListener("click", () => openDiscoverWithFilter({ theme: btn.dataset.statTheme })));
       container.querySelectorAll("[data-stat-author]").forEach(btn => btn.addEventListener("click", () => openDiscoverWithFilter({ author: btn.dataset.statAuthor })));
@@ -2139,7 +2199,7 @@
         const doneCount = list.filter(p => readSet.has(p.number)).length;
         container.innerHTML = `
           <div class="plan-map-topbar"><button type="button" class="btn-secondary" id="backToPlansBtn">← Alle Lesepläne</button><span class="pill">${doneCount} / ${list.length} gelesen</span></div>
-          <div class="view-header"><h1 class="view-title serif">${escapeHtml(plan.title)}</h1><p class="view-sub">${escapeHtml(plan.subtitle)}</p></div>
+          <div class="view-header"><h1 class="view-title app-title">${escapeHtml(plan.title)}</h1><p class="view-sub">${escapeHtml(plan.subtitle)}</p></div>
           <div class="card plan-map-card" id="planMapCard">${list.length ? `<div class="plan-map">${list.map((p, idx) => { const isDone = readSet.has(p.number); return `<div class="plan-step"><button type="button" class="plan-circle serif ${isDone ? "is-done" : ""}" data-plan-open="${p.number}">${p.number}</button><button type="button" class="plan-step-check ${isDone ? "is-done" : ""}" data-plan-toggle="${p.number}">${isDone ? "Gelesen ✓" : "Offen"}</button></div>${idx < list.length - 1 ? `<span class="plan-connector" aria-hidden="true"></span>` : ""}`; }).join("")}</div>` : `<p style="text-align:center;color:var(--text-muted);font-size:14px;">${escapeHtml(plan.emptyText)}</p>`}</div>`;
         const mapCard = document.getElementById("planMapCard");
         document.getElementById("backToPlansBtn").onclick = () => { activePlanId = null; renderPlans(); };
@@ -2156,8 +2216,8 @@
         return;
       }
       container.innerHTML = `
-        <div class="view-header"><h1 class="view-title serif">Lesepläne</h1><p class="view-sub">Thematische Lesepläne aus den Psalmen</p></div>
-        <div class="plans-grid">${READING_PLANS.map(plan => { const list = ordered.filter(plan.filter); const readSet = getPlanReadSet(plan.id); const doneCount = list.filter(p => readSet.has(p.number)).length; return `<button type="button" class="card plan-overview-card ${plan.id === "messianic" ? "is-messianic" : ""}" data-open-plan="${plan.id}">${plan.id === "messianic" ? `<span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span>` : ""}<div><h2 class="serif" style="font-size:22px;margin:0 0 6px;">${escapeHtml(plan.title)}</h2><p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">${escapeHtml(plan.description)}</p></div><div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);width:100%;"><span style="font-size:12.5px;color:var(--text-muted);">${list.length} Psalmen · ${doneCount} gelesen</span><span style="font-size:13px;font-weight:600;color:var(--accent);">Pfad öffnen →</span></div></button>`; }).join("")}</div>`;
+        <div class="view-header"><h1 class="view-title app-title">Lesepläne</h1><p class="view-sub">Thematische Lesepläne aus den Psalmen</p></div>
+        <div class="plans-grid">${READING_PLANS.map(plan => { const list = ordered.filter(plan.filter); const readSet = getPlanReadSet(plan.id); const doneCount = list.filter(p => readSet.has(p.number)).length; return `<button type="button" class="card plan-overview-card ${plan.id === "messianic" ? "is-messianic" : ""}" data-open-plan="${plan.id}">${plan.id === "messianic" ? `<span class="mm-messianic-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></span>` : ""}<div><h2 class="app-title" style="font-size:22px;margin:0 0 6px;">${escapeHtml(plan.title)}</h2><p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">${escapeHtml(plan.description)}</p></div><div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);width:100%;"><span style="font-size:12.5px;color:var(--text-muted);">${list.length} Psalmen · ${doneCount} gelesen</span><span style="font-size:13px;font-weight:600;color:var(--accent);">Pfad öffnen →</span></div></button>`; }).join("")}</div>`;
       container.querySelectorAll("[data-open-plan]").forEach(btn => btn.addEventListener("click", () => { activePlanId = btn.dataset.openPlan; renderPlans(); }));
     }
 
@@ -2178,11 +2238,11 @@
       const centuries = [];
       for (let c = minYear; c >= maxYear; c -= 100) centuries.push(c);
       container.innerHTML = `
-        <div class="view-header"><h1 class="view-title serif">Historie</h1><p class="view-sub">Eine vermutliche Zeitleiste, wann die Psalmen verfasst worden sind. Die Jahreszahlen richten sich nach der Ausarbeitung der BLB.</p><a class="blb-link" href="https://www.blueletterbible.org/study/parallel/paral18.cfm" target="_blank" rel="noopener noreferrer">Blue Letter Bible (BLB) – Zeitleiste</a></div>
+        <div class="view-header"><h1 class="view-title app-title">Historie</h1><p class="view-sub">Eine vermutliche Zeitleiste, wann die Psalmen verfasst worden sind. Die Jahreszahlen richten sich nach der Ausarbeitung der BLB.</p><a class="blb-link" href="https://www.blueletterbible.org/study/parallel/paral18.cfm" target="_blank" rel="noopener noreferrer">Blue Letter Bible (BLB) – Zeitleiste</a></div>
         <div class="history-stage" id="historyStage">
           ${centuries.map((c, idx) => {
             const list = byCentury.get(c) || [];
-            return `<section class="history-century ${idx === 0 ? "is-current" : ""}" data-century="${c}"><div class="history-ruler"><div class="history-year-label serif">${c} v. Chr.</div><div class="history-subticks" aria-hidden="true"><span class="history-subtick">${c - 25}</span><span class="history-subtick">${c - 50}</span><span class="history-subtick">${c - 75}</span></div></div><div class="history-fly-zone">${list.length ? list.map((p, i) => `<button type="button" class="history-fly-card" style="transition-delay:${Math.min(i * 60, 360)}ms;" data-open-psalm="${p.number}"><div class="serif" style="font-size:17px;font-weight:700;margin-bottom:3px;">Psalm ${p.number}</div><div style="font-size:12px;color:var(--text-muted);">${escapeHtml(p.year)}${p.author ? ` · ${escapeHtml(p.author)}` : ""}</div></button>`).join("") : `<span class="history-empty-slot">Keine Psalmen mit Jahreszahl in diesem Jahrhundert</span>`}</div></section>`;
+            return `<section class="history-century ${idx === 0 ? "is-current" : ""}" data-century="${c}"><div class="history-ruler"><div class="history-year-label app-title">${c} v. Chr.</div><div class="history-subticks" aria-hidden="true"><span class="history-subtick">${c - 25}</span><span class="history-subtick">${c - 50}</span><span class="history-subtick">${c - 75}</span></div></div><div class="history-fly-zone">${list.length ? list.map((p, i) => `<button type="button" class="history-fly-card" style="transition-delay:${Math.min(i * 60, 360)}ms;" data-open-psalm="${p.number}"><div class="app-title" style="font-size:17px;margin-bottom:3px;">Psalm ${p.number}</div><div style="font-size:12px;color:var(--text-muted);">${escapeHtml(p.year)}${p.author ? ` · ${escapeHtml(p.author)}` : ""}</div></button>`).join("") : `<span class="history-empty-slot">Keine Psalmen mit Jahreszahl in diesem Jahrhundert</span>`}</div></section>`;
           }).join("")}
         </div>`;
       const stage = document.getElementById("historyStage");
@@ -2220,15 +2280,15 @@
             ${p.messianic ? `<button type="button" class="mm-messianic-crest" data-open-prophecy="${p.number}" aria-label="Psalm ${p.number} im Prophetie-Tab studieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" shape-rendering="geometricPrecision"><path d="M12 3v18M6 9h12"/></svg></button>` : ""}
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;">
               ${renderBookBadge(p.book)}
-              ${p.theme ? `<span class="pill">${escapeHtml(p.theme)}</span>` : ""}
+              ${renderThemePill(p.theme)}
               ${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}
             </div>
-            <h2 class="serif" style="font-size:32px;line-height:1.12;margin-bottom:6px;">Psalm ${p.number}</h2>
+            <h2 class="app-title" style="font-size:32px;line-height:1.12;margin-bottom:6px;">Psalm ${p.number}</h2>
             ${p.title ? `<div style="font-size:14.5px;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(p.title)}</div>` : ""}
             <p class="author-meta">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></p>
             ${p.keyVerse ? `<div class="verse-box"><div class="mm-label" style="margin-bottom:5px;">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><p class="serif" style="font-size:15.5px;font-style:italic;line-height:1.5;white-space:pre-line;">${escapeHtml(p.keyVerse)}</p></div>` : ""}
           </section>
-          <article class="mm-node mm-themes"><div class="mm-label">Themen</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.tags || []).length ? p.tags.map(t => `<button type="button" class="${t === p.theme ? "pill" : "pill-muted"} tag-filter-btn" data-filter-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Themen vergeben.</span>`}</div></article>
+          <article class="mm-node mm-themes"><div class="mm-label">Themen</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.tags || []).length ? p.tags.map(t => `<button type="button" class="${t === p.theme ? themePillClass(t) : "pill-muted"} tag-filter-btn" data-filter-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Themen vergeben.</span>`}</div></article>
           <article class="mm-node mm-summary"><div class="mm-label">Zusammenfassung</div><p style="font-size:13.5px;line-height:1.55;">${escapeHtml(p.summary || "Noch keine Zusammenfassung vorhanden.")}</p></article>
           <article class="mm-node mm-crossrefs"><div class="mm-label">Parallelstellen</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.crossRefs || []).length ? p.crossRefs.map(q => {
             const refPsalm = getPsalm(q);
@@ -2256,6 +2316,7 @@
       const modal = document.getElementById("detailModal");
       modal.scrollTop = 0;
       modal.classList.add("open");
+      setHashSilently(`psalm/${p.number}`);
     }
 
     /* =====================================================================
@@ -2276,7 +2337,7 @@
 
       sheet.innerHTML = `
         <div class="modal-top">
-          <div><h2 class="serif" style="font-size:24px;">${existing ? `Psalm ${p.number} bearbeiten` : "Psalm hinzufügen / bearbeiten"}</h2><p style="font-size:12.5px;color:var(--text-muted);">Klick daneben oder Escape speichert automatisch. „Abbrechen“ / ✕ verwirft.</p></div>
+          <div><h2 class="app-title" style="font-size:24px;">${existing ? `Psalm ${p.number} bearbeiten` : "Psalm hinzufügen / bearbeiten"}</h2><p style="font-size:12.5px;color:var(--text-muted);">Klick daneben oder Escape speichert automatisch. „Abbrechen“ / ✕ verwirft.</p></div>
           <button type="button" class="close-btn" id="closeEditTopBtn">✕</button>
         </div>
         <form id="editForm">
@@ -2393,6 +2454,9 @@
     function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.remove("open");
+      if (id === "detailModal") {
+        setHashSilently(currentView === "home" ? "" : `view/${currentView}`);
+      }
     }
 
     function exportJson() {
@@ -2419,10 +2483,15 @@
       loadPlanProgress();
       loadFlashcardProgress();
       renderCurrentView();
+      const hashHandled = applyHashRoute();
 
       if (!localStorage.getItem(LOCAL_EDIT_KEY)) {
-        loadRemoteJson(false);
+        loadRemoteJson(false).then(ok => {
+          if (ok && !hashHandled) applyHashRoute();
+        });
       }
+
+      window.addEventListener("hashchange", () => applyHashRoute());
 
       document.querySelectorAll(".rail-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
 
