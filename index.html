@@ -669,12 +669,12 @@
     .prophecy-card .mm-messianic-crest { top: -15px; right: -15px; width: 38px; height: 38px; pointer-events: none; }
     .prophecy-card .mm-messianic-crest svg { width: 16px; height: 16px; }
     .prophecy-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .prophecy-refs { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-    .prophecy-ref-row { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 13.5px; }
-    .prophecy-ref-head { display: grid; grid-template-columns: 118px 116px 1fr; align-items: center; gap: 10px; }
-    .prophecy-ref-head.no-nt { grid-template-columns: 118px 1fr; }
-    .prophecy-ref-head > .pill, .prophecy-ref-head > .pill-muted { justify-self: start; white-space: nowrap; }
-    .prophecy-ref-quote { padding-left: 12px; border-left: 2px solid var(--border-strong); font-style: italic; font-size: 15px; line-height: 1.55; color: var(--text); white-space: pre-line; }
+    .prophecy-refs { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .prophecy-ref-row { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 13.5px; }
+    .prophecy-ref-line { display: grid; grid-template-columns: 118px 1fr; align-items: start; gap: 12px; }
+    .prophecy-ref-line > .pill, .prophecy-ref-line > .pill-muted { justify-self: start; white-space: nowrap; }
+    .prophecy-ref-note { font-size: 13.5px; line-height: 1.55; color: var(--text-muted); padding-top: 2px; }
+    .prophecy-ref-quote { margin: 0; padding: 1px 0 1px 12px; border-left: 2.5px solid var(--border-strong); font-style: italic; font-size: 15px; line-height: 1.55; color: var(--text); white-space: pre-line; }
     .prophecy-card.is-highlighted { box-shadow: 0 0 0 4px var(--accent-soft), 0 14px 36px rgba(154, 116, 22, 0.22), var(--shadow-card); }
 
     /* =====================================================================
@@ -732,7 +732,7 @@
     @media (max-width: 680px) {
       .side-rail { left: 50%; top: auto; bottom: 14px; transform: translateX(-50%); flex-direction: row; border-radius: 999px; max-width: calc(100vw - 20px); overflow-x: auto; gap: 3px; padding: 6px; }
       .rail-btn { width: 36px; height: 36px; flex-shrink: 0; }
-      .prophecy-ref-row, .prophecy-ref-head, .prophecy-ref-head.no-nt, .dyn-row, .dyn-row.prophecy-edit-row { grid-template-columns: 1fr; gap: 6px; }
+      .prophecy-ref-line, .dyn-row, .dyn-row.prophecy-edit-row { grid-template-columns: 1fr; gap: 6px; }
       .rail-btn::after { display: none; }
       .main-stage { padding: 28px 16px 92px; }
       .home-card { padding: 38px 24px 34px; }
@@ -1972,10 +1972,7 @@
                 </div>
                 ${p.summary ? `<p style="font-size:13.5px;color:var(--text-muted);line-height:1.58;margin-bottom:12px;">${escapeHtml(p.summary)}</p>` : ""}
                 ${p.prophecyNote ? `<div style="padding:14px 16px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--border-strong);margin-bottom:12px;"><div class="mm-label" style="margin-bottom:5px;">Prophetische Bedeutung</div><p style="font-size:13.5px;line-height:1.58;">${escapeHtml(p.prophecyNote)}</p></div>` : ""}
-                ${(p.prophecyRefs || []).length ? (() => {
-                  const hasAnyNt = p.prophecyRefs.some(r => r.nt);
-                  return `<div class="mm-label" style="margin-top:10px;">Vers &amp; NT-Bezug</div><div class="prophecy-refs">${p.prophecyRefs.map(r => `<div class="prophecy-ref-row"><div class="prophecy-ref-head ${hasAnyNt ? "" : "no-nt"}"><span class="pill">Psalm ${p.number}${r.verse ? `,${escapeHtml(r.verse)}` : ""}</span>${hasAnyNt ? (r.nt ? `<span class="pill-muted" style="font-weight:600;color:var(--text);">${escapeHtml(r.nt)}</span>` : `<span></span>`) : ""}${r.note ? `<span style="color:var(--text-muted);">${escapeHtml(r.note)}</span>` : `<span></span>`}</div>${r.ntText ? `<blockquote class="prophecy-ref-quote serif">„${escapeHtml(r.ntText)}“</blockquote>` : ""}</div>`).join("")}</div>`;
-                })() : ""}
+                ${(p.prophecyRefs || []).length ? `<div class="mm-label" style="margin-top:10px;">Vers &amp; NT-Bezug</div><div class="prophecy-refs">${p.prophecyRefs.map(r => `<div class="prophecy-ref-row"><div class="prophecy-ref-line"><span class="pill">Psalm ${p.number}${r.verse ? `,${escapeHtml(r.verse)}` : ""}</span>${r.note ? `<div class="prophecy-ref-note">${escapeHtml(r.note)}</div>` : `<span></span>`}</div>${(r.nt || r.ntText) ? `<div class="prophecy-ref-line">${r.nt ? `<span class="pill-muted" style="font-weight:600;color:var(--text);">${escapeHtml(r.nt)}</span>` : `<span></span>`}${r.ntText ? `<blockquote class="prophecy-ref-quote serif">„${escapeHtml(r.ntText)}“</blockquote>` : `<span></span>`}</div>` : ""}</div>`).join("")}</div>` : ""}
               </article>`).join("")}
           </div>
         ` : `<div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">Noch keine messianischen Psalmen markiert.</div>`}`;
