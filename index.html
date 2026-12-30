@@ -410,8 +410,8 @@
        10. DETAIL MIND-MAP MODAL
        ===================================================================== */
     @keyframes mmFloat { 0%, 100% { transform: translateY(0px); box-shadow: var(--shadow-float); } 50% { transform: translateY(-4px); box-shadow: var(--shadow-card); } }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: var(--backdrop); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: var(--backdrop); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.22s ease, visibility 0.22s ease; }
+    .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     #detailModal { display: flex; align-items: flex-start; justify-content: center; padding: 28px 16px 32px; overflow-y: auto; }
     .mindmap-wrap { width: min(1060px, 100%); max-height: none; margin: auto; padding: 20px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: translateY(10px) scale(0.98); transition: transform 0.24s ease; }
     .modal-backdrop.open .mindmap-wrap { transform: translateY(0) scale(1); }
@@ -959,6 +959,39 @@
       } catch (_) {}
     }
 
+    function applyRemotePsalm119Meta(meta) {
+      if (!meta || typeof meta !== "object") return;
+      if (Array.isArray(meta.words) && meta.words.length) {
+        p119Words = meta.words.map((w, idx) => ({
+          key: String(w.key || `word_${idx + 1}`).trim(),
+          label: String(w.label || "").trim(),
+          heb: String(w.heb || "").trim(),
+          hebrewScript: String(w.hebrewScript || "").trim(),
+          meaning: String(w.meaning || "").trim()
+        })).filter(w => w.label);
+        saveP119Words();
+      }
+      if (Array.isArray(meta.wordProps)) {
+        p119WordProps = meta.wordProps.map((item, idx) => ({
+          id: String(item.id || `wp-${idx + 1}`),
+          trait: String(item.trait || "").trim(),
+          verse: String(item.verse || "").trim()
+        })).filter(item => item.trait);
+        saveP119WordProps();
+      }
+      if (meta.stanzas && typeof meta.stanzas === "object") {
+        P119_STANZAS.forEach(st => {
+          const patch = meta.stanzas[String(st.day)];
+          if (patch && typeof patch === "object") {
+            if (typeof patch.focus === "string") st.focus = patch.focus;
+            if (typeof patch.note === "string") st.note = patch.note;
+            if (typeof patch.curve === "string") st.curve = patch.curve;
+          }
+        });
+        saveP119StanzasPatch();
+      }
+    }
+
     async function loadRemoteJson(showFeedback = false) {
       try {
         const res = await fetch("./psalmen.json", { cache: "no-store" });
@@ -966,6 +999,16 @@
         const parsed = await res.json();
         if (Array.isArray(parsed)) {
           psalms = parsed.map(normalizePsalm);
+          const p119Entry = parsed.find(item => item && typeof item === "object" && Number(item.number) === 119);
+          if (p119Entry && p119Entry.psalm119Study) applyRemotePsalm119Meta(p119Entry.psalm119Study);
+          if (psalms.length && !getPsalm(featuredNumber)) featuredNumber = psalms[0].number;
+          learnQueueSignature = ""; saveData(false);
+          if (showFeedback) showToast("psalmen.json neu geladen");
+          renderCurrentView(); return true;
+        }
+        if (parsed && typeof parsed === "object" && Array.isArray(parsed.psalms)) {
+          psalms = parsed.psalms.map(normalizePsalm);
+          if (parsed.psalm119Study) applyRemotePsalm119Meta(parsed.psalm119Study);
           if (psalms.length && !getPsalm(featuredNumber)) featuredNumber = psalms[0].number;
           learnQueueSignature = ""; saveData(false);
           if (showFeedback) showToast("psalmen.json neu geladen");
@@ -1170,38 +1213,22 @@
           <p class="view-sub">Psalm 119 im Detailstudium</p>
         </div>
 
-        <section class="card p119-hero">
-          <div style="max-width:640px;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-              ${renderBookBadge(psalm119 ? psalm119.book : 5)}
-              <span class="pill">176 Verse · 22 × 8</span>
-              <span class="pill-muted">Aleph → Taw</span>
-            </div>
-            <p style="font-size:14px;color:var(--text-muted);line-height:1.58;">
-              ${psalm119 && psalm119.summary ? escapeHtml(psalm119.summary) : "Das große Akrostichon des Gesetzes: Jeder Abschnitt beginnt mit dem nächsten hebräischen Buchstaben und kreist um Gottes Wort, Treue und Wegweisung."}
-            </p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" id="p119OpenMindmapBtn">Mind-Map öffnen</button>
-            ${psalm119 ? `<button type="button" class="btn-primary" id="p119EditBtn">Bearbeiten</button>` : ""}
-          </div>
-        </section>
-
         <div class="p119-subtabs" role="tablist">
           <button type="button" class="p119-subtab-btn ${p119SubTab === "matrix" ? "active" : ""}" data-p119-tab="matrix">22-Strophen-Matrix</button>
-          <button type="button" class="p119-subtab-btn ${p119SubTab === "words" ? "active" : ""}" data-p119-tab="words">Wörter pflegen</button>
+          <button type="button" class="p119-subtab-btn ${p119SubTab === "words" ? "active" : ""}" data-p119-tab="words">Bezeichnungen pflegen</button>
           <button type="button" class="p119-subtab-btn ${p119SubTab === "properties" ? "active" : ""}" data-p119-tab="properties">Eigenschaften von Gottes Wort</button>
         </div>
 
         <section class="card p119-radar-card">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div>
-              <div class="mm-label" style="margin-bottom:2px;">Wort-Radar (Torah-Synonyme)</div>
+              <div class="mm-label" style="margin-bottom:2px;">Bezeichnungen für Gottes Wort</div>
               <p style="font-size:13px;color:var(--text-muted);">Klicke auf einen Begriff, um Bedeutung, Hebräisch und passende Strophen hervorzuheben.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               ${p119SelectedWord ? `<button type="button" class="btn-secondary" id="p119ClearWordBtn" style="padding:6px 13px;font-size:12px;">Filter aufheben</button>` : ""}
-              <button type="button" class="btn-secondary" id="p119ManageWordsBtn" style="padding:6px 13px;font-size:12px;">Wörter pflegen</button>
+              <button type="button" class="btn-secondary" id="p119ManageWordsBtn" style="padding:6px 13px;font-size:12px;">Bezeichnungen pflegen</button>
+              ${psalm119 ? `<button type="button" class="btn-secondary" id="p119OpenMindmapBtn" style="padding:6px 13px;font-size:12px;">Mind-Map</button>` : ""}
             </div>
           </div>
           <div class="p119-radar-grid">
@@ -1304,16 +1331,31 @@
           </div>
         ` : p119SubTab === "words" ? `
           <section class="card p119-word-editor-card">
-            <h2 class="app-title" style="font-size:23px;margin-bottom:4px;">Wort-Radar Wörter pflegen</h2>
-            <p style="font-size:13px;color:var(--text-muted);">Lege eigene Begriffe mit deutschem Wort, Umschrift, hebräischer Schrift und Bedeutung an oder bearbeite bestehende.</p>
-            <div class="p119-word-form">
-              <input id="p119NewLabel" class="form-input" type="text" placeholder="Deutsches Wort (z. B. Weisung)" value="${editingWordObj ? escapeHtml(editingWordObj.label) : ""}" />
-              <input id="p119NewHeb" class="form-input" type="text" placeholder="Umschrift (z. B. Torah)" value="${editingWordObj ? escapeHtml(editingWordObj.heb) : ""}" />
-              <input id="p119NewScript" class="form-input" dir="rtl" lang="he" type="text" placeholder="Hebräisch (z. B. תּוֹרָה)" value="${editingWordObj ? escapeHtml(editingWordObj.hebrewScript) : ""}" />
-              <input id="p119NewMeaning" class="form-input" type="text" placeholder="Bedeutung / Beschreibung" value="${editingWordObj ? escapeHtml(editingWordObj.meaning) : ""}" />
+            <h2 class="app-title" style="font-size:23px;margin-bottom:4px;">Bezeichnungen für Gottes Wort pflegen</h2>
+            <p style="font-size:13px;color:var(--text-muted);">Lege eigene Begriffe mit deutschem Wort, Umschrift, hebräischer Schrift und ausführlicher Bedeutung an oder bearbeite bestehende.</p>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="form-field">
+                <label for="p119NewLabel">Deutsches Wort</label>
+                <input id="p119NewLabel" class="form-input" type="text" placeholder="z. B. Weisung" value="${editingWordObj ? escapeHtml(editingWordObj.label) : ""}" />
+              </div>
+              <div class="form-field">
+                <label for="p119NewHeb">Umschrift</label>
+                <input id="p119NewHeb" class="form-input" type="text" placeholder="z. B. Torah" value="${editingWordObj ? escapeHtml(editingWordObj.heb) : ""}" />
+              </div>
+              <div class="form-field full">
+                <label for="p119NewScript">Hebräische Schrift</label>
+                <input id="p119NewScript" class="form-input" dir="rtl" lang="he" type="text" placeholder="z. B. תּוֹרָה" value="${editingWordObj ? escapeHtml(editingWordObj.hebrewScript) : ""}" />
+              </div>
+              <div class="form-field full">
+                <label for="p119NewMeaning">Bedeutung / Beschreibung</label>
+                <textarea id="p119NewMeaning" class="form-textarea" rows="5" style="min-height:132px;" placeholder="Ausführliche Bedeutung, Nuancen und Kontext…">${editingWordObj ? escapeHtml(editingWordObj.meaning) : ""}</textarea>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+              ${editingWordObj ? `<button type="button" class="btn-secondary" id="p119CancelWordEditBtn">Abbrechen</button>` : ""}
               <button type="button" class="btn-primary" id="p119SaveWordBtn">${editingWordObj ? "Aktualisieren" : "+ Hinzufügen"}</button>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px;">
               ${p119Words.map(w => `
                 <div class="p119-word-row">
                   <strong>${escapeHtml(w.label)}</strong>
@@ -1339,9 +1381,12 @@
               <input id="p119PropSearch" class="filter-input trait-search-input" type="search" value="${escapeHtml(p119WordSearch)}" placeholder="Nach Eigenschaft oder Vers (z. B. 119,105) suchen…" />
               <span class="filter-count">${filteredWordProps.length} von ${p119WordProps.length}</span>
             </div>
-            <div class="p119-word-form" style="grid-template-columns: 2fr 1fr auto; margin-bottom:14px;">
+            <div class="p119-word-form" style="grid-template-columns: 2fr minmax(140px, 1fr) auto; margin-bottom:14px;">
               <input id="p119PropTrait" class="form-input" type="text" placeholder="Eigenschaft von Gottes Wort (z. B. Trost im Elend)" />
-              <input id="p119PropVerse" class="form-input" type="text" placeholder="Vers (z. B. 119,50)" />
+              <div class="input-affix">
+                <span class="input-affix-text prefix">V.</span>
+                <input id="p119PropVerse" class="form-input" type="text" placeholder="119,50" />
+              </div>
               <button type="button" class="btn-primary" id="p119AddPropBtn">+ Hinzufügen</button>
             </div>
             <div class="p119-word-props-grid">
@@ -1351,7 +1396,7 @@
                     <h3 class="trait-card-title app-title">${escapeHtml(item.trait)}</h3>
                     <button type="button" class="dyn-remove-btn" title="Entfernen" data-p119-del-prop="${escapeHtml(item.id)}">×</button>
                   </div>
-                  <div class="trait-refs"><span class="trait-ref-btn">${escapeHtml(item.verse || "Psalm 119")}</span></div>
+                  <div class="trait-refs"><span class="trait-ref-btn">V. ${escapeHtml((item.verse || "119").replace(/^V\.\s*/i, ""))}</span></div>
                 </article>
               `).join("")}
             </div>
@@ -1361,8 +1406,6 @@
 
       const mmBtn = document.getElementById("p119OpenMindmapBtn");
       if (mmBtn) mmBtn.onclick = () => openDetailModal(119, true);
-      const editBtn = document.getElementById("p119EditBtn");
-      if (editBtn) editBtn.onclick = () => openEditModal(119);
       container.querySelectorAll("[data-p119-tab]").forEach(btn => btn.addEventListener("click", () => { p119SubTab = btn.dataset.p119Tab; renderPsalm119View(); }));
       const manageWordsBtn = document.getElementById("p119ManageWordsBtn");
       if (manageWordsBtn) manageWordsBtn.onclick = () => { p119SubTab = "words"; renderPsalm119View(); };
@@ -1398,6 +1441,8 @@
         renderPsalm119View();
         showToast("Strophe gespeichert");
       };
+      const cancelWordEditBtn = document.getElementById("p119CancelWordEditBtn");
+      if (cancelWordEditBtn) cancelWordEditBtn.onclick = () => { p119EditingWordKey = ""; renderPsalm119View(); };
       const saveWordBtn = document.getElementById("p119SaveWordBtn");
       if (saveWordBtn) saveWordBtn.onclick = () => {
         const label = document.getElementById("p119NewLabel").value.trim();
@@ -1408,12 +1453,12 @@
         if (editingWordObj) {
           editingWordObj.label = label; editingWordObj.heb = heb; editingWordObj.hebrewScript = hebrewScript; editingWordObj.meaning = meaning;
           p119EditingWordKey = "";
-          showToast("Wort aktualisiert");
+          showToast("Bezeichnung aktualisiert");
         } else {
           const key = `${label.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_${Date.now().toString(36)}`;
           p119Words.push({ key, label, heb, hebrewScript, meaning });
           P119_STANZAS.forEach(st => { st.words[key] = 0; });
-          showToast("Wort hinzugefügt");
+          showToast("Bezeichnung hinzugefügt");
         }
         saveP119Words();
         renderPsalm119View();
@@ -1438,7 +1483,7 @@
       const addPropBtn = document.getElementById("p119AddPropBtn");
       if (addPropBtn) addPropBtn.onclick = () => {
         const trait = document.getElementById("p119PropTrait").value.trim();
-        const verse = document.getElementById("p119PropVerse").value.trim();
+        const verse = document.getElementById("p119PropVerse").value.trim().replace(/^V\.\s*/i, "");
         if (!trait) return;
         p119WordProps.unshift({ id: `wp-${Date.now()}`, trait, verse });
         saveP119WordProps();
@@ -1740,7 +1785,21 @@
     }
 
     function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove("open"); if (id === "detailModal") setHashSilently(currentView === "home" ? "" : `view/${currentView}`); }
-    function exportJson() { const blob = new Blob([JSON.stringify(sortedPsalms(), null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "psalmen.json"; a.click(); URL.revokeObjectURL(url); showToast("psalmen.json heruntergeladen"); }
+    function buildPsalm119StudyPayload() {
+      const stanzas = {};
+      P119_STANZAS.forEach(st => { stanzas[String(st.day)] = { focus: st.focus, note: st.note, curve: st.curve }; });
+      return { words: p119Words, wordProps: p119WordProps, stanzas };
+    }
+    function exportJson() {
+      const studyPayload = buildPsalm119StudyPayload();
+      const exported = sortedPsalms().map(p => Number(p.number) === 119 ? { ...p, psalm119Study: studyPayload } : p);
+      const blob = new Blob([JSON.stringify(exported, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "psalmen.json"; a.click();
+      URL.revokeObjectURL(url);
+      showToast("psalmen.json heruntergeladen");
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
       try { const savedTheme = localStorage.getItem(THEME_KEY); if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme); } catch (_) {}
@@ -1757,30 +1816,40 @@
       document.getElementById("openEditorBtn").addEventListener("click", () => { menuDropdown.classList.remove("open"); openEditModal(featuredNumber); });
       document.getElementById("resetRemoteBtn").addEventListener("click", async () => { menuDropdown.classList.remove("open"); try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LOCAL_EDIT_KEY); localStorage.removeItem(PLAN_PROGRESS_KEY); localStorage.removeItem(FLASHCARD_PROGRESS_KEY); } catch (_) {} planProgress = {}; flashcardProgress = {}; learnQueueSignature = ""; psalms = []; const ok = await loadRemoteJson(true); if (!ok) renderCurrentView(); });
       document.getElementById("exportJsonBtn").addEventListener("click", () => { menuDropdown.classList.remove("open"); exportJson(); });
-      document.getElementById("importJsonInput").addEventListener("change", async e => { const file = e.target.files[0]; menuDropdown.classList.remove("open"); if (!file) return; try { const parsed = JSON.parse(await file.text()); if (Array.isArray(parsed)) { psalms = parsed.map(normalizePsalm); if (psalms.length) featuredNumber = psalms[0].number; learnQueueSignature = ""; saveData(true); renderCurrentView(); showToast("psalmen.json importiert"); } } catch (_) { showToast("Fehler: Ungültige JSON-Datei"); } e.target.value = ""; });
       let mouseDownOnEditBackdrop = false; const editModal = document.getElementById("editModal");
       editModal.addEventListener("mousedown", e => { mouseDownOnEditBackdrop = e.target === editModal; });
       editModal.addEventListener("click", e => { if (e.target === editModal && mouseDownOnEditBackdrop) { if (typeof window.__autoSaveEdit !== "function" || !window.__autoSaveEdit()) closeModal("editModal"); } mouseDownOnEditBackdrop = false; });
       document.getElementById("detailModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeModal("detailModal"); });
-      window.addEventListener("scroll", hideMosaicTooltip, { passive: true });
-      window.addEventListener("keydown", e => {
-        if (e.key === "Escape") { if (editModal.classList.contains("open")) { if (typeof window.__autoSaveEdit !== "function" || !window.__autoSaveEdit()) closeModal("editModal"); } closeModal("detailModal"); menuDropdown.classList.remove("open"); return; }
-        const detailModal = document.getElementById("detailModal"), tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
-        if (tag === "input" || tag === "textarea" || tag === "select" || e.metaKey || e.ctrlKey || e.altKey) return;
-        if (detailModal.classList.contains("open") && !editModal.classList.contains("open")) {
-          if (e.key === "ArrowLeft") { const b = document.getElementById("prevPsalmBtn"); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
-          else if (e.key === "ArrowRight") { const b = document.getElementById("nextPsalmBtn"); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
-          else if (e.key === "e" || e.key === "E") { const b = document.getElementById("editCurrentPsalmBtn"); if (b) { e.preventDefault(); b.click(); } }
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        const menuDropdownEl = document.getElementById("menuDropdown");
+        if (menuDropdownEl && menuDropdownEl.classList.contains("open")) { menuDropdownEl.classList.remove("open"); return; }
+        if (editModal && editModal.classList.contains("open")) {
+          if (typeof window.__autoSaveEdit !== "function" || !window.__autoSaveEdit()) closeModal("editModal");
           return;
         }
-        if (currentView === "learn" && !detailModal.classList.contains("open") && !editModal.classList.contains("open")) {
-          if (e.key === " ") { e.preventDefault(); learnFlipped = !learnFlipped; renderLearnView(); }
-          else if (e.key === "1") rateCurrentCard("easy");
-          else if (e.key === "2") rateCurrentCard("medium");
-          else if (e.key === "3") rateCurrentCard("hard");
-          else if (e.key === "ArrowLeft" && learnIndex > 0) { e.preventDefault(); learnIndex--; learnFlipped = false; renderLearnView(); }
-          else if (e.key === "ArrowRight" && learnIndex < learnQueue.length - 1) { e.preventDefault(); learnIndex++; learnFlipped = false; renderLearnView(); }
-        }
+        const detailModalEl = document.getElementById("detailModal");
+        if (detailModalEl && detailModalEl.classList.contains("open")) closeModal("detailModal");
+      });
+      window.addEventListener("scroll", hideMosaicTooltip, { passive: true });
+      document.getElementById("importJsonInput").addEventListener("change", async e => {
+        const file = e.target.files[0]; menuDropdown.classList.remove("open"); if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (Array.isArray(parsed)) {
+            psalms = parsed.map(normalizePsalm);
+            const p119Entry = parsed.find(item => item && typeof item === "object" && Number(item.number) === 119);
+            if (p119Entry && p119Entry.psalm119Study) applyRemotePsalm119Meta(p119Entry.psalm119Study);
+            if (psalms.length) featuredNumber = psalms[0].number;
+            learnQueueSignature = ""; saveData(true); renderCurrentView(); showToast("psalmen.json importiert");
+          } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.psalms)) {
+            psalms = parsed.psalms.map(normalizePsalm);
+            if (parsed.psalm119Study) applyRemotePsalm119Meta(parsed.psalm119Study);
+            if (psalms.length) featuredNumber = psalms[0].number;
+            learnQueueSignature = ""; saveData(true); renderCurrentView(); showToast("psalmen.json importiert");
+          }
+        } catch (_) { showToast("Fehler: Ungültige JSON-Datei"); }
+        e.target.value = "";
       });
     });
   </script>
