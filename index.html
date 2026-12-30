@@ -524,9 +524,10 @@
       gap: 4px;
       margin-bottom: 18px;
     }
+    .p119-strip-glyph { font-size: 19px; line-height: 1.05; font-family: "EB Garamond", Georgia, serif; }
     .p119-strip-btn {
-      min-height: 58px;
-      padding: 4px 1px;
+      min-height: 64px;
+      padding: 5px 1px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -537,7 +538,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
       transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
     }
     .p119-strip-btn:hover {
@@ -552,7 +553,6 @@
       color: var(--accent);
       font-weight: 700;
     }
-    .p119-strip-glyph { font-size: 14px; line-height: 1.05; font-family: "EB Garamond", Georgia, serif; }
     .p119-strip-verses {
       display: flex;
       flex-direction: column;
@@ -564,7 +564,21 @@
     .p119-strip-btn.is-active .p119-strip-verses { color: var(--accent); }
     @media (max-width: 960px) {
       .p119-workspace { grid-template-columns: 1fr; }
-      .p119-sidebar { position: static; max-height: none; }
+      .p119-sidebar { position: static; max-height: none; padding: 14px; }
+      .p119-radar-grid {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 10px;
+        padding-bottom: 6px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+      }
+      .p119-word-chip {
+        flex: 0 0 215px;
+        scroll-snap-align: start;
+      }
+      .p119-word-chip:hover { transform: none; }
       .p119-stanza-strip { grid-template-columns: repeat(11, minmax(0, 1fr)); }
     }
     @media (max-width: 560px) {
@@ -608,7 +622,17 @@
     .p119-counts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
 
     .p119-word-props-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; }
-    .p119-prop-card { padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float); display: flex; flex-direction: column; gap: 8px; }
+    .p119-prop-card {
+      padding: 15px 17px; border-radius: 18px; background: var(--surface);
+      border: 1px solid var(--border); box-shadow: var(--shadow-float);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .p119-prop-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
 
     /* =====================================================================
        13. PROPHETIE VIEW
@@ -1290,7 +1314,155 @@
       return v >= bounds.start && v <= bounds.end;
     }
 
+    function findStanzaForVerse(verseStr) {
+      const clean = String(verseStr || "").replace(/^V\.\s*/i, "").trim();
+      const afterComma = clean.includes(",") ? clean.split(",").pop() : clean;
+      const m = afterComma.match(/\d+/);
+      if (!m) return null;
+      const num = parseInt(m[0], 10);
+      return P119_STANZAS.find(st => {
+        const b = parseVerseRangeBounds(st.verses);
+        return b && num >= b.start && num <= b.end;
+      }) || null;
+    }
+
+    function openStanzaDetailModal(day) {
+      const idx = P119_STANZAS.findIndex(st => st.day === Number(day));
+      const st = idx >= 0 ? P119_STANZAS[idx] : P119_STANZAS[0];
+      if (!st) return;
+
+      p119FocusDay = st.day;
+      const prevSt = idx > 0 ? P119_STANZAS[idx - 1] : null;
+      const nextSt = idx < P119_STANZAS.length - 1 ? P119_STANZAS[idx + 1] : null;
+      const bounds = parseVerseRangeBounds(st.verses);
+      const psalm119 = getPsalm(119);
+
+      const stanzaProps = p119WordProps.filter(item => bounds && verseMatchesRange(item.verse, bounds));
+      const godAttrs = (psalm119 && psalm119.godAttributes ? psalm119.godAttributes : []).filter(item => {
+        if (!item.verse || !bounds) return true;
+        return verseMatchesRange(item.verse, bounds);
+      });
+      const righteousAttrs = (psalm119 && psalm119.righteousAttributes ? psalm119.righteousAttributes : []).filter(item => {
+        if (!item.verse || !bounds) return true;
+        return verseMatchesRange(item.verse, bounds);
+      });
+      const maxWordVal = Math.max(1, ...p119Words.map(w => Number(st.words && st.words[w.key]) || 0));
+
+      const sheet = document.getElementById("detailSheet");
+      sheet.innerHTML = `
+        <div class="mindmap-grid">
+          <article class="mm-node mm-situation">
+            <div class="mm-label">Zusammenfassung</div>
+            <p style="font-size:13.5px;line-height:1.58;">${escapeHtml(st.note || "Noch keine Zusammenfassung vorhanden.")}</p>
+          </article>
+
+          <section class="mm-center">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
+              <span class="p119-glyph-badge" style="width:46px;height:46px;font-size:24px;">${escapeHtml(st.glyph)}</span>
+              ${st.curve ? `<span class="pill">${escapeHtml(st.curve)}</span>` : ""}
+            </div>
+            <h2 class="app-title" style="font-size:32px;line-height:1.12;margin-bottom:6px;">${escapeHtml(st.name)}</h2>
+            <p class="author-meta"><span>Psalm 119,${escapeHtml(st.verses)}</span></p>
+            ${st.focus ? `
+              <div class="verse-box">
+                <div class="mm-label" style="margin-bottom:6px;">Leitgedanke</div>
+                <p class="app-title" style="font-size:16px;line-height:1.5;">${escapeHtml(st.focus)}</p>
+              </div>
+            ` : ""}
+          </section>
+
+          <article class="mm-node mm-themes">
+            <div class="mm-label">Alle Wortzählungen · V. ${escapeHtml(st.verses)}</div>
+            <div class="p119-word-bars" style="gap:7px;">
+              ${p119Words.map(w => {
+                const val = Number(st.words && st.words[w.key]) || 0;
+                const pct = Math.round((val / maxWordVal) * 100);
+                return `
+                  <div class="p119-mini-bar" style="${val > 0 ? "font-weight:600;" : "opacity:0.5;"}">
+                    <span>${escapeHtml(w.label)}</span>
+                    <div class="p119-mini-track"><div class="p119-mini-fill" style="width:${pct}%;"></div></div>
+                    <span style="text-align:right;">${val}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </article>
+
+          <article class="mm-node mm-summary">
+            <div class="mm-label">Eigenschaften von Gottes Wort</div>
+            ${stanzaProps.length ? `
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${stanzaProps.map(item => `
+                  <span class="pill-muted" style="color:var(--text);">
+                    ${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse.replace(/^V\.\s*/i, ""))}` : ""}
+                  </span>
+                `).join("")}
+              </div>
+            ` : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften in V. ${escapeHtml(st.verses)}.</span>`}
+          </article>
+
+          <article class="mm-node mm-crossrefs">
+            <div class="mm-label">Gottes Wesen &amp; Der Gerechte</div>
+            ${(godAttrs.length || righteousAttrs.length) ? `
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${godAttrs.length ? `
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    ${godAttrs.map(item => `
+                      <button type="button" class="trait-ref-btn" data-stanza-god="${escapeHtml(item.trait)}">
+                        ${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}
+                      </button>
+                    `).join("")}
+                  </div>
+                ` : ""}
+                ${righteousAttrs.length ? `
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    ${righteousAttrs.map(item => `
+                      <button type="button" class="trait-ref-btn" data-stanza-righteous="${escapeHtml(item.trait)}">
+                        ${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}
+                      </button>
+                    `).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            ` : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften hinterlegt.</span>`}
+          </article>
+        </div>
+
+        <div class="mindmap-nav">
+          <button type="button" class="btn-secondary nav-arrow-btn" id="prevStanzaBtn" title="Vorheriger Buchstabe" aria-label="Vorheriger Buchstabe" ${prevSt ? "" : "disabled"}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="btn-primary" id="editCurrentStanzaBtn">Bearbeiten</button>
+          <button type="button" class="btn-secondary nav-arrow-btn" id="nextStanzaBtn" title="Nächster Buchstabe" aria-label="Nächster Buchstabe" ${nextSt ? "" : "disabled"}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      `;
+
+      if (prevSt) document.getElementById("prevStanzaBtn").onclick = () => openStanzaDetailModal(prevSt.day);
+      if (nextSt) document.getElementById("nextStanzaBtn").onclick = () => openStanzaDetailModal(nextSt.day);
+      document.getElementById("editCurrentStanzaBtn").onclick = () => {
+        closeModal("detailModal");
+        p119SubTab = "matrix";
+        p119EditingStanzaDay = st.day;
+        renderPsalm119View();
+      };
+      sheet.querySelectorAll("[data-stanza-god]").forEach(btn => btn.addEventListener("click", () => {
+        closeModal("detailModal");
+        highlightedGodTrait = btn.dataset.stanzaGod;
+        switchView("god");
+      }));
+      sheet.querySelectorAll("[data-stanza-righteous]").forEach(btn => btn.addEventListener("click", () => {
+        closeModal("detailModal");
+        highlightedRighteousTrait = btn.dataset.stanzaRighteous;
+        switchView("righteous");
+      }));
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
     function renderPsalm119View() {
+      if (p119SubTab === "words") p119SubTab = "matrix";
       const container = document.getElementById("view-psalm119");
       const psalm119 = getPsalm(119);
       const totals = {};
@@ -1338,11 +1510,10 @@
               <div class="mm-label" style="margin:0;">Wort Gottes</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 ${p119SelectedWord ? `<button type="button" class="btn-secondary" id="p119ClearWordBtn" style="padding:4px 9px;font-size:11px;">Alle</button>` : ""}
-                <button type="button" class="btn-secondary" id="p119ManageWordsBtn" style="padding:4px 9px;font-size:11px;">Pflegen</button>
                 ${psalm119 ? `<button type="button" class="btn-secondary" id="p119OpenMindmapBtn" style="padding:4px 9px;font-size:11px;">Mind-Map</button>` : ""}
               </div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-muted);line-height:1.4;">Begriff wählen, um Bedeutung &amp; Strophen zu filtern.</p>
+            <p style="font-size:11.5px;color:var(--text-muted);line-height:1.4;">Begriff wählen, um passende Strophen hervorzuheben.</p>
 
             <div class="p119-radar-grid">
               ${p119Words.map(w => {
@@ -1358,29 +1529,17 @@
                       <span class="p119-word-heb">${escapeHtml(w.heb || "–")}</span>
                       <span class="p119-word-rtl" lang="he" dir="rtl">${escapeHtml(w.hebrewScript || "")}</span>
                     </div>
+                    ${w.meaning ? `<div class="p119-word-meaning">${escapeHtml(w.meaning)}</div>` : ""}
                     <div class="p119-meter"><span style="width:${widthPct}%;"></span></div>
                   </button>
                 `;
               }).join("")}
             </div>
-
-            ${activeWordObj ? `
-              <div class="p119-word-detail">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <strong class="app-title" style="font-size:18px;">${escapeHtml(activeWordObj.label)}</strong>
-                  ${activeWordObj.heb ? `<span class="pill-muted">${escapeHtml(activeWordObj.heb)}</span>` : ""}
-                  ${activeWordObj.hebrewScript ? `<span class="p119-word-rtl" lang="he" dir="rtl" style="font-size:18px;">${escapeHtml(activeWordObj.hebrewScript)}</span>` : ""}
-                </div>
-                <p style="font-size:12.5px;line-height:1.5;">${escapeHtml(activeWordObj.meaning || "Noch keine Bedeutung hinterlegt.")}</p>
-                <button type="button" class="btn-secondary" style="padding:5px 11px;font-size:11.5px;width:fit-content;" data-p119-edit-word="${escapeHtml(activeWordObj.key)}">Wort bearbeiten</button>
-              </div>
-            ` : ""}
           </aside>
 
           <div class="p119-main">
             <div class="p119-subtabs" role="tablist">
               <button type="button" class="p119-subtab-btn ${p119SubTab === "matrix" ? "active" : ""}" data-p119-tab="matrix">22-Strophen-Matrix</button>
-              <button type="button" class="p119-subtab-btn ${p119SubTab === "words" ? "active" : ""}" data-p119-tab="words">Bezeichnungen pflegen</button>
               <button type="button" class="p119-subtab-btn ${p119SubTab === "properties" ? "active" : ""}" data-p119-tab="properties">Eigenschaften von Gottes Wort</button>
             </div>
 
@@ -1516,15 +1675,19 @@
               <button type="button" class="btn-primary" id="p119AddPropBtn">+ Hinzufügen</button>
             </div>
             <div class="p119-word-props-grid">
-              ${filteredWordProps.map(item => `
+              ${filteredWordProps.length ? filteredWordProps.map(item => `
                 <article class="p119-prop-card">
                   <div class="trait-card-head">
                     <h3 class="trait-card-title app-title">${escapeHtml(item.trait)}</h3>
                     <button type="button" class="dyn-remove-btn" title="Entfernen" data-p119-del-prop="${escapeHtml(item.id)}">×</button>
                   </div>
-                  <div class="trait-refs"><span class="trait-ref-btn">V. ${escapeHtml((item.verse || "119").replace(/^V\.\s*/i, ""))}</span></div>
+                  <div class="trait-refs">
+                    <button type="button" class="trait-ref-btn" data-p119-open-verse="${escapeHtml(item.verse)}">
+                      V. ${escapeHtml((item.verse || "119").replace(/^V\.\s*/i, ""))}
+                    </button>
+                  </div>
                 </article>
-              `).join("")}
+              `).join("") : `<p style="font-size:13.5px;color:var(--text-muted);grid-column:1 / -1;">Keine passenden Eigenschaften gefunden.</p>`}
             </div>
           </section>
         `}
@@ -1550,11 +1713,12 @@
       const clearWordBtn = document.getElementById("p119ClearWordBtn");
       if (clearWordBtn) clearWordBtn.onclick = () => { p119SelectedWord = ""; renderPsalm119View(); };
       container.querySelectorAll("[data-p119-focus]").forEach(btn => btn.addEventListener("click", () => {
-        p119FocusDay = Number(btn.dataset.p119Focus);
-        if (p119SubTab !== "matrix") p119SubTab = "matrix";
-        renderPsalm119View();
-        const el = document.getElementById(`p119-stanza-${p119FocusDay}`);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        openStanzaDetailModal(Number(btn.dataset.p119Focus));
+      }));
+      container.querySelectorAll("[data-p119-open-verse]").forEach(btn => btn.addEventListener("click", () => {
+        const st = findStanzaForVerse(btn.dataset.p119OpenVerse);
+        if (st) openStanzaDetailModal(st.day);
+        else showToast("Kein passender Buchstabe gefunden");
       }));
       container.querySelectorAll("[data-p119-letter-filter]").forEach(btn => btn.addEventListener("click", e => {
         e.stopPropagation();
@@ -1570,9 +1734,7 @@
       if (clearRangeBtn) clearRangeBtn.onclick = () => { p119WordSearch = ""; renderPsalm119View(); };
       container.querySelectorAll("[data-p119-edit-stanza]").forEach(card => card.addEventListener("click", e => {
         if (e.target.closest("button")) return;
-        p119EditingStanzaDay = Number(card.dataset.p119EditStanza);
-        p119FocusDay = p119EditingStanzaDay;
-        renderPsalm119View();
+        openStanzaDetailModal(Number(card.dataset.p119EditStanza));
       }));
       const closeStanzaBtn = document.getElementById("p119CloseStanzaEditBtn");
       if (closeStanzaBtn) closeStanzaBtn.onclick = () => { p119EditingStanzaDay = null; renderPsalm119View(); };
