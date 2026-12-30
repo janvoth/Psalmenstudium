@@ -415,12 +415,6 @@
     #detailModal { display: flex; align-items: flex-start; justify-content: center; padding: 28px 16px 32px; overflow-y: auto; }
     .mindmap-wrap { width: min(1060px, 100%); max-height: none; margin: auto; padding: 20px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: translateY(10px) scale(0.98); transition: transform 0.24s ease; }
     .modal-backdrop.open .mindmap-wrap { transform: translateY(0) scale(1); }
-    .mindmap-redirect-banner {
-      width: 100%; padding: 14px 18px; border-radius: 18px;
-      background: var(--accent-soft); border: 1px solid var(--border-strong);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: var(--shadow-float);
-    }
     .mindmap-grid { width: 100%; display: grid; grid-template-columns: 1fr 1.38fr 1fr; grid-template-areas: "situation center themes" "summary center crossrefs" "god center righteous"; gap: 18px; align-items: flex-start; }
     .mm-node { padding: 14px 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float); color: var(--text); animation: mmFloat 4.8s ease-in-out infinite; will-change: transform, box-shadow; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
     .mm-node:hover { animation-play-state: paused; transform: translateY(-5px); border-color: var(--border-strong); box-shadow: var(--shadow-card); }
@@ -432,6 +426,13 @@
     .mm-messianic-crest { position: absolute; top: -16px; right: -12px; z-index: 20; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface-solid); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(154, 116, 22, 0.25); }
     .mm-messianic-crest:hover { transform: scale(1.08); background: var(--accent); color: var(--accent-text); }
     .mm-messianic-crest svg { width: 17px; height: 17px; shape-rendering: geometricPrecision; }
+    .mm-119-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--accent-soft); color: var(--accent);
+      font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer; margin-bottom: 10px;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .mm-119-badge:hover { transform: translateY(-1px); background: var(--accent); color: var(--accent-text); }
     .mm-situation { grid-area: situation; animation-delay: 0s; }
     .mm-themes { grid-area: themes; animation-delay: 0.7s; }
     .mm-summary { grid-area: summary; animation-delay: 1.3s; }
@@ -469,7 +470,6 @@
     /* =====================================================================
        12. PSALM 119 DETAILSTUDIUM
        ===================================================================== */
-    .p119-hero { padding: 24px 26px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid var(--border-strong); }
     .p119-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .p119-subtab-btn {
       padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
@@ -479,43 +479,99 @@
     .p119-subtab-btn:hover { color: var(--text); border-color: var(--border-strong); }
     .p119-subtab-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
 
-    .p119-radar-card { padding: 22px 24px; margin-bottom: 20px; }
-    .p119-radar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-top: 12px; }
+    .p119-workspace {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .p119-sidebar {
+      position: sticky;
+      top: 20px;
+      padding: 16px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .p119-main { min-width: 0; }
+    .p119-radar-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .p119-word-chip {
-      padding: 13px 15px; border-radius: 16px; border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border);
       background: var(--surface-soft); color: var(--text); font-family: inherit; text-align: left;
-      cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+      cursor: pointer; display: flex; flex-direction: column; gap: 4px; width: 100%;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .p119-word-chip:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .p119-word-chip:hover { transform: translateX(2px); border-color: var(--border-strong); }
     .p119-word-chip.is-selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 4px 14px rgba(154, 116, 22, 0.14); }
     .p119-word-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
     .p119-word-heb-wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .p119-word-heb { font-size: 11.5px; color: var(--text-muted); }
-    .p119-word-rtl { font-size: 16px; color: var(--accent); direction: rtl; unicode-bidi: isolate; font-family: "EB Garamond", Georgia, serif; }
-    .p119-word-meaning { font-size: 12px; color: var(--text-muted); line-height: 1.42; }
-    .p119-word-count { font-size: 18px; font-weight: 700; color: var(--accent); }
-    .p119-meter { width: 100%; height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .p119-word-heb { font-size: 11px; color: var(--text-muted); }
+    .p119-word-rtl { font-size: 15px; color: var(--accent); direction: rtl; unicode-bidi: isolate; font-family: "EB Garamond", Georgia, serif; }
+    .p119-word-meaning { font-size: 11.5px; color: var(--text-muted); line-height: 1.38; }
+    .p119-word-count { font-size: 15px; font-weight: 700; color: var(--accent); }
+    .p119-meter { width: 100%; height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; }
     .p119-meter > span { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
     .p119-word-detail {
-      margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+      margin-top: 12px; padding: 12px 14px; border-radius: 14px;
       background: var(--accent-soft); border: 1px solid var(--border-strong);
-      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+      display: flex; flex-direction: column; gap: 8px;
     }
 
-    .p119-stanza-strip { display: grid; grid-template-columns: repeat(22, minmax(38px, 1fr)); gap: 5px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
+    /* 22 Buchstaben-KPIs: eine Reihe am Laptop, 4 Zeilen (Glyph, Start, -, Ende) */
+    .p119-stanza-strip {
+      display: grid;
+      grid-template-columns: repeat(22, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 18px;
+    }
     .p119-strip-btn {
-      padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-family: inherit; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 40px;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      min-height: 58px;
+      padding: 4px 1px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
     }
-    .p119-strip-btn:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .p119-strip-btn.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-    .p119-strip-glyph { font-size: 15px; line-height: 1.1; }
-    .p119-strip-num { font-size: 10px; color: var(--text-muted); }
+    .p119-strip-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-float);
+      z-index: 2;
+    }
+    .p119-strip-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .p119-strip-glyph { font-size: 14px; line-height: 1.05; font-family: "EB Garamond", Georgia, serif; }
+    .p119-strip-verses {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 9px;
+      line-height: 1.02;
+      color: var(--text-muted);
+    }
+    .p119-strip-btn.is-active .p119-strip-verses { color: var(--accent); }
+    @media (max-width: 960px) {
+      .p119-workspace { grid-template-columns: 1fr; }
+      .p119-sidebar { position: static; max-height: none; }
+      .p119-stanza-strip { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .p119-stanza-strip { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); }
+    }
 
-    .p119-matrix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .p119-matrix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .p119-stanza-card {
       padding: 18px 20px; border-radius: 20px; background: var(--surface);
       border: 1px solid var(--border); box-shadow: var(--shadow-float);
@@ -531,7 +587,17 @@
       background: var(--accent-soft); color: var(--accent); font-size: 22px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .p119-word-bars { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .p119-words-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .p119-props-jump-btn {
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600;
+      font-family: inherit; cursor: pointer; transition: background 0.14s ease, color 0.14s ease;
+    }
+    .p119-props-jump-btn:hover { background: var(--accent); color: var(--accent-text); }
+    .p119-word-bars { display: flex; flex-direction: column; gap: 5px; }
     .p119-mini-bar { display: grid; grid-template-columns: 92px 1fr 24px; align-items: center; gap: 8px; font-size: 11.5px; }
     .p119-mini-track { height: 5px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
     .p119-mini-fill { height: 100%; border-radius: 999px; background: var(--accent); }
@@ -539,6 +605,7 @@
     .p119-word-editor-card { padding: 20px 22px; margin-bottom: 18px; }
     .p119-word-row { display: grid; grid-template-columns: 1fr 1fr 0.8fr 1.6fr auto auto; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-soft); }
     .p119-word-form { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 8px; margin-top: 12px; align-items: center; }
+    .p119-counts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
 
     .p119-word-props-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; }
     .p119-prop-card { padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float); display: flex; flex-direction: column; gap: 8px; }
@@ -822,7 +889,6 @@
         const psalmMatch = raw.match(/^psalm\/(\d+)$/i);
         if (psalmMatch) {
           const num = Number(psalmMatch[1]);
-          if (num === 119 && !editMode) { closeModal("detailModal"); switchView("psalm119"); return true; }
           if (getPsalm(num)) { openDetailModal(num); return true; }
           return false;
         }
@@ -896,6 +962,13 @@
     function renderGodIconSvg() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="10.5" r="3"/><path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/><path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/></svg>`; }
     function renderPersonIconSvg() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></svg>`; }
 
+    function splitVerseRangeLines(verses) {
+      const clean = String(verses || "").replace(/^V\.\s*/i, "").trim();
+      const parts = clean.split(/[–-]/).map(s => s.trim()).filter(Boolean);
+      if (parts.length === 2) return [parts[0], "–", parts[1]];
+      return [clean];
+    }
+
     function loadPlanProgress() { try { const r = localStorage.getItem(PLAN_PROGRESS_KEY); if (r) { const p = JSON.parse(r); if (p && typeof p === "object" && !Array.isArray(p)) planProgress = p; else if (Array.isArray(p)) planProgress = { messianic: p }; } } catch (_) {} }
     function loadFlashcardProgress() { try { const r = localStorage.getItem(FLASHCARD_PROGRESS_KEY); if (r) { const p = JSON.parse(r); if (p && typeof p === "object" && !Array.isArray(p)) flashcardProgress = p; } } catch (_) {} }
     function saveFlashcardProgress() { try { localStorage.setItem(FLASHCARD_PROGRESS_KEY, JSON.stringify(flashcardProgress)); } catch (_) {} }
@@ -943,6 +1016,7 @@
                 if (typeof patch.focus === "string") st.focus = patch.focus;
                 if (typeof patch.note === "string") st.note = patch.note;
                 if (typeof patch.curve === "string") st.curve = patch.curve;
+                if (patch.words && typeof patch.words === "object") st.words = { ...(st.words || {}), ...patch.words };
               }
             });
           }
@@ -954,7 +1028,14 @@
     function saveP119StanzasPatch() {
       try {
         const map = {};
-        P119_STANZAS.forEach(st => { map[String(st.day)] = { focus: st.focus, note: st.note, curve: st.curve }; });
+        P119_STANZAS.forEach(st => {
+          map[String(st.day)] = {
+            focus: st.focus,
+            note: st.note,
+            curve: st.curve,
+            words: { ...(st.words || {}) }
+          };
+        });
         localStorage.setItem(P119_STANZAS_KEY, JSON.stringify(map));
       } catch (_) {}
     }
@@ -986,6 +1067,7 @@
             if (typeof patch.focus === "string") st.focus = patch.focus;
             if (typeof patch.note === "string") st.note = patch.note;
             if (typeof patch.curve === "string") st.curve = patch.curve;
+            if (patch.words && typeof patch.words === "object") st.words = { ...(st.words || {}), ...patch.words };
           }
         });
         saveP119StanzasPatch();
@@ -1143,7 +1225,7 @@
       document.getElementById("fMessianicBtn").onclick = () => { filters.onlyMessianic = !filters.onlyMessianic; renderDiscover(); };
       document.getElementById("fStufenliedBtn").onclick = () => { filters.onlyStufenlieder = !filters.onlyStufenlieder; renderDiscover(); };
       document.getElementById("fResetBtn").onclick = () => { filters = { search: "", book: "", theme: "", tag: "", author: "", onlyMessianic: false, onlyStufenlieder: false }; renderDiscover(); };
-      container.querySelectorAll("[data-open-psalm]").forEach(card => card.addEventListener("click", () => { const num = Number(card.dataset.openPsalm); if (editMode) openEditModal(num); else if (num === 119) switchView("psalm119"); else openDetailModal(num); }));
+      container.querySelectorAll("[data-open-psalm]").forEach(card => card.addEventListener("click", () => { const num = Number(card.dataset.openPsalm); if (editMode) openEditModal(num); else openDetailModal(num); }));
       container.querySelectorAll("[data-open-prophecy]").forEach(btn => btn.addEventListener("click", e => openProphecyView(Number(btn.dataset.openProphecy), e)));
     }
 
@@ -1155,7 +1237,7 @@
       container.innerHTML = `<div class="view-header"><h1 class="view-title app-title">Mosaik der Psalmen</h1><p class="view-sub">Die 5 Bücher der Psalmen auf einen Blick</p></div><div class="card mosaic-controls"><div class="mosaic-top-row"><div class="mosaic-mode-group"><button type="button" class="mosaic-mode-btn ${mosaicMode==="themes"?"active":""}" data-mmode="themes">Oberthemen</button><button type="button" class="mosaic-mode-btn ${mosaicMode==="stufenlieder"?"active":""}" data-mmode="stufenlieder">Stufenlieder (120–134)</button><button type="button" class="mosaic-mode-btn ${mosaicMode==="messianic"?"active":""}" data-mmode="messianic">Messianisch</button></div><select id="mosaicAuthorSelect" class="filter-select"><option value="">Alle Autoren</option>${authors.map(a => `<option value="${escapeHtml(a)}" ${mosaicAuthor===a?"selected":""}>${escapeHtml(a)}</option>`).join("")}</select></div><div class="mosaic-legend">${legendHtml}</div></div><div class="mosaic-books">${MOSAIC_BOOKS.map(b => { const tiles = []; for (let n = b.start; n <= b.end; n++) { const p = getPsalm(n), cls = ["mosaic-tile"], authorOk = !mosaicAuthor || ((p && (p.author || "Unbekannt").trim()) === mosaicAuthor); if (mosaicMode === "themes") { if (p && p.theme && OBERTHEMEN.includes(p.theme)) cls.push(`mt-${p.theme}`); if (p && p.messianic) cls.push("has-mess-dot"); if (!authorOk) cls.push("is-dimmed"); } else if (mosaicMode === "stufenlieder") { if (((p && p.stufenlied) || STUFENLIEDER_SET.has(n)) && authorOk) cls.push("hl-stufen"); else cls.push("is-dimmed"); } else { if (Boolean(p && p.messianic) && authorOk) cls.push("hl-mess"); else cls.push("is-dimmed"); } tiles.push(`<button type="button" class="${cls.join(" ")}" data-mosaic-tile="${n}">${n}</button>`); } return `<section class="card mosaic-book-card"><div class="mosaic-book-head"><span class="mosaic-roman">${b.roman}</span><span class="mosaic-book-title app-title">${b.label}</span><span class="mosaic-book-range">Psalmen ${b.start}–${b.end}</span></div><div class="mosaic-grid">${tiles.join("")}</div></section>`; }).join("")}</div>`;
       container.querySelectorAll("[data-mmode]").forEach(btn => btn.addEventListener("click", () => { mosaicMode = btn.dataset.mmode; renderMosaic(); }));
       document.getElementById("mosaicAuthorSelect").addEventListener("change", e => { mosaicAuthor = e.target.value; renderMosaic(); });
-      container.querySelectorAll("[data-mosaic-tile]").forEach(tile => { const num = Number(tile.dataset.mosaicTile); tile.addEventListener("mouseenter", () => showMosaicTooltip(tile, num)); tile.addEventListener("mouseleave", hideMosaicTooltip); tile.addEventListener("focus", () => showMosaicTooltip(tile, num)); tile.addEventListener("blur", hideMosaicTooltip); tile.addEventListener("click", () => { hideMosaicTooltip(); if (editMode) openEditModal(num); else if (num === 119) switchView("psalm119"); else if (getPsalm(num)) openDetailModal(num); else openEditModal(null, num); }); });
+      container.querySelectorAll("[data-mosaic-tile]").forEach(tile => { const num = Number(tile.dataset.mosaicTile); tile.addEventListener("mouseenter", () => showMosaicTooltip(tile, num)); tile.addEventListener("mouseleave", hideMosaicTooltip); tile.addEventListener("focus", () => showMosaicTooltip(tile, num)); tile.addEventListener("blur", hideMosaicTooltip); tile.addEventListener("click", () => { hideMosaicTooltip(); if (editMode) openEditModal(num); else if (getPsalm(num)) openDetailModal(num); else openEditModal(null, num); }); });
     }
 
     function renderStufenliederView() {
@@ -1192,14 +1274,39 @@
       if (highlightedRighteousTrait) { const target = [...container.querySelectorAll("[data-trait-card]")].find(el => el.dataset.traitCard === highlightedRighteousTrait); if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "center" })); highlightedRighteousTrait = ""; }
     }
 
+    function parseVerseRangeBounds(verses) {
+      const clean = String(verses || "").replace(/^V\.\s*/i, "").trim();
+      const parts = clean.split(/[–-]/).map(s => parseInt(s.trim(), 10)).filter(n => !Number.isNaN(n));
+      if (parts.length >= 2) return { start: parts[0], end: parts[1] };
+      if (parts.length === 1) return { start: parts[0], end: parts[0] };
+      return null;
+    }
+
+    function verseMatchesRange(verseStr, bounds) {
+      if (!bounds) return true;
+      const m = String(verseStr || "").match(/(\d+)(?!.*\d)/);
+      if (!m) return false;
+      const v = parseInt(m[1], 10);
+      return v >= bounds.start && v <= bounds.end;
+    }
+
     function renderPsalm119View() {
       const container = document.getElementById("view-psalm119");
       const psalm119 = getPsalm(119);
       const totals = {};
-      p119Words.forEach(w => { totals[w.key] = P119_STANZAS.reduce((s, st) => s + (st.words[w.key] || 0), 0); });
+      p119Words.forEach(w => { totals[w.key] = P119_STANZAS.reduce((s, st) => s + (Number(st.words && st.words[w.key]) || 0), 0); });
       const maxWordTotal = Math.max(1, ...Object.values(totals));
       const activeWordObj = p119Words.find(w => w.key === p119SelectedWord) || null;
+      const activeLetterStanza = P119_STANZAS.find(st => st.day === p119FocusDay) || null;
+      const letterBounds = (p119SubTab === "properties" && p119WordSearch.startsWith("__range:"))
+        ? (() => {
+            const parts = p119WordSearch.replace("__range:", "").split("-");
+            return { start: Number(parts[0]), end: Number(parts[1]), label: `${parts[0]}–${parts[1]}` };
+          })()
+        : null;
+
       const filteredWordProps = p119WordProps.filter(item => {
+        if (letterBounds) return verseMatchesRange(item.verse, letterBounds);
         const q = p119WordSearch.trim().toLowerCase();
         if (!q) return true;
         return `${item.trait} ${item.verse}`.toLowerCase().includes(q);
@@ -1213,68 +1320,71 @@
           <p class="view-sub">Psalm 119 im Detailstudium</p>
         </div>
 
-        <div class="p119-subtabs" role="tablist">
-          <button type="button" class="p119-subtab-btn ${p119SubTab === "matrix" ? "active" : ""}" data-p119-tab="matrix">22-Strophen-Matrix</button>
-          <button type="button" class="p119-subtab-btn ${p119SubTab === "words" ? "active" : ""}" data-p119-tab="words">Bezeichnungen pflegen</button>
-          <button type="button" class="p119-subtab-btn ${p119SubTab === "properties" ? "active" : ""}" data-p119-tab="properties">Eigenschaften von Gottes Wort</button>
-        </div>
-
-        <section class="card p119-radar-card">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-            <div>
-              <div class="mm-label" style="margin-bottom:2px;">Bezeichnungen für Gottes Wort</div>
-              <p style="font-size:13px;color:var(--text-muted);">Klicke auf einen Begriff, um Bedeutung, Hebräisch und passende Strophen hervorzuheben.</p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              ${p119SelectedWord ? `<button type="button" class="btn-secondary" id="p119ClearWordBtn" style="padding:6px 13px;font-size:12px;">Filter aufheben</button>` : ""}
-              <button type="button" class="btn-secondary" id="p119ManageWordsBtn" style="padding:6px 13px;font-size:12px;">Bezeichnungen pflegen</button>
-              ${psalm119 ? `<button type="button" class="btn-secondary" id="p119OpenMindmapBtn" style="padding:6px 13px;font-size:12px;">Mind-Map</button>` : ""}
-            </div>
-          </div>
-          <div class="p119-radar-grid">
-            ${p119Words.map(w => {
-              const count = totals[w.key] || 0;
-              const widthPct = Math.round((count / maxWordTotal) * 100);
-              return `
-                <button type="button" class="p119-word-chip ${p119SelectedWord === w.key ? "is-selected" : ""}" data-p119-word="${escapeHtml(w.key)}">
-                  <div class="p119-word-top">
-                    <strong style="font-size:14.5px;">${escapeHtml(w.label)}</strong>
-                    <span class="p119-word-count serif">${count}</span>
-                  </div>
-                  <div class="p119-word-heb-wrap">
-                    <span class="p119-word-heb">${escapeHtml(w.heb || "–")}</span>
-                    <span class="p119-word-rtl" lang="he" dir="rtl">${escapeHtml(w.hebrewScript || "")}</span>
-                  </div>
-                  ${w.meaning ? `<div class="p119-word-meaning">${escapeHtml(w.meaning)}</div>` : ""}
-                  <div class="p119-meter"><span style="width:${widthPct}%;"></span></div>
-                </button>
-              `;
-            }).join("")}
-          </div>
-          ${activeWordObj ? `
-            <div class="p119-word-detail">
-              <div style="max-width:720px;">
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
-                  <strong class="app-title" style="font-size:21px;">${escapeHtml(activeWordObj.label)}</strong>
-                  ${activeWordObj.heb ? `<span class="pill-muted">${escapeHtml(activeWordObj.heb)}</span>` : ""}
-                  ${activeWordObj.hebrewScript ? `<span class="p119-word-rtl" lang="he" dir="rtl" style="font-size:20px;">${escapeHtml(activeWordObj.hebrewScript)}</span>` : ""}
-                </div>
-                <p style="font-size:13.5px;line-height:1.55;">${escapeHtml(activeWordObj.meaning || "Noch keine Bedeutung hinterlegt.")}</p>
-              </div>
-              <button type="button" class="btn-secondary" style="padding:6px 13px;font-size:12px;" data-p119-edit-word="${escapeHtml(activeWordObj.key)}">Wort bearbeiten</button>
-            </div>
-          ` : ""}
-        </section>
-
-        ${p119SubTab === "matrix" ? `
-          <div class="p119-stanza-strip" aria-label="Schnellwahl Aleph bis Taw">
-            ${P119_STANZAS.map(st => `
+        <div class="p119-stanza-strip" aria-label="Schnellwahl Aleph bis Taw">
+          ${P119_STANZAS.map(st => {
+            const lines = splitVerseRangeLines(st.verses);
+            return `
               <button type="button" class="p119-strip-btn ${st.day === p119FocusDay ? "is-active" : ""}" data-p119-focus="${st.day}" title="${escapeHtml(st.name)} (${escapeHtml(st.verses)})">
                 <span class="p119-strip-glyph">${escapeHtml(st.glyph)}</span>
-                <span class="p119-strip-num">${escapeHtml(st.verses)}</span>
+                <span class="p119-strip-verses">${lines.map(l => `<span>${escapeHtml(l)}</span>`).join("")}</span>
               </button>
-            `).join("")}
-          </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="p119-workspace">
+          <aside class="card p119-sidebar" aria-label="Bezeichnungen für Gottes Wort">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <div class="mm-label" style="margin:0;">Wort Gottes</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${p119SelectedWord ? `<button type="button" class="btn-secondary" id="p119ClearWordBtn" style="padding:4px 9px;font-size:11px;">Alle</button>` : ""}
+                <button type="button" class="btn-secondary" id="p119ManageWordsBtn" style="padding:4px 9px;font-size:11px;">Pflegen</button>
+                ${psalm119 ? `<button type="button" class="btn-secondary" id="p119OpenMindmapBtn" style="padding:4px 9px;font-size:11px;">Mind-Map</button>` : ""}
+              </div>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-muted);line-height:1.4;">Begriff wählen, um Bedeutung &amp; Strophen zu filtern.</p>
+
+            <div class="p119-radar-grid">
+              ${p119Words.map(w => {
+                const count = totals[w.key] || 0;
+                const widthPct = Math.round((count / maxWordTotal) * 100);
+                return `
+                  <button type="button" class="p119-word-chip ${p119SelectedWord === w.key ? "is-selected" : ""}" data-p119-word="${escapeHtml(w.key)}">
+                    <div class="p119-word-top">
+                      <strong style="font-size:13.5px;">${escapeHtml(w.label)}</strong>
+                      <span class="p119-word-count serif">${count}</span>
+                    </div>
+                    <div class="p119-word-heb-wrap">
+                      <span class="p119-word-heb">${escapeHtml(w.heb || "–")}</span>
+                      <span class="p119-word-rtl" lang="he" dir="rtl">${escapeHtml(w.hebrewScript || "")}</span>
+                    </div>
+                    <div class="p119-meter"><span style="width:${widthPct}%;"></span></div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${activeWordObj ? `
+              <div class="p119-word-detail">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong class="app-title" style="font-size:18px;">${escapeHtml(activeWordObj.label)}</strong>
+                  ${activeWordObj.heb ? `<span class="pill-muted">${escapeHtml(activeWordObj.heb)}</span>` : ""}
+                  ${activeWordObj.hebrewScript ? `<span class="p119-word-rtl" lang="he" dir="rtl" style="font-size:18px;">${escapeHtml(activeWordObj.hebrewScript)}</span>` : ""}
+                </div>
+                <p style="font-size:12.5px;line-height:1.5;">${escapeHtml(activeWordObj.meaning || "Noch keine Bedeutung hinterlegt.")}</p>
+                <button type="button" class="btn-secondary" style="padding:5px 11px;font-size:11.5px;width:fit-content;" data-p119-edit-word="${escapeHtml(activeWordObj.key)}">Wort bearbeiten</button>
+              </div>
+            ` : ""}
+          </aside>
+
+          <div class="p119-main">
+            <div class="p119-subtabs" role="tablist">
+              <button type="button" class="p119-subtab-btn ${p119SubTab === "matrix" ? "active" : ""}" data-p119-tab="matrix">22-Strophen-Matrix</button>
+              <button type="button" class="p119-subtab-btn ${p119SubTab === "words" ? "active" : ""}" data-p119-tab="words">Bezeichnungen pflegen</button>
+              <button type="button" class="p119-subtab-btn ${p119SubTab === "properties" ? "active" : ""}" data-p119-tab="properties">Eigenschaften von Gottes Wort</button>
+            </div>
+
+            ${p119SubTab === "matrix" ? `
 
           ${editingStanzaObj ? `
             <section class="card p119-word-editor-card" style="border-color:var(--border-strong);">
@@ -1283,9 +1393,20 @@
                 <button type="button" class="close-btn" id="p119CloseStanzaEditBtn">✕</button>
               </div>
               <div class="form-grid">
-                <div class="form-field"><label for="p119StanzaFocus">Kernsatz / Fokus</label><input id="p119StanzaFocus" class="form-input" type="text" value="${escapeHtml(editingStanzaObj.focus)}" /></div>
-                <div class="form-field"><label for="p119StanzaCurve">Spannungskurve</label><select id="p119StanzaCurve" class="form-select">${["Lob", "Flehen", "Verfolgt"].map(c => `<option value="${c}" ${editingStanzaObj.curve === c ? "selected" : ""}>${c}</option>`).join("")}</select></div>
-                <div class="form-field full"><label for="p119StanzaNote">Notiz</label><textarea id="p119StanzaNote" class="form-textarea" style="min-height:68px;">${escapeHtml(editingStanzaObj.note)}</textarea></div>
+                <div class="form-field"><label for="p119StanzaFocus">Überschrift</label><input id="p119StanzaFocus" class="form-input" type="text" value="${escapeHtml(editingStanzaObj.focus)}" /></div>
+                <div class="form-field"><label for="p119StanzaCurve">Leitgedanke</label><input id="p119StanzaCurve" class="form-input" type="text" value="${escapeHtml(editingStanzaObj.curve || "")}" placeholder="z. B. Lob, Flehen, Verfolgt…" /></div>
+                <div class="form-field full"><label for="p119StanzaNote">Zusammenfassung</label><textarea id="p119StanzaNote" class="form-textarea" style="min-height:68px;">${escapeHtml(editingStanzaObj.note)}</textarea></div>
+              </div>
+              <div style="margin-top:12px;">
+                <div class="mm-label">Wortzählungen in dieser Strophe</div>
+                <div class="p119-counts-grid">
+                  ${p119Words.map(w => `
+                    <div class="form-field">
+                      <label for="p119Count_${escapeHtml(w.key)}">${escapeHtml(w.label)}</label>
+                      <input id="p119Count_${escapeHtml(w.key)}" class="form-input" type="number" min="0" data-p119-count-key="${escapeHtml(w.key)}" value="${Number((editingStanzaObj.words && editingStanzaObj.words[w.key]) || 0)}" />
+                    </div>
+                  `).join("")}
+                </div>
               </div>
               <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
                 <button type="button" class="btn-primary" id="p119SaveStanzaBtn">Strophe speichern</button>
@@ -1295,9 +1416,9 @@
 
           <div class="p119-matrix-grid">
             ${P119_STANZAS.map(st => {
-              const wordVal = p119SelectedWord ? (st.words[p119SelectedWord] || 0) : 1;
+              const wordVal = p119SelectedWord ? (Number(st.words && st.words[p119SelectedWord]) || 0) : 1;
               const dimmed = p119SelectedWord && wordVal === 0;
-              const topWords = [...p119Words].sort((a, b) => (st.words[b.key] || 0) - (st.words[a.key] || 0)).slice(0, 3);
+              const topWords = [...p119Words].sort((a, b) => (Number(st.words && st.words[b.key]) || 0) - (Number(st.words && st.words[a.key]) || 0)).slice(0, 3);
               return `
                 <article class="p119-stanza-card ${st.day === p119FocusDay ? "is-focus" : ""} ${dimmed ? "is-dimmed" : ""}" id="p119-stanza-${st.day}" data-p119-edit-stanza="${st.day}">
                   <div class="p119-stanza-head">
@@ -1312,9 +1433,13 @@
                   </div>
                   <div style="font-size:14px;font-weight:600;color:var(--text);">${escapeHtml(st.focus)}</div>
                   <p style="font-size:13px;color:var(--text-muted);line-height:1.5;">${escapeHtml(st.note)}</p>
+                  <div class="p119-words-header">
+                    <span class="mm-label" style="margin:0;">Wortzählungen</span>
+                    <button type="button" class="p119-props-jump-btn" data-p119-letter-filter="${st.day}">Eigenschaften (${escapeHtml(st.verses)}) →</button>
+                  </div>
                   <div class="p119-word-bars">
                     ${topWords.map(w => {
-                      const val = st.words[w.key] || 0;
+                      const val = Number(st.words && st.words[w.key]) || 0;
                       const isSel = p119SelectedWord === w.key;
                       return `
                         <div class="p119-mini-bar" style="${isSel ? "color:var(--accent);font-weight:600;" : ""}">
@@ -1374,18 +1499,19 @@
               <div class="trait-hero-icon">${renderGodIconSvg()}</div>
               <div>
                 <h2 class="app-title" style="font-size:22px;">Eigenschaften von Gottes Wort</h2>
-                <div style="font-size:13px;color:var(--text-muted);">${p119WordProps.length} gepflegte Eigenschaften mit Versangabe in Psalm 119.</div>
+                <div style="font-size:13px;color:var(--text-muted);">${p119WordProps.length} gepflegte Eigenschaften mit Versangabe in Psalm 119.${letterBounds ? ` · Filter: Verse ${escapeHtml(letterBounds.label)}` : ""}</div>
               </div>
+              ${letterBounds ? `<button type="button" class="btn-secondary" id="p119ClearRangeBtn" style="margin-left:auto;padding:6px 13px;font-size:12px;">Alle Verse zeigen</button>` : ""}
             </div>
             <div class="card trait-search-bar">
-              <input id="p119PropSearch" class="filter-input trait-search-input" type="search" value="${escapeHtml(p119WordSearch)}" placeholder="Nach Eigenschaft oder Vers (z. B. 119,105) suchen…" />
+              <input id="p119PropSearch" class="filter-input trait-search-input" type="search" value="${letterBounds ? "" : escapeHtml(p119WordSearch)}" placeholder="Nach Eigenschaft oder Vers (z. B. 119,105) suchen…" />
               <span class="filter-count">${filteredWordProps.length} von ${p119WordProps.length}</span>
             </div>
             <div class="p119-word-form" style="grid-template-columns: 2fr minmax(140px, 1fr) auto; margin-bottom:14px;">
               <input id="p119PropTrait" class="form-input" type="text" placeholder="Eigenschaft von Gottes Wort (z. B. Trost im Elend)" />
               <div class="input-affix">
                 <span class="input-affix-text prefix">V.</span>
-                <input id="p119PropVerse" class="form-input" type="text" placeholder="119,50" />
+                <input id="p119PropVerse" class="form-input" type="text" placeholder="119,50" value="${activeLetterStanza ? escapeHtml(activeLetterStanza.verses.split("–")[0]) : ""}" />
               </div>
               <button type="button" class="btn-primary" id="p119AddPropBtn">+ Hinzufügen</button>
             </div>
@@ -1402,11 +1528,17 @@
             </div>
           </section>
         `}
+          </div>
+        </div>
       `;
 
       const mmBtn = document.getElementById("p119OpenMindmapBtn");
-      if (mmBtn) mmBtn.onclick = () => openDetailModal(119, true);
-      container.querySelectorAll("[data-p119-tab]").forEach(btn => btn.addEventListener("click", () => { p119SubTab = btn.dataset.p119Tab; renderPsalm119View(); }));
+      if (mmBtn) mmBtn.onclick = () => openDetailModal(119);
+      container.querySelectorAll("[data-p119-tab]").forEach(btn => btn.addEventListener("click", () => {
+        p119SubTab = btn.dataset.p119Tab;
+        if (p119SubTab !== "properties" && p119WordSearch.startsWith("__range:")) p119WordSearch = "";
+        renderPsalm119View();
+      }));
       const manageWordsBtn = document.getElementById("p119ManageWordsBtn");
       if (manageWordsBtn) manageWordsBtn.onclick = () => { p119SubTab = "words"; renderPsalm119View(); };
       container.querySelectorAll("[data-p119-word]").forEach(btn => btn.addEventListener("click", () => {
@@ -1419,10 +1551,23 @@
       if (clearWordBtn) clearWordBtn.onclick = () => { p119SelectedWord = ""; renderPsalm119View(); };
       container.querySelectorAll("[data-p119-focus]").forEach(btn => btn.addEventListener("click", () => {
         p119FocusDay = Number(btn.dataset.p119Focus);
+        if (p119SubTab !== "matrix") p119SubTab = "matrix";
         renderPsalm119View();
         const el = document.getElementById(`p119-stanza-${p119FocusDay}`);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
       }));
+      container.querySelectorAll("[data-p119-letter-filter]").forEach(btn => btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const day = Number(btn.dataset.p119LetterFilter);
+        const st = P119_STANZAS.find(s => s.day === day);
+        p119FocusDay = day;
+        const bounds = st ? parseVerseRangeBounds(st.verses) : null;
+        p119WordSearch = bounds ? `__range:${bounds.start}-${bounds.end}` : "";
+        p119SubTab = "properties";
+        renderPsalm119View();
+      }));
+      const clearRangeBtn = document.getElementById("p119ClearRangeBtn");
+      if (clearRangeBtn) clearRangeBtn.onclick = () => { p119WordSearch = ""; renderPsalm119View(); };
       container.querySelectorAll("[data-p119-edit-stanza]").forEach(card => card.addEventListener("click", e => {
         if (e.target.closest("button")) return;
         p119EditingStanzaDay = Number(card.dataset.p119EditStanza);
@@ -1434,12 +1579,18 @@
       const saveStanzaBtn = document.getElementById("p119SaveStanzaBtn");
       if (saveStanzaBtn && editingStanzaObj) saveStanzaBtn.onclick = () => {
         editingStanzaObj.focus = document.getElementById("p119StanzaFocus").value.trim() || editingStanzaObj.focus;
-        editingStanzaObj.curve = document.getElementById("p119StanzaCurve").value;
+        editingStanzaObj.curve = document.getElementById("p119StanzaCurve").value.trim();
         editingStanzaObj.note = document.getElementById("p119StanzaNote").value.trim();
+        const nextWords = { ...(editingStanzaObj.words || {}) };
+        container.querySelectorAll("[data-p119-count-key]").forEach(inp => {
+          const key = inp.dataset.p119CountKey;
+          nextWords[key] = Math.max(0, parseInt(inp.value, 10) || 0);
+        });
+        editingStanzaObj.words = nextWords;
         saveP119StanzasPatch();
         p119EditingStanzaDay = null;
         renderPsalm119View();
-        showToast("Strophe gespeichert");
+        showToast("Strophe & Wortzählungen gespeichert");
       };
       const cancelWordEditBtn = document.getElementById("p119CancelWordEditBtn");
       if (cancelWordEditBtn) cancelWordEditBtn.onclick = () => { p119EditingWordKey = ""; renderPsalm119View(); };
@@ -1647,15 +1798,21 @@
       container.querySelectorAll("[data-open-psalm]").forEach(btn => btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.openPsalm))));
     }
 
-    function openDetailModal(num, allowPsalm119Mindmap = false) {
-      if (Number(num) === 119 && !allowPsalm119Mindmap && !editMode) { switchView("psalm119"); return; }
+    function openDetailModal(num) {
       const ordered = sortedPsalms(), idx = ordered.findIndex(p => Number(p.number) === Number(num)), p = idx >= 0 ? ordered[idx] : ordered[0]; if (!p) return;
       const prevPsalm = idx > 0 ? ordered[idx - 1] : null, nextPsalm = idx < ordered.length - 1 ? ordered[idx + 1] : null, sheet = document.getElementById("detailSheet");
       sheet.innerHTML = `
-        ${Number(p.number) === 119 ? `<div class="mindmap-redirect-banner"><div><strong class="app-title" style="font-size:18px;">Psalm 119 hat ein eigenes Detailstudium</strong><div style="font-size:12.5px;color:var(--text-muted);">22-Strophen-Matrix, Wort-Radar und Eigenschaften von Gottes Wort.</div></div><button type="button" class="btn-primary" id="redirectToPsalm119Btn">Zum Psalm-119-Tab →</button></div>` : ""}
         <div class="mindmap-grid">
           <article class="mm-node mm-situation"><div class="mm-label">Historischer Kontext</div><p style="font-size:13.5px;line-height:1.55;">${escapeHtml(p.situation || "Noch offen — im Bearbeiten-Modus ergänzen.")}</p></article>
-          <section class="mm-center ${p.messianic ? "is-messianic" : ""}">${p.messianic ? `<button type="button" class="mm-messianic-crest" data-open-prophecy="${p.number}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></button>` : ""}<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;">${renderBookBadge(p.book)}${renderThemePill(p.theme)}${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}</div><h2 class="app-title" style="font-size:32px;line-height:1.12;margin-bottom:6px;">Psalm ${p.number}</h2>${p.title ? `<div style="font-size:14.5px;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(p.title)}</div>` : ""}<p class="author-meta">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></p>${p.keyVerse ? `<div class="verse-box"><div class="mm-label" style="margin-bottom:5px;">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><p class="serif" style="font-size:15.5px;font-style:italic;line-height:1.5;white-space:pre-line;">${escapeHtml(p.keyVerse)}</p></div>` : ""}</section>
+          <section class="mm-center ${p.messianic ? "is-messianic" : ""}">
+            ${p.messianic ? `<button type="button" class="mm-messianic-crest" data-open-prophecy="${p.number}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg></button>` : ""}
+            ${Number(p.number) === 119 ? `<button type="button" class="mm-119-badge" id="mmJumpPsalm119Btn"><span class="rail-btn-119">119</span><span>Detailstudium zu Psalm 119 →</span></button>` : ""}
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;">${renderBookBadge(p.book)}${renderThemePill(p.theme)}${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}</div>
+            <h2 class="app-title" style="font-size:32px;line-height:1.12;margin-bottom:6px;">Psalm ${p.number}</h2>
+            ${p.title ? `<div style="font-size:14.5px;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(p.title)}</div>` : ""}
+            <p class="author-meta">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></p>
+            ${p.keyVerse ? `<div class="verse-box"><div class="mm-label" style="margin-bottom:5px;">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><p class="serif" style="font-size:15.5px;font-style:italic;line-height:1.5;white-space:pre-line;">${escapeHtml(p.keyVerse)}</p></div>` : ""}
+          </section>
           <article class="mm-node mm-themes"><div class="mm-label">Themen</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.tags || []).length ? p.tags.map(t => `<button type="button" class="${t === p.theme ? themePillClass(t) : "pill-muted"} tag-filter-btn" data-filter-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Themen vergeben.</span>`}</div></article>
           <article class="mm-node mm-summary"><div class="mm-label">Zusammenfassung</div><p style="font-size:13.5px;line-height:1.55;">${escapeHtml(p.summary || "Noch keine Zusammenfassung vorhanden.")}</p></article>
           <article class="mm-node mm-crossrefs"><div class="mm-label">Parallelstellen</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.crossRefs || []).length ? p.crossRefs.map(q => { const refPsalm = getPsalm(q), parts = refPsalm ? [refPsalm.title, refPsalm.theme].filter(Boolean) : [], previewText = parts.length ? parts.join(" · ") : (refPsalm ? "Kein Titel / Oberthema" : "Noch nicht gepflegt"); return `<button type="button" class="btn-secondary crossref-pill" style="padding:4px 11px;font-size:12px;" data-jump-psalm="${q}" data-preview="${escapeHtml(previewText)}">Psalm ${q}</button>`; }).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Keine Parallelstellen.</span>`}</div></article>
@@ -1663,8 +1820,8 @@
           <article class="mm-node mm-righteous"><div class="mm-label">Der Gerechte</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${(p.righteousAttributes || []).length ? p.righteousAttributes.map(item => `<button type="button" class="trait-ref-btn" data-jump-righteous="${escapeHtml(item.trait)}">${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}</button>`).join("") : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften hinterlegt.</span>`}</div></article>
         </div>
         <div class="mindmap-nav"><button type="button" class="btn-secondary nav-arrow-btn" id="prevPsalmBtn" ${prevPsalm ? "" : "disabled"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="btn-primary" id="editCurrentPsalmBtn">Bearbeiten</button><button type="button" class="btn-secondary nav-arrow-btn" id="nextPsalmBtn" ${nextPsalm ? "" : "disabled"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>`;
-      const redirectBtn = document.getElementById("redirectToPsalm119Btn");
-      if (redirectBtn) redirectBtn.onclick = () => { closeModal("detailModal"); switchView("psalm119"); };
+      const jump119Btn = document.getElementById("mmJumpPsalm119Btn");
+      if (jump119Btn) jump119Btn.onclick = () => { closeModal("detailModal"); switchView("psalm119"); };
       if (prevPsalm) document.getElementById("prevPsalmBtn").onclick = () => openDetailModal(prevPsalm.number);
       if (nextPsalm) document.getElementById("nextPsalmBtn").onclick = () => openDetailModal(nextPsalm.number);
       document.getElementById("editCurrentPsalmBtn").onclick = () => { closeModal("detailModal"); openEditModal(p.number); };
@@ -1787,7 +1944,14 @@
     function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove("open"); if (id === "detailModal") setHashSilently(currentView === "home" ? "" : `view/${currentView}`); }
     function buildPsalm119StudyPayload() {
       const stanzas = {};
-      P119_STANZAS.forEach(st => { stanzas[String(st.day)] = { focus: st.focus, note: st.note, curve: st.curve }; });
+      P119_STANZAS.forEach(st => {
+        stanzas[String(st.day)] = {
+          focus: st.focus,
+          note: st.note,
+          curve: st.curve,
+          words: { ...(st.words || {}) }
+        };
+      });
       return { words: p119Words, wordProps: p119WordProps, stanzas };
     }
     function exportJson() {
@@ -1814,43 +1978,33 @@
       document.querySelectorAll("[data-theme-btn]").forEach(btn => btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn)));
       document.getElementById("toggleEditModeBtn").addEventListener("click", () => { editMode = !editMode; document.getElementById("editModeDot").classList.toggle("on", editMode); showToast(editMode ? "Bearbeiten-Modus aktiv" : "Bearbeiten-Modus aus"); });
       document.getElementById("openEditorBtn").addEventListener("click", () => { menuDropdown.classList.remove("open"); openEditModal(featuredNumber); });
-      document.getElementById("resetRemoteBtn").addEventListener("click", async () => { menuDropdown.classList.remove("open"); try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LOCAL_EDIT_KEY); localStorage.removeItem(PLAN_PROGRESS_KEY); localStorage.removeItem(FLASHCARD_PROGRESS_KEY); } catch (_) {} planProgress = {}; flashcardProgress = {}; learnQueueSignature = ""; psalms = []; const ok = await loadRemoteJson(true); if (!ok) renderCurrentView(); });
+      document.getElementById("resetRemoteBtn").addEventListener("click", async () => { menuDropdown.classList.remove("open"); try { localStorage.removeItem(LOCAL_EDIT_KEY); localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(P119_WORDS_KEY); localStorage.removeItem(P119_WORD_PROPS_KEY); localStorage.removeItem(P119_STANZAS_KEY); } catch (_) {} await loadRemoteJson(true); });
       document.getElementById("exportJsonBtn").addEventListener("click", () => { menuDropdown.classList.remove("open"); exportJson(); });
-      let mouseDownOnEditBackdrop = false; const editModal = document.getElementById("editModal");
-      editModal.addEventListener("mousedown", e => { mouseDownOnEditBackdrop = e.target === editModal; });
-      editModal.addEventListener("click", e => { if (e.target === editModal && mouseDownOnEditBackdrop) { if (typeof window.__autoSaveEdit !== "function" || !window.__autoSaveEdit()) closeModal("editModal"); } mouseDownOnEditBackdrop = false; });
-      document.getElementById("detailModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeModal("detailModal"); });
-      document.addEventListener("keydown", e => {
-        if (e.key !== "Escape") return;
-        const menuDropdownEl = document.getElementById("menuDropdown");
-        if (menuDropdownEl && menuDropdownEl.classList.contains("open")) { menuDropdownEl.classList.remove("open"); return; }
-        if (editModal && editModal.classList.contains("open")) {
-          if (typeof window.__autoSaveEdit !== "function" || !window.__autoSaveEdit()) closeModal("editModal");
-          return;
-        }
-        const detailModalEl = document.getElementById("detailModal");
-        if (detailModalEl && detailModalEl.classList.contains("open")) closeModal("detailModal");
+      document.getElementById("importJsonInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (Array.isArray(parsed)) {
+              psalms = parsed.map(normalizePsalm);
+              const p119Entry = parsed.find(item => item && typeof item === "object" && Number(item.number) === 119);
+              if (p119Entry && p119Entry.psalm119Study) applyRemotePsalm119Meta(p119Entry.psalm119Study);
+            } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.psalms)) {
+              psalms = parsed.psalms.map(normalizePsalm);
+              if (parsed.psalm119Study) applyRemotePsalm119Meta(parsed.psalm119Study);
+            } else {
+              showToast("Ungültiges JSON-Format"); return;
+            }
+            if (psalms.length && !getPsalm(featuredNumber)) featuredNumber = psalms[0].number;
+            learnQueueSignature = ""; saveData(true); renderCurrentView(); showToast("Daten importiert");
+          } catch (_) { showToast("JSON konnte nicht gelesen werden"); }
+        };
+        reader.readAsText(file); e.target.value = ""; menuDropdown.classList.remove("open");
       });
-      window.addEventListener("scroll", hideMosaicTooltip, { passive: true });
-      document.getElementById("importJsonInput").addEventListener("change", async e => {
-        const file = e.target.files[0]; menuDropdown.classList.remove("open"); if (!file) return;
-        try {
-          const parsed = JSON.parse(await file.text());
-          if (Array.isArray(parsed)) {
-            psalms = parsed.map(normalizePsalm);
-            const p119Entry = parsed.find(item => item && typeof item === "object" && Number(item.number) === 119);
-            if (p119Entry && p119Entry.psalm119Study) applyRemotePsalm119Meta(p119Entry.psalm119Study);
-            if (psalms.length) featuredNumber = psalms[0].number;
-            learnQueueSignature = ""; saveData(true); renderCurrentView(); showToast("psalmen.json importiert");
-          } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.psalms)) {
-            psalms = parsed.psalms.map(normalizePsalm);
-            if (parsed.psalm119Study) applyRemotePsalm119Meta(parsed.psalm119Study);
-            if (psalms.length) featuredNumber = psalms[0].number;
-            learnQueueSignature = ""; saveData(true); renderCurrentView(); showToast("psalmen.json importiert");
-          }
-        } catch (_) { showToast("Fehler: Ungültige JSON-Datei"); }
-        e.target.value = "";
-      });
+      document.getElementById("detailModal").addEventListener("click", e => { if (e.target.id === "detailModal") closeModal("detailModal"); });
+      document.getElementById("editModal").addEventListener("click", e => { if (e.target.id === "editModal") { if (typeof window.__autoSaveEdit === "function" && window.__autoSaveEdit()) showToast("Änderungen gespeichert"); else closeModal("editModal"); } });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") { menuDropdown.classList.remove("open"); const editModal = document.getElementById("editModal"); if (editModal.classList.contains("open")) { if (typeof window.__autoSaveEdit === "function" && window.__autoSaveEdit()) showToast("Änderungen gespeichert"); else closeModal("editModal"); return; } closeModal("detailModal"); } });
     });
   </script>
 </body>
