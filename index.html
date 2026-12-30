@@ -315,7 +315,7 @@
     .learn-progress-track { flex: 1 1 200px; height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; border: 1px solid var(--border); }
     .learn-progress-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
     .learn-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 680px; margin: 0 auto; }
-    .learn-question { font-size: 18px; font-weight: 600; text-align: center; color: var(--text); }
+    .learn-question { font-size: 21px; font-weight: 500; text-align: center; color: var(--text); }
     .flashcard-scene { width: 100%; perspective: 1200px; cursor: pointer; }
     .flashcard { position: relative; width: 100%; min-height: 300px; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
     .flashcard.is-flipped { transform: rotateY(180deg); }
@@ -411,6 +411,15 @@
        ===================================================================== */
     @keyframes mmFloat { 0%, 100% { transform: translateY(0px); box-shadow: var(--shadow-float); } 50% { transform: translateY(-4px); box-shadow: var(--shadow-card); } }
     .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: var(--backdrop); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.22s ease, visibility 0.22s ease; }
+    .modal-close-fab {
+      position: fixed; top: 18px; right: 18px; z-index: 95;
+      width: 40px; height: 40px; padding: 0; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
+      box-shadow: var(--shadow-float); font-size: 16px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .modal-close-fab:hover { transform: scale(1.06); border-color: var(--border-strong); background: var(--accent-soft); color: var(--accent); }
     .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     #detailModal { display: flex; align-items: flex-start; justify-content: center; padding: 28px 16px 32px; overflow-y: auto; }
     .mindmap-wrap { width: min(1060px, 100%); max-height: none; margin: auto; padding: 20px 12px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; transform: translateY(10px) scale(0.98); transition: transform 0.24s ease; }
@@ -439,6 +448,8 @@
     .mm-crossrefs { grid-area: crossrefs; animation-delay: 1.9s; }
     .mm-god { grid-area: god; animation-delay: 2.5s; }
     .mm-righteous { grid-area: righteous; animation-delay: 3.1s; }
+    .stanza-mindmap-grid { grid-template-areas: "situation center themes" "summary center themes"; }
+    .stanza-title-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .mm-node .pill, .mm-node .pill-muted, .mm-node .trait-ref-btn { padding: 3px 9px; font-size: 12px; line-height: 1.25; }
     .nav-arrow-btn { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
     .nav-arrow-btn svg { width: 18px; height: 18px; }
@@ -633,6 +644,13 @@
       border-color: var(--border-strong);
       box-shadow: var(--shadow-card);
     }
+    .icon-pencil-btn {
+      width: 28px; height: 28px; padding: 0; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-pencil-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--border-strong); }
 
     /* =====================================================================
        13. PROPHETIE VIEW
@@ -710,7 +728,8 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 960px) {
-      .mindmap-grid { grid-template-columns: 1fr; grid-template-areas: "center" "situation" "themes" "summary" "crossrefs" "god" "righteous"; gap: 14px; }
+      .mindmap-grid,
+      .stanza-mindmap-grid { grid-template-columns: 1fr; grid-template-areas: "center" "situation" "themes" "summary" "crossrefs" "god" "righteous"; gap: 14px; }
     }
 
     @media (max-width: 680px) {
@@ -817,7 +836,10 @@
   </main>
 
   <div class="mosaic-tooltip" id="mosaicTooltip" role="tooltip" aria-hidden="true"></div>
-  <div class="modal-backdrop" id="detailModal"><div class="mindmap-wrap" id="detailSheet"></div></div>
+  <div class="modal-backdrop" id="detailModal">
+    <button type="button" class="modal-close-fab" id="closeDetailModalBtn" title="Schließen" aria-label="Schließen">✕</button>
+    <div class="mindmap-wrap" id="detailSheet"></div>
+  </div>
   <div class="modal-backdrop" id="editModal"><div class="edit-sheet" id="editSheet"></div></div>
   <div class="toast" id="toast"></div>
 
@@ -1040,6 +1062,8 @@
                 if (typeof patch.focus === "string") st.focus = patch.focus;
                 if (typeof patch.note === "string") st.note = patch.note;
                 if (typeof patch.curve === "string") st.curve = patch.curve;
+                if (typeof patch.keyVerse === "string") st.keyVerse = patch.keyVerse;
+                if (typeof patch.keyVerseRef === "string") st.keyVerseRef = patch.keyVerseRef;
                 if (patch.words && typeof patch.words === "object") st.words = { ...(st.words || {}), ...patch.words };
               }
             });
@@ -1057,6 +1081,8 @@
             focus: st.focus,
             note: st.note,
             curve: st.curve,
+            keyVerse: st.keyVerse || "",
+            keyVerseRef: st.keyVerseRef || "",
             words: { ...(st.words || {}) }
           };
         });
@@ -1180,9 +1206,9 @@
       const num = learnQueue[learnIndex]; if (!num) return;
       const now = Date.now(), dayMs = 86400000, prev = getCardMeta(num);
       let nextBox = prev.box, intervalMs = dayMs, label = "in 1 Tag";
-      if (quality === "hard") { nextBox = 0; intervalMs = 12 * 60 * 60 * 1000; label = "Schwer (12 Std.)"; }
+      if (quality === "hard") { nextBox = 0; intervalMs = 12 * 60 * 60 * 1000; label = "Gar nicht (12 Std.)"; }
       else if (quality === "medium") { nextBox = Math.min(4, prev.box + 1); const days = [1, 3, 7, 14, 30][nextBox]; intervalMs = days * dayMs; label = `Mittel (${days === 1 ? "1 Tag" : `${days} Tage`})`; }
-      else { nextBox = Math.min(4, prev.box + 2); const days = [4, 7, 14, 30, 60][nextBox]; intervalMs = days * dayMs; label = `Einfach (${days} Tage)`; }
+      else { nextBox = Math.min(4, prev.box + 2); const days = [4, 7, 14, 30, 60][nextBox]; intervalMs = days * dayMs; label = `Gut (${days} Tage)`; }
       flashcardProgress[String(num)] = { box: nextBox, nextReview: now + intervalMs }; saveFlashcardProgress(); learnFlipped = false;
       if (learnIndex < learnQueue.length - 1) learnIndex++; else buildLearnQueue();
       renderLearnView(); showToast(`Psalm ${num}: ${label}`);
@@ -1196,7 +1222,7 @@
       if (!learnQueue.length || learnQueueSignature !== sigProbe) buildLearnQueue();
       const now = Date.now(), totalInDeck = basePool.length, dueCount = basePool.filter(p => getCardMeta(p.number).nextReview <= now).length, masteredCount = basePool.filter(p => getCardMeta(p.number).box >= 3).length, pct = totalInDeck ? Math.round((masteredCount / totalInDeck) * 100) : 0;
       const p = getPsalm(learnQueue[learnIndex]) || basePool[0];
-      container.innerHTML = `<div class="view-header"><h1 class="view-title app-title">Lernen</h1><p class="view-sub">Zufällige Lernkarten für Psalmen mit Schlüsselvers und Zusammenfassung</p></div><div class="card learn-toolbar"><select id="learnDeckSelect" class="filter-select"><option value="all" ${learnDeckMode==="all"?"selected":""}>Alle Psalmen</option><option value="due" ${learnDeckMode==="due"?"selected":""}>Fällige Karten</option><option value="messianic" ${learnDeckMode==="messianic"?"selected":""}>Messianisch</option><option value="stufenlieder" ${learnDeckMode==="stufenlieder"?"selected":""}>Stufenlieder</option></select><select id="learnCardModeSelect" class="filter-select"><option value="verse-to-psalm" ${learnCardMode==="verse-to-psalm"?"selected":""}>Vers → Psalm</option><option value="summary-to-psalm" ${learnCardMode==="summary-to-psalm"?"selected":""}>Zusammenfassung → Psalm</option></select><button type="button" class="btn-secondary" id="learnResetBtn" style="padding:8px 14px;font-size:12.5px;">Fortschritt löschen</button></div><div class="learn-stats-bar"><span class="pill">Fällig: ${dueCount}</span><span class="pill-muted">Gefestigt: ${masteredCount} / ${totalInDeck}</span><div class="learn-progress-track"><div class="learn-progress-fill" style="width:${pct}%;"></div></div><span class="filter-count">${learnQueue.length ? `${learnIndex + 1} / ${learnQueue.length}` : "0 / 0"}</span></div>${p ? (() => { const frontText = learnCardMode === "summary-to-psalm" ? p.summary : p.keyVerse; const questionText = learnCardMode === "summary-to-psalm" ? "Zu welchem Psalm gehört diese Zusammenfassung?" : "Zu welchem Psalm gehört dieser Vers?"; return `<div class="learn-stage"><p class="learn-question serif">${escapeHtml(questionText)}</p><div class="flashcard-scene" id="flashcardScene" role="button" tabindex="0"><div class="flashcard ${learnFlipped ? "is-flipped" : ""}" id="flashcardEl"><div class="flashcard-face flashcard-front"><p class="flashcard-prompt serif">„${escapeHtml(frontText)}“</p></div><div class="flashcard-face flashcard-back"><div class="flashcard-top"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${renderBookBadge(p.book)}${renderThemePill(p.theme)}${p.messianic ? `<span class="pill">Messianisch</span>` : ""}${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}</div><button type="button" class="btn-secondary" id="learnOpenDetailBtn" style="padding:6px 12px;font-size:12px;">Mind-Map →</button></div><div><h2 class="flashcard-answer-title app-title">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2><p class="author-meta" style="justify-content:flex-start;">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></p><div class="flashcard-section"><div class="mm-label">Zusammenfassung</div>${escapeHtml(p.summary)}</div><div class="flashcard-section"><div class="mm-label">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><span class="serif" style="font-style:italic;">${escapeHtml(p.keyVerse)}</span></div></div></div></div></div><div class="learn-rating-block"><div class="learn-rating-prompt">Wie gut konntest du dich erinnern?</div><div class="learn-rating-row"><button type="button" class="rate-btn" data-rate="easy"><strong>Einfach</strong></button><button type="button" class="rate-btn" data-rate="medium"><strong>Mittel</strong></button><button type="button" class="rate-btn" data-rate="hard"><strong>Schwer</strong></button></div></div><div class="learn-nav-row"><button type="button" class="btn-secondary" id="learnPrevBtn" ${learnIndex <= 0 ? "disabled" : ""}>← Vorherige</button><button type="button" class="btn-primary" id="learnFlipBtn">${learnFlipped ? "Vorderseite zeigen" : "Antwort zeigen"}</button><button type="button" class="btn-secondary" id="learnNextBtn" ${learnIndex >= learnQueue.length - 1 ? "disabled" : ""}>Nächste →</button></div></div>`; })() : `<div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">In diesem Stapel gibt es noch keine Psalmen mit Schlüsselvers und Zusammenfassung.</div>`}`;
+      container.innerHTML = `<div class="view-header"><h1 class="view-title app-title">Lernen</h1><p class="view-sub">Zufällige Lernkarten für Psalmen mit Schlüsselvers und Zusammenfassung</p></div><div class="card learn-toolbar"><select id="learnDeckSelect" class="filter-select"><option value="all" ${learnDeckMode==="all"?"selected":""}>Alle Psalmen</option><option value="due" ${learnDeckMode==="due"?"selected":""}>Fällige Karten</option><option value="messianic" ${learnDeckMode==="messianic"?"selected":""}>Messianisch</option><option value="stufenlieder" ${learnDeckMode==="stufenlieder"?"selected":""}>Stufenlieder</option></select><select id="learnCardModeSelect" class="filter-select"><option value="verse-to-psalm" ${learnCardMode==="verse-to-psalm"?"selected":""}>Vers → Psalm</option><option value="summary-to-psalm" ${learnCardMode==="summary-to-psalm"?"selected":""}>Zusammenfassung → Psalm</option></select><button type="button" class="btn-secondary" id="learnResetBtn" style="padding:8px 14px;font-size:12.5px;">Fortschritt löschen</button></div><div class="learn-stats-bar"><span class="pill">Fällig: ${dueCount}</span><span class="pill-muted">Gefestigt: ${masteredCount} / ${totalInDeck}</span><div class="learn-progress-track"><div class="learn-progress-fill" style="width:${pct}%;"></div></div><span class="filter-count">${learnQueue.length ? `${learnIndex + 1} / ${learnQueue.length}` : "0 / 0"}</span></div>${p ? (() => { const frontText = learnCardMode === "summary-to-psalm" ? p.summary : p.keyVerse; const questionText = learnCardMode === "summary-to-psalm" ? "Zu welchem Psalm gehört diese Zusammenfassung?" : "Zu welchem Psalm gehört dieser Vers?"; return `<div class="learn-stage"><p class="learn-question app-title">${escapeHtml(questionText)}</p><div class="flashcard-scene" id="flashcardScene" role="button" tabindex="0"><div class="flashcard ${learnFlipped ? "is-flipped" : ""}" id="flashcardEl"><div class="flashcard-face flashcard-front"><p class="flashcard-prompt serif">„${escapeHtml(frontText)}“</p></div><div class="flashcard-face flashcard-back"><div class="flashcard-top"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${renderBookBadge(p.book)}${renderThemePill(p.theme)}${p.messianic ? `<span class="pill">Messianisch</span>` : ""}${p.stufenlied ? `<span class="pill-muted">Stufenlied</span>` : ""}</div><button type="button" class="btn-secondary" id="learnOpenDetailBtn" style="padding:6px 12px;font-size:12px;">Mind-Map →</button></div><div><h2 class="flashcard-answer-title app-title">Psalm ${p.number}${p.title ? ` – ${escapeHtml(p.title)}` : ""}</h2><p class="author-meta" style="justify-content:flex-start;">${renderAuthorIcon()}<span>${escapeHtml(p.author || "Unbekannt")}${p.year ? ` · ${escapeHtml(p.year)}` : ""}</span></p><div class="flashcard-section"><div class="mm-label">Zusammenfassung</div>${escapeHtml(p.summary)}</div><div class="flashcard-section"><div class="mm-label">Schlüsselvers${p.keyVerseRef ? ` · ${escapeHtml(p.keyVerseRef)}` : ""}</div><span class="serif" style="font-style:italic;">${escapeHtml(p.keyVerse)}</span></div></div></div></div></div><div class="learn-rating-block"><div class="learn-rating-prompt">Wie gut konntest du dich erinnern?</div><div class="learn-rating-row"><button type="button" class="rate-btn" data-rate="easy"><strong>Gut</strong></button><button type="button" class="rate-btn" data-rate="medium"><strong>Mittel</strong></button><button type="button" class="rate-btn" data-rate="hard"><strong>Gar nicht</strong></button></div></div><div class="learn-nav-row"><button type="button" class="btn-secondary" id="learnPrevBtn" ${learnIndex <= 0 ? "disabled" : ""}>← Vorherige</button><button type="button" class="btn-primary" id="learnFlipBtn">${learnFlipped ? "Vorderseite zeigen" : "Antwort zeigen"}</button><button type="button" class="btn-secondary" id="learnNextBtn" ${learnIndex >= learnQueue.length - 1 ? "disabled" : ""}>Nächste →</button></div></div>`; })() : `<div class="card" style="padding:40px 28px;text-align:center;color:var(--text-muted);">In diesem Stapel gibt es noch keine Psalmen mit Schlüsselvers und Zusammenfassung.</div>`}`;
       document.getElementById("learnDeckSelect").onchange = e => { learnDeckMode = e.target.value; buildLearnQueue(); renderLearnView(); };
       document.getElementById("learnCardModeSelect").onchange = e => { learnCardMode = e.target.value; learnFlipped = false; renderLearnView(); };
       document.getElementById("learnResetBtn").onclick = () => { flashcardProgress = {}; saveFlashcardProgress(); buildLearnQueue(); renderLearnView(); showToast("Lernkarten-Fortschritt gelöscht"); };
@@ -1338,37 +1364,30 @@
       const psalm119 = getPsalm(119);
 
       const stanzaProps = p119WordProps.filter(item => bounds && verseMatchesRange(item.verse, bounds));
-      const godAttrs = (psalm119 && psalm119.godAttributes ? psalm119.godAttributes : []).filter(item => {
-        if (!item.verse || !bounds) return true;
-        return verseMatchesRange(item.verse, bounds);
-      });
-      const righteousAttrs = (psalm119 && psalm119.righteousAttributes ? psalm119.righteousAttributes : []).filter(item => {
-        if (!item.verse || !bounds) return true;
-        return verseMatchesRange(item.verse, bounds);
-      });
       const maxWordVal = Math.max(1, ...p119Words.map(w => Number(st.words && st.words[w.key]) || 0));
+      const kvRefClean = (st.keyVerseRef || "").replace(/^Psalm\s*119\s*,?\s*/i, "").trim();
 
       const sheet = document.getElementById("detailSheet");
       sheet.innerHTML = `
-        <div class="mindmap-grid">
+        <div class="mindmap-grid stanza-mindmap-grid">
           <article class="mm-node mm-situation">
             <div class="mm-label">Zusammenfassung</div>
             <p style="font-size:13.5px;line-height:1.58;">${escapeHtml(st.note || "Noch keine Zusammenfassung vorhanden.")}</p>
           </article>
 
           <section class="mm-center">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
-              <span class="p119-glyph-badge" style="width:46px;height:46px;font-size:24px;">${escapeHtml(st.glyph)}</span>
-              ${st.curve ? `<span class="pill">${escapeHtml(st.curve)}</span>` : ""}
+            <div class="stanza-title-row">
+              <span class="p119-glyph-badge" style="width:42px;height:42px;font-size:22px;">${escapeHtml(st.glyph)}</span>
+              <h2 class="app-title" style="font-size:32px;line-height:1.1;">${escapeHtml(st.name)}</h2>
             </div>
-            <h2 class="app-title" style="font-size:32px;line-height:1.12;margin-bottom:6px;">${escapeHtml(st.name)}</h2>
+            ${st.focus ? `<div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px;">${escapeHtml(st.focus)}</div>` : ""}
             <p class="author-meta"><span>Psalm 119,${escapeHtml(st.verses)}</span></p>
-            ${st.focus ? `
-              <div class="verse-box">
-                <div class="mm-label" style="margin-bottom:6px;">Leitgedanke</div>
-                <p class="app-title" style="font-size:16px;line-height:1.5;">${escapeHtml(st.focus)}</p>
-              </div>
-            ` : ""}
+            <div class="verse-box">
+              <div class="mm-label" style="margin-bottom:6px;">Schlüsselvers${kvRefClean ? ` · Psalm 119,${escapeHtml(kvRefClean)}` : ""}</div>
+              ${st.keyVerse
+                ? `<p class="serif" style="font-size:16px;font-style:italic;line-height:1.55;white-space:pre-line;">„${escapeHtml(st.keyVerse)}“</p>`
+                : `<p style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch kein Schlüsselvers eingetragen – über „Bearbeiten“ ergänzen.</p>`}
+            </div>
           </section>
 
           <article class="mm-node mm-themes">
@@ -1393,38 +1412,12 @@
             ${stanzaProps.length ? `
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
                 ${stanzaProps.map(item => `
-                  <span class="pill-muted" style="color:var(--text);">
+                  <span class="trait-ref-btn" style="cursor:default;">
                     ${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse.replace(/^V\.\s*/i, ""))}` : ""}
                   </span>
                 `).join("")}
               </div>
             ` : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften in V. ${escapeHtml(st.verses)}.</span>`}
-          </article>
-
-          <article class="mm-node mm-crossrefs">
-            <div class="mm-label">Gottes Wesen &amp; Der Gerechte</div>
-            ${(godAttrs.length || righteousAttrs.length) ? `
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                ${godAttrs.length ? `
-                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    ${godAttrs.map(item => `
-                      <button type="button" class="trait-ref-btn" data-stanza-god="${escapeHtml(item.trait)}">
-                        ${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}
-                      </button>
-                    `).join("")}
-                  </div>
-                ` : ""}
-                ${righteousAttrs.length ? `
-                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    ${righteousAttrs.map(item => `
-                      <button type="button" class="trait-ref-btn" data-stanza-righteous="${escapeHtml(item.trait)}">
-                        ${escapeHtml(item.trait)}${item.verse ? ` · V. ${escapeHtml(item.verse)}` : ""}
-                      </button>
-                    `).join("")}
-                  </div>
-                ` : ""}
-              </div>
-            ` : `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">Noch keine Eigenschaften hinterlegt.</span>`}
           </article>
         </div>
 
@@ -1439,26 +1432,112 @@
         </div>
       `;
 
-      if (prevSt) document.getElementById("prevStanzaBtn").onclick = () => openStanzaDetailModal(prevSt.day);
-      if (nextSt) document.getElementById("nextStanzaBtn").onclick = () => openStanzaDetailModal(nextSt.day);
+      window.__detailPrev = prevSt ? () => openStanzaDetailModal(prevSt.day) : null;
+      window.__detailNext = nextSt ? () => openStanzaDetailModal(nextSt.day) : null;
+      if (prevSt) document.getElementById("prevStanzaBtn").onclick = window.__detailPrev;
+      if (nextSt) document.getElementById("nextStanzaBtn").onclick = window.__detailNext;
       document.getElementById("editCurrentStanzaBtn").onclick = () => {
         closeModal("detailModal");
         p119SubTab = "matrix";
         p119EditingStanzaDay = st.day;
         renderPsalm119View();
       };
-      sheet.querySelectorAll("[data-stanza-god]").forEach(btn => btn.addEventListener("click", () => {
-        closeModal("detailModal");
-        highlightedGodTrait = btn.dataset.stanzaGod;
-        switchView("god");
-      }));
-      sheet.querySelectorAll("[data-stanza-righteous]").forEach(btn => btn.addEventListener("click", () => {
-        closeModal("detailModal");
-        highlightedRighteousTrait = btn.dataset.stanzaRighteous;
-        switchView("righteous");
-      }));
 
       document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openP119WordsModal() {
+      const sheet = document.getElementById("editSheet");
+      const editingWordObj = p119Words.find(w => w.key === p119EditingWordKey) || null;
+      sheet.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <h2 class="serif" style="font-size:24px;">Bezeichnungen für Gottes Wort</h2>
+            <p style="font-size:12.5px;color:var(--text-muted);">Begriffe, Umschrift, Hebräisch und Bedeutung frei bearbeiten oder ergänzen.</p>
+          </div>
+          <button type="button" class="close-btn" id="closeWordsModalBtn">✕</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="p119ModalLabel">Deutsches Wort</label>
+            <input id="p119ModalLabel" class="form-input" type="text" placeholder="z. B. Weisung" value="${editingWordObj ? escapeHtml(editingWordObj.label) : ""}" />
+          </div>
+          <div class="form-field">
+            <label for="p119ModalHeb">Umschrift</label>
+            <input id="p119ModalHeb" class="form-input" type="text" placeholder="z. B. Torah" value="${editingWordObj ? escapeHtml(editingWordObj.heb) : ""}" />
+          </div>
+          <div class="form-field full">
+            <label for="p119ModalScript">Hebräische Schrift</label>
+            <input id="p119ModalScript" class="form-input" dir="rtl" lang="he" type="text" placeholder="z. B. תּוֹרָה" value="${editingWordObj ? escapeHtml(editingWordObj.hebrewScript) : ""}" />
+          </div>
+          <div class="form-field full">
+            <label for="p119ModalMeaning">Bedeutung / Beschreibung</label>
+            <textarea id="p119ModalMeaning" class="form-textarea" rows="3" placeholder="Ausführliche Bedeutung…">${editingWordObj ? escapeHtml(editingWordObj.meaning) : ""}</textarea>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+          ${editingWordObj ? `<button type="button" class="btn-secondary" id="p119ModalCancelEditBtn">Auswahl aufheben</button>` : ""}
+          <button type="button" class="btn-primary" id="p119ModalSaveBtn">${editingWordObj ? "Aktualisieren" : "+ Hinzufügen"}</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+          ${p119Words.map(w => `
+            <div class="p119-word-row">
+              <strong>${escapeHtml(w.label)}</strong>
+              <span style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(w.heb || "–")}</span>
+              <span class="p119-word-rtl" lang="he" dir="rtl">${escapeHtml(w.hebrewScript || "")}</span>
+              <span style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(w.meaning || "")}</span>
+              <button type="button" class="btn-secondary" style="padding:5px 11px;font-size:12px;" data-modal-edit-word="${escapeHtml(w.key)}">Bearbeiten</button>
+              <button type="button" class="dyn-remove-btn" title="Wort löschen" data-modal-del-word="${escapeHtml(w.key)}">×</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("closeWordsModalBtn").onclick = () => {
+        p119EditingWordKey = "";
+        closeModal("editModal");
+      };
+      const cancelBtn = document.getElementById("p119ModalCancelEditBtn");
+      if (cancelBtn) cancelBtn.onclick = () => { p119EditingWordKey = ""; openP119WordsModal(); };
+      document.getElementById("p119ModalSaveBtn").onclick = () => {
+        const label = document.getElementById("p119ModalLabel").value.trim();
+        const heb = document.getElementById("p119ModalHeb").value.trim();
+        const hebrewScript = document.getElementById("p119ModalScript").value.trim();
+        const meaning = document.getElementById("p119ModalMeaning").value.trim();
+        if (!label) return;
+        if (editingWordObj) {
+          editingWordObj.label = label; editingWordObj.heb = heb; editingWordObj.hebrewScript = hebrewScript; editingWordObj.meaning = meaning;
+          p119EditingWordKey = "";
+          showToast("Bezeichnung aktualisiert");
+        } else {
+          const key = `${label.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_${Date.now().toString(36)}`;
+          p119Words.push({ key, label, heb, hebrewScript, meaning });
+          P119_STANZAS.forEach(st => { st.words[key] = 0; });
+          showToast("Bezeichnung hinzugefügt");
+        }
+        saveP119Words();
+        renderPsalm119View();
+        openP119WordsModal();
+      };
+      sheet.querySelectorAll("[data-modal-edit-word]").forEach(btn => btn.onclick = () => {
+        p119EditingWordKey = btn.dataset.modalEditWord;
+        openP119WordsModal();
+      });
+      sheet.querySelectorAll("[data-modal-del-word]").forEach(btn => btn.onclick = () => {
+        const key = btn.dataset.modalDelWord;
+        p119Words = p119Words.filter(w => w.key !== key);
+        if (p119SelectedWord === key) p119SelectedWord = "";
+        if (p119EditingWordKey === key) p119EditingWordKey = "";
+        saveP119Words();
+        renderPsalm119View();
+        openP119WordsModal();
+        showToast("Bezeichnung entfernt");
+      });
+
+      document.getElementById("editModal").classList.add("open");
     }
 
     function renderPsalm119View() {
@@ -1507,7 +1586,15 @@
         <div class="p119-workspace">
           <aside class="card p119-sidebar" aria-label="Bezeichnungen für Gottes Wort">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-              <div class="mm-label" style="margin:0;">Wort Gottes</div>
+              <div style="display:inline-flex;align-items:center;gap:8px;">
+                <div class="mm-label" style="margin:0;">Wort Gottes</div>
+                <button type="button" class="icon-pencil-btn" id="p119EditWordsBtn" title="Bezeichnungen bearbeiten" aria-label="Bezeichnungen bearbeiten">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                  </svg>
+                </button>
+              </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 ${p119SelectedWord ? `<button type="button" class="btn-secondary" id="p119ClearWordBtn" style="padding:4px 9px;font-size:11px;">Alle</button>` : ""}
                 ${psalm119 ? `<button type="button" class="btn-secondary" id="p119OpenMindmapBtn" style="padding:4px 9px;font-size:11px;">Mind-Map</button>` : ""}
@@ -1539,7 +1626,7 @@
 
           <div class="p119-main">
             <div class="p119-subtabs" role="tablist">
-              <button type="button" class="p119-subtab-btn ${p119SubTab === "matrix" ? "active" : ""}" data-p119-tab="matrix">22-Strophen-Matrix</button>
+              <button type="button" class="p119-subtab-btn ${p119SubTab === "matrix" ? "active" : ""}" data-p119-tab="matrix">Strophenübersicht</button>
               <button type="button" class="p119-subtab-btn ${p119SubTab === "properties" ? "active" : ""}" data-p119-tab="properties">Eigenschaften von Gottes Wort</button>
             </div>
 
@@ -1552,8 +1639,15 @@
                 <button type="button" class="close-btn" id="p119CloseStanzaEditBtn">✕</button>
               </div>
               <div class="form-grid">
-                <div class="form-field"><label for="p119StanzaFocus">Überschrift</label><input id="p119StanzaFocus" class="form-input" type="text" value="${escapeHtml(editingStanzaObj.focus)}" /></div>
-                <div class="form-field"><label for="p119StanzaCurve">Leitgedanke</label><input id="p119StanzaCurve" class="form-input" type="text" value="${escapeHtml(editingStanzaObj.curve || "")}" placeholder="z. B. Lob, Flehen, Verfolgt…" /></div>
+                <div class="form-field full"><label for="p119StanzaFocus">Überschrift</label><input id="p119StanzaFocus" class="form-input" type="text" value="${escapeHtml(editingStanzaObj.focus)}" /></div>
+                <div class="form-field full">
+                  <label for="p119StanzaKeyVerseRef">Schlüsselvers (Versnummer)</label>
+                  <div class="input-affix">
+                    <span class="input-affix-text prefix">Psalm 119,</span>
+                    <input id="p119StanzaKeyVerseRef" class="form-input" type="text" placeholder="z. B. 105" value="${escapeHtml((editingStanzaObj.keyVerseRef || "").replace(/^Psalm\s*119\s*,?\s*/i, ""))}" />
+                  </div>
+                </div>
+                <div class="form-field full"><label for="p119StanzaKeyVerse">Schlüsselvers Text</label><textarea id="p119StanzaKeyVerse" class="form-textarea" style="min-height:64px;" placeholder="Verszeilen eingeben…">${escapeHtml(editingStanzaObj.keyVerse || "")}</textarea></div>
                 <div class="form-field full"><label for="p119StanzaNote">Zusammenfassung</label><textarea id="p119StanzaNote" class="form-textarea" style="min-height:68px;">${escapeHtml(editingStanzaObj.note)}</textarea></div>
               </div>
               <div style="margin-top:12px;">
@@ -1588,7 +1682,6 @@
                         <div style="font-size:12px;color:var(--text-muted);">Verse ${escapeHtml(st.verses)}</div>
                       </div>
                     </div>
-                    <span class="pill-muted">${escapeHtml(st.curve || "Lob")}</span>
                   </div>
                   <div style="font-size:14px;font-weight:600;color:var(--text);">${escapeHtml(st.focus)}</div>
                   <p style="font-size:13px;color:var(--text-muted);line-height:1.5;">${escapeHtml(st.note)}</p>
@@ -1674,9 +1767,9 @@
               </div>
               <button type="button" class="btn-primary" id="p119AddPropBtn">+ Hinzufügen</button>
             </div>
-            <div class="p119-word-props-grid">
+            <div class="trait-grid" style="margin-top:14px;">
               ${filteredWordProps.length ? filteredWordProps.map(item => `
-                <article class="p119-prop-card">
+                <article class="trait-card">
                   <div class="trait-card-head">
                     <h3 class="trait-card-title app-title">${escapeHtml(item.trait)}</h3>
                     <button type="button" class="dyn-remove-btn" title="Entfernen" data-p119-del-prop="${escapeHtml(item.id)}">×</button>
@@ -1697,6 +1790,8 @@
 
       const mmBtn = document.getElementById("p119OpenMindmapBtn");
       if (mmBtn) mmBtn.onclick = () => openDetailModal(119);
+      const editWordsBtn = document.getElementById("p119EditWordsBtn");
+      if (editWordsBtn) editWordsBtn.onclick = () => { p119EditingWordKey = ""; openP119WordsModal(); };
       container.querySelectorAll("[data-p119-tab]").forEach(btn => btn.addEventListener("click", () => {
         p119SubTab = btn.dataset.p119Tab;
         if (p119SubTab !== "properties" && p119WordSearch.startsWith("__range:")) p119WordSearch = "";
@@ -1741,7 +1836,8 @@
       const saveStanzaBtn = document.getElementById("p119SaveStanzaBtn");
       if (saveStanzaBtn && editingStanzaObj) saveStanzaBtn.onclick = () => {
         editingStanzaObj.focus = document.getElementById("p119StanzaFocus").value.trim() || editingStanzaObj.focus;
-        editingStanzaObj.curve = document.getElementById("p119StanzaCurve").value.trim();
+        editingStanzaObj.keyVerseRef = document.getElementById("p119StanzaKeyVerseRef").value.trim();
+        editingStanzaObj.keyVerse = document.getElementById("p119StanzaKeyVerse").value.trim();
         editingStanzaObj.note = document.getElementById("p119StanzaNote").value.trim();
         const nextWords = { ...(editingStanzaObj.words || {}) };
         container.querySelectorAll("[data-p119-count-key]").forEach(inp => {
@@ -1984,8 +2080,10 @@
         <div class="mindmap-nav"><button type="button" class="btn-secondary nav-arrow-btn" id="prevPsalmBtn" ${prevPsalm ? "" : "disabled"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="btn-primary" id="editCurrentPsalmBtn">Bearbeiten</button><button type="button" class="btn-secondary nav-arrow-btn" id="nextPsalmBtn" ${nextPsalm ? "" : "disabled"}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>`;
       const jump119Btn = document.getElementById("mmJumpPsalm119Btn");
       if (jump119Btn) jump119Btn.onclick = () => { closeModal("detailModal"); switchView("psalm119"); };
-      if (prevPsalm) document.getElementById("prevPsalmBtn").onclick = () => openDetailModal(prevPsalm.number);
-      if (nextPsalm) document.getElementById("nextPsalmBtn").onclick = () => openDetailModal(nextPsalm.number);
+      window.__detailPrev = prevPsalm ? () => openDetailModal(prevPsalm.number) : null;
+      window.__detailNext = nextPsalm ? () => openDetailModal(nextPsalm.number) : null;
+      if (prevPsalm) document.getElementById("prevPsalmBtn").onclick = window.__detailPrev;
+      if (nextPsalm) document.getElementById("nextPsalmBtn").onclick = window.__detailNext;
       document.getElementById("editCurrentPsalmBtn").onclick = () => { closeModal("detailModal"); openEditModal(p.number); };
       sheet.querySelectorAll("[data-jump-psalm]").forEach(btn => btn.addEventListener("click", () => openDetailModal(Number(btn.dataset.jumpPsalm))));
       sheet.querySelectorAll("[data-filter-tag]").forEach(btn => btn.addEventListener("click", () => { closeModal("detailModal"); openDiscoverWithFilter({ tag: btn.dataset.filterTag }); }));
@@ -2103,7 +2201,7 @@
       document.getElementById("editModal").classList.add("open");
     }
 
-    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove("open"); if (id === "detailModal") setHashSilently(currentView === "home" ? "" : `view/${currentView}`); }
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove("open"); if (id === "detailModal") { window.__detailPrev = null; window.__detailNext = null; setHashSilently(currentView === "home" ? "" : `view/${currentView}`); } }
     function buildPsalm119StudyPayload() {
       const stanzas = {};
       P119_STANZAS.forEach(st => {
@@ -2164,9 +2262,56 @@
         };
         reader.readAsText(file); e.target.value = ""; menuDropdown.classList.remove("open");
       });
-      document.getElementById("detailModal").addEventListener("click", e => { if (e.target.id === "detailModal") closeModal("detailModal"); });
+      const detailModalEl = document.getElementById("detailModal");
+      document.getElementById("closeDetailModalBtn").addEventListener("click", () => closeModal("detailModal"));
+      detailModalEl.addEventListener("click", e => { if (e.target.id === "detailModal") closeModal("detailModal"); });
+
+      let touchStartX = 0, touchStartY = 0;
+      detailModalEl.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      detailModalEl.addEventListener("touchend", e => {
+        if (!detailModalEl.classList.contains("open") || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx > 0 && typeof window.__detailPrev === "function") window.__detailPrev();
+          else if (dx < 0 && typeof window.__detailNext === "function") window.__detailNext();
+        }
+      }, { passive: true });
+
+      const learnEl = document.getElementById("view-learn");
+      let learnTouchX = 0, learnTouchY = 0;
+      learnEl.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        learnTouchX = e.touches[0].clientX;
+        learnTouchY = e.touches[0].clientY;
+      }, { passive: true });
+      learnEl.addEventListener("touchend", e => {
+        if (currentView !== "learn" || detailModalEl.classList.contains("open") || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - learnTouchX;
+        const dy = e.changedTouches[0].clientY - learnTouchY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx > 0 && learnIndex > 0) { learnIndex--; learnFlipped = false; renderLearnView(); }
+          else if (dx < 0 && learnIndex < learnQueue.length - 1) { learnIndex++; learnFlipped = false; renderLearnView(); }
+        }
+      }, { passive: true });
+
       document.getElementById("editModal").addEventListener("click", e => { if (e.target.id === "editModal") { if (typeof window.__autoSaveEdit === "function" && window.__autoSaveEdit()) showToast("Änderungen gespeichert"); else closeModal("editModal"); } });
-      document.addEventListener("keydown", e => { if (e.key === "Escape") { menuDropdown.classList.remove("open"); const editModal = document.getElementById("editModal"); if (editModal.classList.contains("open")) { if (typeof window.__autoSaveEdit === "function" && window.__autoSaveEdit()) showToast("Änderungen gespeichert"); else closeModal("editModal"); return; } closeModal("detailModal"); } });
+      document.addEventListener("keydown", e => {
+        const editModal = document.getElementById("editModal");
+        if (e.key === "Escape") { menuDropdown.classList.remove("open"); if (editModal.classList.contains("open")) { if (typeof window.__autoSaveEdit === "function" && window.__autoSaveEdit()) showToast("Änderungen gespeichert"); else closeModal("editModal"); return; } closeModal("detailModal"); return; }
+        if (editModal.classList.contains("open") || ["INPUT", "TEXTAREA", "SELECT"].includes((e.target && e.target.tagName) || "")) return;
+        if (e.key === "ArrowLeft") {
+          if (detailModalEl.classList.contains("open") && typeof window.__detailPrev === "function") window.__detailPrev();
+          else if (currentView === "learn" && learnIndex > 0) { learnIndex--; learnFlipped = false; renderLearnView(); }
+        } else if (e.key === "ArrowRight") {
+          if (detailModalEl.classList.contains("open") && typeof window.__detailNext === "function") window.__detailNext();
+          else if (currentView === "learn" && learnIndex < learnQueue.length - 1) { learnIndex++; learnFlipped = false; renderLearnView(); }
+        }
+      });
     });
   </script>
 </body>
