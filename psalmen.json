@@ -130,39 +130,33 @@
     "prophecyRefs": [
       {
         "verse": "1-3",
-        "nt": "",
         "note": "Ende der Drangsal, großes antigöttliches Bündnis",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "4-6",
-        "nt": "",
         "note": "Gott wird darüber nur lachen können",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "7",
-        "nt": "",
         "note": "Jesus gibt Zeugnis von seiner Sohnschaft",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "8",
-        "nt": "",
         "note": "Jesus wird herrschen",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "9",
-        "nt": "",
         "note": "Jesus wird richten",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "10-12",
-        "nt": "",
         "note": "Appell des Heiligen Geistes",
-        "ntText": ""
+        "entries": []
       }
     ]
   },
@@ -735,9 +729,13 @@
     "prophecyRefs": [
       {
         "verse": "3",
-        "nt": "Mt 21,15-16",
         "note": "Lob aus dem Mund der Säuglinge und Kinder",
-        "ntText": "15 Als aber die obersten Priester und die Schriftgelehrten die Wunder sahen, die er tat, und die Kinder, die im Tempel riefen und sprachen: Hosianna dem Sohn Davids!, da wurden sie entrüstet\n16 und sprachen zu ihm: Hörst du, was diese sagen? Jesus aber sprach zu ihnen: Ja! Habt ihr noch nie gelesen: »Aus dem Mund der Unmündigen und Säuglinge hast du ein Lob bereitet«?"
+        "entries": [
+          {
+            "nt": "Mt 21,15-16",
+            "ntText": "15 Als aber die obersten Priester und die Schriftgelehrten die Wunder sahen, die er tat, und die Kinder, die im Tempel riefen und sprachen: Hosianna dem Sohn Davids!, da wurden sie entrüstet\n16 und sprachen zu ihm: Hörst du, was diese sagen? Jesus aber sprach zu ihnen: Ja! Habt ihr noch nie gelesen: »Aus dem Mund der Unmündigen und Säuglinge hast du ein Lob bereitet«?"
+          }
+        ]
       }
     ]
   },
@@ -1637,8 +1635,8 @@
     ],
     "messianic": true,
     "stufenlied": false,
-    "keyVerseRef": "Psalm 40,6",
     "keyVerse": "HERR, mein Gott, [wie] zahlreich sind die Wunder, die du getan hast, \nund deine Pläne, die du für uns gemacht hast; \ndir ist nichts gleich!",
+    "keyVerseRef": "Psalm 40,6",
     "situation": "Der Psalm ist keiner bestimmten Situation in Davids Leben zugeteilt. Er befindet sich in einer schweren Lage durch Anfeindungen von außen, aber auch durch innere Kämpfe",
     "summary": "In diesem Klagepsalm schreibt David über seinen geretteten Zustand, der aber immer noch durch äußere und innere Schwierigkeiten gekennzeichnet ist. Dieser Psalm lässt auch prophetische Deutungen auf Jesus Christus zu und wird in diesem Sinne im Hebräerbrief zitiert",
     "crossRefs": [
@@ -1761,75 +1759,93 @@
     "prophecyRefs": [
       {
         "verse": "1-2",
-        "nt": "",
         "note": "Jesus Christus wartet beharrlich auf die Erhörung seiner Gebete. Er bittet um die Errettung vom Tod",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "3",
-        "nt": "",
         "note": "Jesus vergleicht den Übergang vom Tod zum Leben mit dem Herausziehen aus der Grube und dem Schlamm des Verderbens",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "5",
-        "nt": "Joh 14,6",
         "note": "Der auferstandene Jesus spricht Gottes Wahrheiten aus",
-        "ntText": "Jesus spricht zu ihm: Ich bin der Weg und die Wahrheit und das Leben; niemand kommt zum Vater als nur durch mich!"
+        "entries": [
+          {
+            "nt": "Joh 14,6",
+            "ntText": "Jesus spricht zu ihm: Ich bin der Weg und die Wahrheit und das Leben; niemand kommt zum Vater als nur durch mich!"
+          }
+        ]
       },
       {
         "verse": "6",
-        "nt": "",
         "note": "Jesus denkt an die Wunder Gottes",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "7",
-        "nt": "Hebr 10,5",
         "note": "Diese Worte werden vom Sohn Gottes gesprochen, als er in die Welt kam. Die Opfer des Volkes Israels reichten nicht aus um ihnen die Sünden völlig zu vergeben. Es musste ein vollkommenes Opfer her",
-        "ntText": "Darum spricht er bei seinem Eintritt in die Welt: »Opfer und Gaben hast du nicht gewollt; einen Leib aber hast du mir bereitet."
+        "entries": [
+          {
+            "nt": "Hebr 10,5",
+            "ntText": "Darum spricht er bei seinem Eintritt in die Welt: »Opfer und Gaben hast du nicht gewollt; einen Leib aber hast du mir bereitet."
+          }
+        ]
       },
       {
         "verse": "8-9",
-        "nt": "Hebr 10,7",
         "note": "Jesus sagt von sich selbst, dass in der Buchrolle von Ihm geschrieben wurde. Er möchte diesen Plan erfüllen und Gottes Heilsplan ausführen. Dieser Wille war tief in sein Herz geschrieben",
-        "ntText": "Da sprach ich: Siehe, ich komme – in der Buchrolle steht von mir geschrieben –, um deinen Willen, o Gott, zu tun!«"
+        "entries": [
+          {
+            "nt": "Hebr 10,7",
+            "ntText": "Da sprach ich: Siehe, ich komme – in der Buchrolle steht von mir geschrieben –, um deinen Willen, o Gott, zu tun!«"
+          }
+        ]
       },
       {
         "verse": "10-11",
-        "nt": "",
         "note": "Diese Verse beschreiben Jesu Dienst auf der Erde. Er verkündet Gottes Wesen dem Volk Israel und schweigt nicht über die Gnade und die Wahrheit, die in Gott ist",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "12",
-        "nt": "",
         "note": "Ab Vers 12 wird das Leiden Jesu am Kreuz beleuchtet",
-        "ntText": ""
+        "entries": []
       },
       {
         "verse": "13",
-        "nt": "2. Kor 5,21",
         "note": "Jesus hat die ganze Schuld der Menschheit auf sich und leidet sehr darunter",
-        "ntText": "Denn er hat den, der von keiner Sünde wusste, für uns zur Sünde gemacht, damit wir in ihm [zur] Gerechtigkeit Gottes würden."
+        "entries": [
+          {
+            "nt": "2. Kor 5,21",
+            "ntText": "Denn er hat den, der von keiner Sünde wusste, für uns zur Sünde gemacht, damit wir in ihm [zur] Gerechtigkeit Gottes würden."
+          }
+        ]
       },
       {
         "verse": "14",
-        "nt": "Mt 27,46",
         "note": "Jesus bittet in seiner Einsamkeit Gott um schnelle Errettung",
-        "ntText": "Und um die neunte Stunde rief Jesus mit lauter Stimme: Eli, Eli, lama sabachthani, das heißt: »Mein Gott, mein Gott, warum hast du mich verlassen?«"
+        "entries": [
+          {
+            "nt": "Mt 27,46",
+            "ntText": "Und um die neunte Stunde rief Jesus mit lauter Stimme: Eli, Eli, lama sabachthani, das heißt: »Mein Gott, mein Gott, warum hast du mich verlassen?«"
+          }
+        ]
       },
       {
         "verse": "17",
-        "nt": "Mt 5,12a",
         "note": "Jesus bittet darum, dass seine Freunde sich ewig freuen dürfen",
-        "ntText": "Freut euch und jubelt, denn euer Lohn ist groß im Himmel"
+        "entries": [
+          {
+            "nt": "Mt 5,12a",
+            "ntText": "Freut euch und jubelt, denn euer Lohn ist groß im Himmel"
+          }
+        ]
       },
       {
         "verse": "18",
-        "nt": "",
         "note": "Trotz Todesqualen ist Jesus sich sicher, dass er sich auf den Heilsplan seines Vaters verlassen kann",
-        "ntText": ""
+        "entries": []
       }
     ]
   },
@@ -1858,8 +1874,8 @@
     ],
     "messianic": true,
     "stufenlied": false,
-    "keyVerseRef": "Psalm 41,13",
     "keyVerse": "Mich aber hast du in meiner Lauterkeit erhalten und läßt mich vor deinem Angesicht stehen auf ewig.",
+    "keyVerseRef": "Psalm 41,13",
     "situation": "David schaut in diesem Psalm betend auf überwundene Schwierigkeiten zurück. Außerdem ist er krank und klagt er über den Verrat seiner engen Freunde, was auf den Verrat Ahitophels (2. Sam 16) hinweisen könnte. David hat wieder Zugang zum Heiligtum",
     "summary": "David ist krank und seine Feinde wünschen ihm den Tod. Er wird von engen Freunden verraten und seine innerer Zustand macht ihm auch zu schaffen. Trotzdem findet er Trost in den Verheißungen Gottes",
     "crossRefs": [
@@ -1910,9 +1926,13 @@
     "prophecyRefs": [
       {
         "verse": "10",
-        "nt": "Joh 13,18",
         "note": "Jesus über Judas",
-        "ntText": "Ich rede nicht von euch allen; ich weiß, welche ich erwählt habe. Doch muss die Schrift erfüllt werden: »Der mit mir das Brot isst, hat seine Ferse gegen mich erhoben«."
+        "entries": [
+          {
+            "nt": "Joh 13,18",
+            "ntText": "Ich rede nicht von euch allen; ich weiß, welche ich erwählt habe. Doch muss die Schrift erfüllt werden: »Der mit mir das Brot isst, hat seine Ferse gegen mich erhoben«."
+          }
+        ]
       }
     ]
   },
@@ -1942,8 +1962,8 @@
     ],
     "messianic": true,
     "stufenlied": false,
-    "keyVerseRef": "Psalm 42,6",
     "keyVerse": "Was betrübst du dich, meine Seele, und bist so unruhig in mir? Harre auf Gott, denn ich werde ihm noch danken für die Hilfe, die von seinem Angesicht kommt!",
+    "keyVerseRef": "Psalm 42,6",
     "situation": "Der Beter dieses Psalms befindet sich weit entfernt vom Heiligtum (V.7) und erfährt Spott von gottlosen Feinden",
     "summary": "Trotz Hohn und Spott der Bedränger, die die Existenz des einzig wahren Gottes anzweifeln, ist Er der Gott des Lebens und der, dem seine Kinder später danken werden, weil Er die Rettung ist",
     "crossRefs": [
@@ -1999,29 +2019,93 @@
     "prophecyRefs": [
       {
         "verse": "4.11",
-        "nt": "Mt 27,43",
         "note": "Der gleiche Vorwurf",
-        "ntText": "Er hat auf Gott vertraut; der befreie ihn jetzt, wenn er Lust an ihm hat; denn er hat ja gesagt: Ich bin Gottes Sohn!"
+        "entries": [
+          {
+            "nt": "Mt 27,43",
+            "ntText": "Er hat auf Gott vertraut; der befreie ihn jetzt, wenn er Lust an ihm hat; denn er hat ja gesagt: Ich bin Gottes Sohn!"
+          }
+        ]
       }
     ]
   },
   {
     "number": 43,
-    "title": "",
+    "title": "Völlige Abhängigkeit",
     "book": 2,
-    "author": "",
+    "author": "Unbekannt",
     "year": "1023 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Klage",
+    "tags": [
+      "Unrecht",
+      "Widerstand",
+      "Trauer",
+      "Zuflucht",
+      "Schutz",
+      "Wahrheit",
+      "Licht",
+      "Leitung",
+      "Rettung",
+      "Altar",
+      "Freude",
+      "Hoffnung"
+    ],
     "messianic": false,
     "stufenlied": false,
-    "keyVerse": "",
-    "keyVerseRef": "",
-    "situation": "",
-    "summary": "",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
+    "keyVerseRef": "Psalm 43,3-4",
+    "keyVerse": "3 Sende dein Licht und deine Wahrheit, \ndass sie mich leiten, \nmich bringen zu deinem heiligen Berg \nund zu deinen Wohnungen, \n4 dass ich komme zum Altar Gottes, \nzu dem Gott, der meine Freude und Wonne ist, \nund dich preise auf der Laute, \no Gott, mein Gott!",
+    "situation": "Da starke Parallelen zu Psalm 42 auffallen, lässt sich vermuten, dass auch dieser Psalm von den Söhnen Korahs gedichtet wurde. Der Beter wird von Feinden bedrängt und befindet sich auf der Flucht. Er hat große Sehnsucht nach Gottes Gegenwart. Eventuell ist der Psalm auf die Flucht Davids vor Absalom bezogen",
+    "summary": "Von Feinden bedrängt und scheinbar von Gott verlassen ruft der Beter zu seinem einzigen Schutz und bittet Gott um seine Wahrheit und Leitung",
+    "crossRefs": [
+      7,
+      9,
+      10,
+      23,
+      26,
+      35,
+      42,
+      44,
+      55,
+      63,
+      74,
+      84
+    ],
+    "godAttributes": [
+      {
+        "trait": "Er schützt die Gerechten",
+        "verse": "2"
+      },
+      {
+        "trait": "Licht",
+        "verse": "3"
+      },
+      {
+        "trait": "Wahrheit",
+        "verse": "3"
+      },
+      {
+        "trait": "Freudenbringer",
+        "verse": "4"
+      },
+      {
+        "trait": "Retter",
+        "verse": "5"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Gott ist sein Schutz",
+        "verse": "2"
+      },
+      {
+        "trait": "Gott ist seine Freude und Wonne",
+        "verse": "4"
+      },
+      {
+        "trait": "Er wird Gott in Zukunft für die Rettung danken",
+        "verse": "5"
+      }
+    ],
     "prophecyNote": "",
     "prophecyRefs": []
   },
@@ -3543,7 +3627,397 @@
     "godAttributes": [],
     "righteousAttributes": [],
     "prophecyNote": "",
-    "prophecyRefs": []
+    "prophecyRefs": [],
+    "psalm119Study": {
+      "words": [
+        {
+          "key": "gesetz",
+          "label": "Gesetz",
+          "heb": "Torah",
+          "hebrewScript": "תּוֹרָה",
+          "meaning": "Weisung, Ausrichtung und Lebenslehre, die den Weg eröffnet."
+        },
+        {
+          "key": "wort",
+          "label": "Wort",
+          "heb": "Dabar",
+          "hebrewScript": "דָּבָר",
+          "meaning": "Verlässliches Reden und Wirken Gottes, das trägt und lebendig macht."
+        },
+        {
+          "key": "gebote",
+          "label": "Gebote",
+          "heb": "Mizwot",
+          "hebrewScript": "מִצְוֹת",
+          "meaning": "Konkrete Anordnungen Gottes, die Treue im Alltag prüfen."
+        },
+        {
+          "key": "zeugnisse",
+          "label": "Zeugnisse",
+          "heb": "Edut",
+          "hebrewScript": "עֵדוּת",
+          "meaning": "Bundeszeugnisse, an denen Gottes Treue ablesbar bleibt."
+        },
+        {
+          "key": "ordnungen",
+          "label": "Ordnungen",
+          "heb": "Chuqim",
+          "hebrewScript": "חֻקִּים",
+          "meaning": "Eingravierte Satzungen mit bleibender Gültigkeit."
+        },
+        {
+          "key": "rechte",
+          "label": "Rechte",
+          "heb": "Mishpatim",
+          "hebrewScript": "מִשְׁפָּטִים",
+          "meaning": "Gerechte Urteile und Maßstäbe für Gemeinschaft und Gericht."
+        },
+        {
+          "key": "verheissung",
+          "label": "Verheißung",
+          "heb": "Imrah",
+          "hebrewScript": "אִמְרָה",
+          "meaning": "Zusage und Wort-Versprechen, auf das der Beter hofft."
+        }
+      ],
+      "wordProps": [
+        {
+          "id": "wp-1",
+          "trait": "Licht und Leuchte auf dem Weg",
+          "verse": "119,105"
+        },
+        {
+          "id": "wp-2",
+          "trait": "Ewig fest im Himmel gegründet",
+          "verse": "119,89"
+        },
+        {
+          "id": "wp-3",
+          "trait": "Öffnet die Augen und gibt Einsicht",
+          "verse": "119,130"
+        },
+        {
+          "id": "wp-4",
+          "trait": "Lauter und durchglüht (bewährt)",
+          "verse": "119,140"
+        },
+        {
+          "id": "wp-5",
+          "trait": "Wahrheit in seiner Gesamtheit",
+          "verse": "119,160"
+        }
+      ],
+      "stanzas": {
+        "1": {
+          "focus": "Glückseligkeit auf dem Weg des Gesetzes",
+          "note": "Ganzheitliche Aufrichtigkeit vor Gott; Bitte, nicht zuschanden zu werden.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 2,
+            "zeugnisse": 1,
+            "ordnungen": 2,
+            "rechte": 1,
+            "verheissung": 0
+          }
+        },
+        "2": {
+          "focus": "Reinigung des Lebensweges durch das Wort",
+          "note": "Das Wort im Herzen bewahren als Schutz vor Sünde und Freude im Alltag.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 2,
+            "gebote": 2,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 0,
+            "verheissung": 0
+          }
+        },
+        "3": {
+          "focus": "Offene Augen für die Wunder der Weisung",
+          "note": "Pilgerdasein auf Erden; die Zeugnisse sind Ratgeber in Not.",
+          "curve": "Flehen",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 1,
+            "zeugnisse": 2,
+            "ordnungen": 0,
+            "rechte": 1,
+            "verheissung": 0
+          }
+        },
+        "4": {
+          "focus": "Lebendigmachung im Staub der Demut",
+          "note": "Hingabe des Herzens, damit der Weg der Treue gewählt werden kann.",
+          "curve": "Verfolgt",
+          "words": {
+            "gesetz": 1,
+            "wort": 1,
+            "gebote": 1,
+            "zeugnisse": 0,
+            "ordnungen": 1,
+            "rechte": 0,
+            "verheissung": 0
+          }
+        },
+        "5": {
+          "focus": "Lehre mich, damit ich halte und verstehe",
+          "note": "Gebet um Ausrichtung der Sinne weg von Nichtigkeit und Habsucht.",
+          "curve": "Flehen",
+          "words": {
+            "gesetz": 2,
+            "wort": 0,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 1,
+            "verheissung": 1
+          }
+        },
+        "6": {
+          "focus": "Freimut vor Königen durch die Zusage",
+          "note": "Unerschütterliche Hoffnung auf Gottes Gnade und weite Freiheit.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 2,
+            "gebote": 2,
+            "zeugnisse": 0,
+            "ordnungen": 0,
+            "rechte": 0,
+            "verheissung": 0
+          }
+        },
+        "7": {
+          "focus": "Trost in der Verheißung mitten im Spott",
+          "note": "Rückblick auf Gottes Treue als Kraftquelle in der Nacht.",
+          "curve": "Flehen",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 1,
+            "zeugnisse": 0,
+            "ordnungen": 1,
+            "rechte": 0,
+            "verheissung": 1
+          }
+        },
+        "8": {
+          "focus": "Gott allein als Erbteil und Mitternachtslob",
+          "note": "Gemeinschaft mit denen, die Gott fürchten; Aufstehen zur Umkehr.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 1,
+            "gebote": 1,
+            "zeugnisse": 0,
+            "ordnungen": 0,
+            "rechte": 1,
+            "verheissung": 0
+          }
+        },
+        "9": {
+          "focus": "Güte Gottes auch in der Züchtigung",
+          "note": "Leiden als Schule der Erkenntnis; das Gesetz ist kostbarer als Gold.",
+          "curve": "Flehen",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 1,
+            "zeugnisse": 0,
+            "ordnungen": 0,
+            "rechte": 0,
+            "verheissung": 0
+          }
+        },
+        "10": {
+          "focus": "Geschöpfliche Bindung an den Schöpfer",
+          "note": "Bitte um Erbarmen für die Mitglaubenden und untadeliges Herz.",
+          "curve": "Flehen",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 1,
+            "verheissung": 1
+          }
+        },
+        "11": {
+          "focus": "Sehnsucht nach Rettung am Ende der Kraft",
+          "note": "Vertrauen auf Gottes Treue durch alle Generationen hindurch.",
+          "curve": "Verfolgt",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 0,
+            "verheissung": 1
+          }
+        },
+        "12": {
+          "focus": "Ewigkeit des Wortes im Himmel und auf Erden",
+          "note": "Alles dient dem Schöpfer; ohne das Gesetz wäre der Beter vergangen.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 2,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 0,
+            "verheissung": 0
+          }
+        },
+        "13": {
+          "focus": "Tiefe Liebe und Einsicht durch Meditation",
+          "note": "Mehr Verstand als Lehrer, Greise und Feinde durch das Wort.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 0,
+            "rechte": 0,
+            "verheissung": 1
+          }
+        },
+        "14": {
+          "focus": "Leuchte für den Fuß und Licht auf dem Weg",
+          "note": "Eid der Treue und Bereitschaft, das Leben in Gottes Hand zu legen.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 1,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 1,
+            "verheissung": 0
+          }
+        },
+        "15": {
+          "focus": "Schirm und Schild gegen Zweifel und Frevler",
+          "note": "Ehrfurcht vor Gottes Gericht und Halt in der Zuflucht.",
+          "curve": "Flehen",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 1,
+            "verheissung": 0
+          }
+        },
+        "16": {
+          "focus": "Bürgschaft Gottes für das Gute",
+          "note": "Tränen über Gesetzesbruch; das Wort ist kostbarer als Feingold.",
+          "curve": "Verfolgt",
+          "words": {
+            "gesetz": 1,
+            "wort": 0,
+            "gebote": 2,
+            "zeugnisse": 1,
+            "ordnungen": 0,
+            "rechte": 1,
+            "verheissung": 0
+          }
+        },
+        "17": {
+          "focus": "Wunderbare Zeugnisse, die Licht öffnen",
+          "note": "Ströme von Tränen, weil Menschen Gottes Gesetz nicht halten.",
+          "curve": "Verfolgt",
+          "words": {
+            "gesetz": 1,
+            "wort": 1,
+            "gebote": 0,
+            "zeugnisse": 2,
+            "ordnungen": 0,
+            "rechte": 1,
+            "verheissung": 1
+          }
+        },
+        "18": {
+          "focus": "Gerechtigkeit und Wahrheit der Gebote",
+          "note": "Eifer verzehrt den Beter; das Wort ist lauter und ewig gerecht.",
+          "curve": "Flehen",
+          "words": {
+            "gesetz": 2,
+            "wort": 1,
+            "gebote": 0,
+            "zeugnisse": 1,
+            "ordnungen": 0,
+            "rechte": 1,
+            "verheissung": 1
+          }
+        },
+        "19": {
+          "focus": "Frühes Rufen aus ganzem Herzen",
+          "note": "Nähe Gottes mitten in der Verfolgung; Zuverlässigkeit seiner Zeugnisse.",
+          "curve": "Flehen",
+          "words": {
+            "gesetz": 0,
+            "wort": 1,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 0,
+            "verheissung": 1
+          }
+        },
+        "20": {
+          "focus": "Rettung durch die Treue des Bundesgottes",
+          "note": "Die Summe des Wortes ist Wahrheit in Ewigkeit.",
+          "curve": "Verfolgt",
+          "words": {
+            "gesetz": 1,
+            "wort": 1,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 1,
+            "rechte": 1,
+            "verheissung": 1
+          }
+        },
+        "21": {
+          "focus": "Großer Friede für Liebende des Gesetzes",
+          "note": "Ehrfurcht vor dem Wort statt Angst vor Fürsten.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 2,
+            "gebote": 1,
+            "zeugnisse": 1,
+            "ordnungen": 0,
+            "rechte": 1,
+            "verheissung": 1
+          }
+        },
+        "22": {
+          "focus": "Ziel des Weges: Lobpreis und Heimholung",
+          "note": "Selbst im Verirren sucht der Hirt sein Schaf – das Lob bleibt.",
+          "curve": "Lob",
+          "words": {
+            "gesetz": 1,
+            "wort": 1,
+            "gebote": 2,
+            "zeugnisse": 1,
+            "ordnungen": 0,
+            "rechte": 1,
+            "verheissung": 1
+          }
+        }
+      }
+    }
   },
   {
     "number": 120,
