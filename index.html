@@ -1341,7 +1341,7 @@
           psalms = parsed.map(normalizePsalm);
           const p119Entry = parsed.find(item => item && typeof item === "object" && Number(item.number) === 119);
           if (p119Entry && p119Entry.psalm119Study) applyRemotePsalm119Meta(p119Entry.psalm119Study);
-          if (psalms.length && !getPsalm(featuredNumber)) featuredNumber = psalms[0].number;
+          if (psalms.length && !getPsalm(featuredNumber)) pickRandomPsalm();
           learnQueueSignature = ""; saveData(false);
           if (showFeedback) showToast("psalmen.json neu geladen");
           renderCurrentView(); return true;
@@ -1349,7 +1349,7 @@
         if (parsed && typeof parsed === "object" && Array.isArray(parsed.psalms)) {
           psalms = parsed.psalms.map(normalizePsalm);
           if (parsed.psalm119Study) applyRemotePsalm119Meta(parsed.psalm119Study);
-          if (psalms.length && !getPsalm(featuredNumber)) featuredNumber = psalms[0].number;
+          if (psalms.length && !getPsalm(featuredNumber)) pickRandomPsalm();
           learnQueueSignature = ""; saveData(false);
           if (showFeedback) showToast("psalmen.json neu geladen");
           renderCurrentView(); return true;
@@ -1363,10 +1363,11 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) { psalms = parsed.map(normalizePsalm); featuredNumber = psalms[0].number; return; }
+          if (Array.isArray(parsed) && parsed.length > 0) { psalms = parsed.map(normalizePsalm); pickRandomPsalm(); return; }
         }
       } catch (_) {}
       psalms = [...DEMO_PSALMS];
+      pickRandomPsalm();
     }
 
     function sortedPsalms() { return [...psalms].sort((a, b) => a.number - b.number); }
@@ -3335,7 +3336,7 @@
             } else {
               showToast("Ungültiges JSON-Format"); return;
             }
-            if (psalms.length && !getPsalm(featuredNumber)) featuredNumber = psalms[0].number;
+            if (psalms.length && !getPsalm(featuredNumber)) pickRandomPsalm();
             learnQueueSignature = ""; saveData(true); renderCurrentView(); showToast("Daten importiert");
           } catch (_) { showToast("JSON konnte nicht gelesen werden"); }
         };
