@@ -31,13 +31,14 @@
       --rail-hover-bg: #ffffff;
       --rail-hover-shadow: 0 2px 10px rgba(31, 48, 74, 0.1);
 
-      --m-klage-bg: #fdeaea; --m-klage-bd: #e53935; --m-klage-tx: #9e1b18;
-      --m-lob-bg: #e8f5e9; --m-lob-bd: #2e7d32; --m-lob-tx: #1b5e20;
-      --m-geschichtlich-bg: #e1f5fe; --m-geschichtlich-bd: #29b6f6; --m-geschichtlich-tx: #026391;
-      --m-weisheit-bg: #e3edf9; --m-weisheit-bd: #1e5aa8; --m-weisheit-tx: #143f78;
-      --m-busse-bg: #fff8e1; --m-busse-bd: #fbc02d; --m-busse-tx: #7a5800;
-      --m-fluch-bg: #f3e5f5; --m-fluch-bd: #8e24aa; --m-fluch-tx: #5c1370;
+      --m-klage-bg: #f6ebe9; --m-klage-bd: #c27873; --m-klage-tx: #824440;
+      --m-lob-bg: #eaf2ec; --m-lob-bd: #6b9a78; --m-lob-tx: #355e41;
+      --m-geschichtlich-bg: #e9f1f4; --m-geschichtlich-bd: #6c9bb0; --m-geschichtlich-tx: #365c6e;
+      --m-weisheit-bg: #ebeef6; --m-weisheit-bd: #6f84b3; --m-weisheit-tx: #3a4c78;
+      --m-busse-bg: #f6f0e2; --m-busse-bd: #c29b57; --m-busse-tx: #785923;
+      --m-fluch-bg: #f2ecf4; --m-fluch-bd: #9b7aa6; --m-fluch-tx: #5d4066;
       --m-empty-bg: rgba(255,255,255,0.65); --m-empty-bd: rgba(31,41,55,0.12); --m-empty-tx: #8c95a3;
+      --graph-bg: #f5f4f0;
     }
 
     :root[data-theme="dark"] {
@@ -60,13 +61,14 @@
       --rail-hover-bg: rgba(255, 255, 255, 0.14);
       --rail-hover-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 
-      --m-klage-bg: rgba(229,57,53,0.22); --m-klage-bd: #ef5350; --m-klage-tx: #ffcdd2;
-      --m-lob-bg: rgba(46,125,50,0.26); --m-lob-bd: #66bb6a; --m-lob-tx: #c8e6c9;
-      --m-geschichtlich-bg: rgba(41,182,246,0.2); --m-geschichtlich-bd: #29b6f6; --m-geschichtlich-tx: #b3e5fc;
-      --m-weisheit-bg: rgba(30,90,168,0.3); --m-weisheit-bd: #5c9ce6; --m-weisheit-tx: #d0e4fb;
-      --m-busse-bg: rgba(251,192,45,0.2); --m-busse-bd: #fbc02d; --m-busse-tx: #fff1b8;
-      --m-fluch-bg: rgba(142,36,170,0.26); --m-fluch-bd: #ba68c8; --m-fluch-tx: #e1bee7;
+      --m-klage-bg: rgba(196,120,115,0.16); --m-klage-bd: #c98681; --m-klage-tx: #e7c2bf;
+      --m-lob-bg: rgba(114,163,126,0.16); --m-lob-bd: #7fb08a; --m-lob-tx: #c5dfd0;
+      --m-geschichtlich-bg: rgba(112,162,184,0.16); --m-geschichtlich-bd: #7caac0; --m-geschichtlich-tx: #c3dce7;
+      --m-weisheit-bg: rgba(122,145,194,0.18); --m-weisheit-bd: #889ec9; --m-weisheit-tx: #cad5ec;
+      --m-busse-bg: rgba(199,161,92,0.16); --m-busse-bd: #caa666; --m-busse-tx: #ebdab8;
+      --m-fluch-bg: rgba(161,126,173,0.17); --m-fluch-bd: #ad8bb8; --m-fluch-tx: #decbe3;
       --m-empty-bg: rgba(255,255,255,0.04); --m-empty-bd: rgba(255,255,255,0.12); --m-empty-tx: #64748b;
+      --graph-bg: #1e2127;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -727,6 +729,197 @@
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); padding: 10px 20px; border-radius: 999px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--accent); font-size: 13px; box-shadow: var(--shadow-card); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 120; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* =====================================================================
+       15. OBSIDIAN GRAPH VIEW
+       ===================================================================== */
+    body.is-graph-view .main-stage {
+      max-width: none;
+      padding: 14px 14px 14px 82px;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .graph-stage {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 28px);
+      min-height: 440px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--graph-bg);
+      overflow: hidden;
+      user-select: none;
+    }
+    .graph-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .graph-canvas.is-dragging { cursor: grabbing; }
+    .graph-canvas.is-hovering { cursor: pointer; }
+    .graph-hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 68px;
+      z-index: 12;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .graph-hud-top > * { pointer-events: auto; }
+    .graph-search {
+      width: 210px;
+      max-width: 100%;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      box-shadow: var(--shadow-float);
+    }
+    .graph-search:focus { border-color: var(--accent); }
+    .graph-hud-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: var(--shadow-float);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .graph-panel-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .graph-panel-btn:hover, .graph-panel-btn.is-open {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .graph-popover {
+      position: absolute;
+      top: 56px;
+      left: 14px;
+      z-index: 15;
+      width: min(300px, calc(100% - 28px));
+      max-height: calc(100% - 110px);
+      overflow-y: auto;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .graph-popover.open { display: flex; }
+    .graph-pop-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .graph-pop-group:last-child { border-bottom: none; padding-bottom: 0; }
+    .graph-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .graph-check input { accent-color: var(--accent); }
+    .graph-range-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .graph-range-row input { width: 100%; accent-color: var(--accent); }
+    .graph-hud-bottom {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .graph-hud-bottom > * { pointer-events: auto; }
+    .graph-zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-float);
+    }
+    .graph-zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .graph-zoom-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .graph-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .graph-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .graph-legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
     @media (max-width: 960px) {
       .mindmap-grid,
       .stanza-mindmap-grid { grid-template-columns: 1fr; grid-template-areas: "center" "situation" "themes" "summary" "crossrefs" "god" "righteous"; gap: 14px; }
@@ -742,6 +935,11 @@
       .form-grid { grid-template-columns: 1fr; }
       .history-stage { height: calc(100vh - 195px); }
       .plan-map-card { height: calc(100vh - 265px); }
+      body.is-graph-view .main-stage { padding: 10px 10px 76px; }
+      .graph-stage { height: calc(100vh - 86px); min-height: 360px; border-radius: 18px; }
+      .graph-hud-top { right: 60px; }
+      .graph-search { width: 148px; }
+      .graph-hud-bottom .graph-hud-pill { display: none; }
       .history-century { grid-template-columns: 132px 1fr; gap: 16px; min-height: 54%; }
       .history-year-label { font-size: 16px; }
       .mosaic-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
@@ -762,11 +960,17 @@
     <button class="rail-btn" type="button" data-view="mosaic" data-tooltip="Mosaik" aria-label="Mosaik">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
     </button>
-    <button class="rail-btn" type="button" data-view="learn" data-tooltip="Lernen" aria-label="Lernen">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="5" y="6" width="14" height="14" rx="2.5"/><path d="M8 3.5h8"/></svg>
-    </button>
     <button class="rail-btn" type="button" data-view="stats" data-tooltip="Statistiken" aria-label="Statistiken">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M6 19v-7M12 19V5M18 19v-10"/></svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="graph" data-tooltip="Graph" aria-label="Graph">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true">
+        <line x1="7" y1="6.5" x2="17" y2="12"/>
+        <line x1="17" y1="12" x2="7.5" y2="17.5"/>
+        <circle cx="7" cy="6.5" r="2.3" fill="currentColor" stroke="none"/>
+        <circle cx="17" cy="12" r="2.3" fill="currentColor" stroke="none"/>
+        <circle cx="7.5" cy="17.5" r="2.3" fill="currentColor" stroke="none"/>
+      </svg>
     </button>
     <button class="rail-btn" type="button" data-view="god" data-tooltip="Gottes Wesen" aria-label="Gottes Wesen">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="10.5" r="3"/><path d="M7.5 19.5c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/><path d="M12 2.5v2M5.2 5.4l1.4 1.4M18.8 5.4l-1.4 1.4M3 11.5h2M19 11.5h2"/></svg>
@@ -785,6 +989,9 @@
     </button>
     <button class="rail-btn" type="button" data-view="plans" data-tooltip="Lesepläne" aria-label="Lesepläne">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h11v18H7a2 2 0 0 0-2 2V4z"/><path d="M5 18a2 2 0 0 1 2-2h11"/></svg>
+    </button>
+    <button class="rail-btn" type="button" data-view="learn" data-tooltip="Lernen" aria-label="Lernen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="5" y="6" width="14" height="14" rx="2.5"/><path d="M8 3.5h8"/></svg>
     </button>
     <button class="rail-btn" type="button" data-view="history" data-tooltip="Historie" aria-label="Historie">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
@@ -824,6 +1031,7 @@
     <section id="view-home" class="view active"></section>
     <section id="view-discover" class="view"></section>
     <section id="view-mosaic" class="view"></section>
+    <section id="view-graph" class="view"></section>
     <section id="view-learn" class="view"></section>
     <section id="view-stats" class="view"></section>
     <section id="view-god" class="view"></section>
@@ -863,7 +1071,7 @@
     ];
     const STUFENLIEDER_SET = new Set([120,121,122,123,124,125,126,127,128,129,130,131,132,133,134]);
     const DEMO_PSALMS = [];
-    const VALID_VIEWS = new Set(["home","discover","mosaic","learn","stats","god","righteous","prophecy","psalm119","stufenlieder","plans","history"]);
+    const VALID_VIEWS = new Set(["home","discover","mosaic","graph","learn","stats","god","righteous","prophecy","psalm119","stufenlieder","plans","history"]);
 
     const DEFAULT_P119_WORDS = [
       { key: "gesetz", label: "Gesetz", heb: "Torah", hebrewScript: "תּוֹרָה", meaning: "Weisung, Ausrichtung und Lebenslehre, die den Weg eröffnet." },
@@ -1164,7 +1372,7 @@
     function sortedPsalms() { return [...psalms].sort((a, b) => a.number - b.number); }
     function getPsalm(num) { return num == null ? null : psalms.find(p => Number(p.number) === Number(num)) || null; }
     function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400); }
-    function setTheme(theme) { const next = theme === "dark" ? "dark" : "light"; document.documentElement.dataset.theme = next; document.querySelectorAll("[data-theme-btn]").forEach(btn => btn.classList.toggle("active", btn.dataset.themeBtn === next)); try { localStorage.setItem(THEME_KEY, next); } catch (_) {} }
+    function setTheme(theme) { const next = theme === "dark" ? "dark" : "light"; document.documentElement.dataset.theme = next; document.querySelectorAll("[data-theme-btn]").forEach(btn => btn.classList.toggle("active", btn.dataset.themeBtn === next)); try { localStorage.setItem(THEME_KEY, next); } catch (_) {} if (currentView === "graph" && typeof window.__graphRedraw === "function") window.__graphRedraw(); }
     function hideMosaicTooltip() { if (!mosaicTooltipEl) return; mosaicTooltipEl.classList.remove("visible"); mosaicTooltipEl.setAttribute("aria-hidden", "true"); }
 
     function showMosaicTooltip(targetEl, num) {
@@ -1177,7 +1385,7 @@
       mosaicTooltipEl.style.top = `${Math.round(rect.top - ttRect.height - 8 < 10 ? rect.bottom + 8 : rect.top - ttRect.height - 8)}px`;
     }
 
-    function switchView(view) { hideMosaicTooltip(); currentView = view; document.querySelectorAll(".rail-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.view === view)); document.querySelectorAll(".view").forEach(sec => sec.classList.toggle("active", sec.id === `view-${view}`)); renderCurrentView(); setHashSilently(view === "home" ? "" : `view/${view}`); }
+    function switchView(view) { hideMosaicTooltip(); currentView = view; document.body.classList.toggle("is-graph-view", view === "graph"); document.querySelectorAll(".rail-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.view === view)); document.querySelectorAll(".view").forEach(sec => sec.classList.toggle("active", sec.id === `view-${view}`)); renderCurrentView(); setHashSilently(view === "home" ? "" : `view/${view}`); }
     function openProphecyView(psalmNum = null, event = null) { if (event) event.stopPropagation(); closeModal("detailModal"); targetProphecyPsalm = psalmNum ? Number(psalmNum) : null; switchView("prophecy"); }
     function pickRandomPsalm() { if (!psalms.length) return; const withText = psalms.filter(p => (p.keyVerse || p.summary || "").trim().length > 0); const source = withText.length ? withText : psalms; const pool = source.filter(p => p.number !== featuredNumber); const list = pool.length ? pool : source; featuredNumber = list[Math.floor(Math.random() * list.length)].number; }
 
@@ -1185,6 +1393,7 @@
       if (currentView === "home") renderHome();
       else if (currentView === "discover") renderDiscover();
       else if (currentView === "mosaic") renderMosaic();
+      else if (currentView === "graph") renderGraphView();
       else if (currentView === "learn") renderLearnView();
       else if (currentView === "stats") renderStats();
       else if (currentView === "god") renderGodView();
@@ -1277,6 +1486,876 @@
       document.getElementById("fResetBtn").onclick = () => { filters = { search: "", book: "", theme: "", tag: "", author: "", onlyMessianic: false, onlyStufenlieder: false }; renderDiscover(); };
       container.querySelectorAll("[data-open-psalm]").forEach(card => card.addEventListener("click", () => { const num = Number(card.dataset.openPsalm); if (editMode) openEditModal(num); else openDetailModal(num); }));
       container.querySelectorAll("[data-open-prophecy]").forEach(btn => btn.addEventListener("click", e => openProphecyView(Number(btn.dataset.openProphecy), e)));
+    }
+
+    const graphState = {
+      showCrossRefs: true,
+      showAuthorNodes: true,
+      showThemeNodes: true,
+      hideOrphans: false,
+      colorMode: "status",
+      search: "",
+      repulsion: 220,
+      linkDist: 105,
+      gravity: 0.028,
+      labelThreshold: 0.72,
+      controlsOpen: false,
+      positions: new Map(),
+      cam: { x: 0, y: 0, scale: 1 }
+    };
+
+    function renderGraphView() {
+      if (typeof window.__graphCleanup === "function") {
+        window.__graphCleanup();
+        window.__graphCleanup = null;
+      }
+
+      const container = document.getElementById("view-graph");
+      container.innerHTML = `
+        <div class="graph-stage" id="graphStage">
+          <canvas class="graph-canvas" id="graphCanvas"></canvas>
+
+          <div class="graph-hud-top">
+            <input id="graphSearchInput" class="graph-search" type="search" value="${escapeHtml(graphState.search)}" placeholder="Psalm, Titel, Autor, Thema…" />
+            <button type="button" class="graph-panel-btn ${graphState.controlsOpen ? "is-open" : ""}" id="graphTogglePanelBtn">Filter &amp; Kräfte</button>
+            <button type="button" class="graph-panel-btn" id="graphAnimateBtn" title="Graph ab Psalm 1 animieren" aria-label="Graph ab Psalm 1 animieren" style="width:31px;height:31px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2M15 10V8M11 6H9M21 6h-2M17.8 3.2L19 2M17.8 8.8L19 10"/><path d="M3 21l11-11 2 2-11 11-2-2z"/></svg></button>
+            <span class="graph-hud-pill" id="graphStatsPill">–</span>
+          </div>
+
+          <div class="graph-popover ${graphState.controlsOpen ? "open" : ""}" id="graphPopover">
+            <div class="graph-pop-group">
+              <div class="mm-label" style="margin-bottom:2px;">Knoten &amp; Verknüpfungen</div>
+              <label class="graph-check"><span>Parallelstellen</span><input type="checkbox" id="gEdgeCross" ${graphState.showCrossRefs ? "checked" : ""} /></label>
+              <label class="graph-check"><span>Autoren</span><input type="checkbox" id="gNodeAuthor" ${graphState.showAuthorNodes ? "checked" : ""} /></label>
+              <label class="graph-check"><span>Oberthemen</span><input type="checkbox" id="gNodeTheme" ${graphState.showThemeNodes ? "checked" : ""} /></label>
+            </div>
+
+            <div class="graph-pop-group">
+              <div class="mm-label" style="margin-bottom:2px;">Anzeige &amp; Gruppen</div>
+              <label class="graph-check"><span>Verwaiste ausblenden</span><input type="checkbox" id="gHideOrphans" ${graphState.hideOrphans ? "checked" : ""} /></label>
+              <div class="form-field" style="margin-top:4px;">
+                <label for="gColorMode">Farbgebung</label>
+                <select id="gColorMode" class="form-select" style="padding:6px 10px;font-size:12.5px;">
+                  <option value="status" ${graphState.colorMode === "status" ? "selected" : ""}>Standard &amp; Messianisch</option>
+                  <option value="theme" ${graphState.colorMode === "theme" ? "selected" : ""}>Nach Oberthema</option>
+                  <option value="book" ${graphState.colorMode === "book" ? "selected" : ""}>Nach Buch (1–5)</option>
+                </select>
+              </div>
+              <div class="graph-legend" id="graphLegend"></div>
+            </div>
+
+            <div class="graph-pop-group">
+              <div class="mm-label" style="margin-bottom:2px;">Physik</div>
+              <label class="graph-range-row">
+                <span>Abstoßung (<span id="gRepVal">${graphState.repulsion}</span>)</span>
+                <input type="range" id="gRepRange" min="40" max="340" step="10" value="${graphState.repulsion}" />
+              </label>
+              <label class="graph-range-row">
+                <span>Link-Abstand (<span id="gDistVal">${graphState.linkDist}</span>)</span>
+                <input type="range" id="gDistRange" min="40" max="180" step="5" value="${graphState.linkDist}" />
+              </label>
+              <label class="graph-range-row">
+                <span>Zentrierung (<span id="gGravVal">${graphState.gravity.toFixed(2)}</span>)</span>
+                <input type="range" id="gGravRange" min="0.01" max="0.12" step="0.005" value="${graphState.gravity}" />
+              </label>
+            </div>
+          </div>
+
+          <div class="graph-hud-bottom">
+            <span class="graph-hud-pill" id="graphHoverPill">Ziehen: Knoten/Ansicht · Scroll: Zoom · Klick: Öffnen</span>
+            <div class="graph-zoom-group">
+              <button type="button" class="graph-zoom-btn" id="gZoomInBtn" title="Vergrößern" aria-label="Vergrößern">+</button>
+              <button type="button" class="graph-zoom-btn" id="gZoomOutBtn" title="Verkleinern" aria-label="Verkleinern">−</button>
+              <button type="button" class="graph-zoom-btn" id="gCenterBtn" title="Zentrieren" aria-label="Zentrieren">⌖</button>
+              <button type="button" class="graph-zoom-btn" id="gReheatBtn" title="Neu anordnen" aria-label="Neu anordnen">↻</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const stage = document.getElementById("graphStage");
+      const canvas = document.getElementById("graphCanvas");
+      const ctx = canvas.getContext("2d");
+      const statsPill = document.getElementById("graphStatsPill");
+      const hoverPill = document.getElementById("graphHoverPill");
+      const legendEl = document.getElementById("graphLegend");
+
+      let nodes = [];
+      let edges = [];
+      let nodeById = new Map();
+      let adjacency = new Map();
+      let alpha = 1;
+      let rafId = null;
+      let width = 600;
+      let height = 440;
+      let dpr = Math.min(window.devicePixelRatio || 1, 3);
+      let anim = { active: false, startTime: 0, totalDuration: 0, revealTimes: new Map() };
+
+      let hoveredNode = null;
+      let hoverFade = 0; // 0 = kein Fokus, 1 = voller Hover-Fokus (weiche Überblendung!)
+      let lastFocusNode = null;
+      let draggedNode = null;
+      let isPanning = false;
+      let pointerDownPos = { x: 0, y: 0 };
+      let panStartCam = { x: 0, y: 0 };
+      let pointerMoved = false;
+      let pinchStartDist = 0;
+      let pinchStartScale = 1;
+
+      function getPalette() {
+        const cs = getComputedStyle(document.documentElement);
+        const isDark = document.documentElement.dataset.theme === "dark";
+        const accent = cs.getPropertyValue("--accent").trim() || (isDark ? "#d6b25e" : "#9a7416");
+        const text = cs.getPropertyValue("--text").trim() || (isDark ? "#eef2f7" : "#1f242c");
+        const muted = cs.getPropertyValue("--text-muted").trim() || (isDark ? "#9eb0c7" : "#5c6675");
+        const bgSolid = cs.getPropertyValue("--graph-bg").trim() || (isDark ? "#1e2127" : "#f5f4f0");
+        const authorColor = isDark ? "#8ab4c9" : "#5f87a0";
+        const themeColors = {
+          Klage: cs.getPropertyValue("--m-klage-bd").trim() || "#c98681",
+          Lob: cs.getPropertyValue("--m-lob-bd").trim() || "#7fb08a",
+          Geschichtlich: cs.getPropertyValue("--m-geschichtlich-bd").trim() || "#7caac0",
+          Weisheit: cs.getPropertyValue("--m-weisheit-bd").trim() || "#889ec9",
+          "Buße": cs.getPropertyValue("--m-busse-bd").trim() || "#caa666",
+          Fluch: cs.getPropertyValue("--m-fluch-bd").trim() || "#ad8bb8"
+        };
+        const bookColors = { 1: "#b89658", 2: "#6f8fb0", 3: "#729c82", 4: "#b57a83", 5: "#8d79a8" };
+        return { isDark, accent, text, muted, bgSolid, authorColor, themeColors, bookColors };
+      }
+
+      function renderLegend(pal) {
+        const hubItems = [];
+        if (graphState.showAuthorNodes) hubItems.push(`<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${pal.authorColor};"></span><span>Autor</span></span>`);
+        if (graphState.showThemeNodes) hubItems.push(`<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${pal.themeColors.Lob};"></span><span>Oberthema</span></span>`);
+
+        if (graphState.colorMode === "theme") {
+          legendEl.innerHTML = OBERTHEMEN.map(t => `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${pal.themeColors[t]};"></span><span>${t}</span></span>`).join("") + hubItems.join("");
+        } else if (graphState.colorMode === "book") {
+          legendEl.innerHTML = [1, 2, 3, 4, 5].map(b => `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${pal.bookColors[b]};"></span><span>Buch ${b}</span></span>`).join("") + hubItems.join("");
+        } else {
+          legendEl.innerHTML = `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${pal.accent};"></span><span>Messianisch</span></span>` + hubItems.join("");
+        }
+      }
+
+      function buildGraphData(reseedPositions = false) {
+        const ordered = sortedPsalms();
+        const edgeMap = new Map();
+        const addEdge = (idA, idB, kind, strength) => {
+          if (idA === idB) return;
+          const lo = idA < idB ? idA : idB;
+          const hi = idA < idB ? idB : idA;
+          const key = `${lo}|${hi}|${kind}`;
+          if (!edgeMap.has(key)) edgeMap.set(key, { a: idA, b: idB, kind, strength });
+        };
+
+        const rawNodes = [];
+        ordered.forEach(p => {
+          rawNodes.push({ id: `psalm:${p.number}`, kind: "psalm", num: p.number, label: `Ps ${p.number}`, psalm: p });
+        });
+
+        if (graphState.showCrossRefs) {
+          ordered.forEach(p => {
+            (p.crossRefs || []).forEach(q => {
+              const target = Number(q);
+              if (target >= 1 && target <= 150) addEdge(`psalm:${p.number}`, `psalm:${target}`, "crossref", 0.95);
+            });
+          });
+        }
+
+        if (graphState.showAuthorNodes) {
+          const authorSet = new Set();
+          ordered.forEach(p => {
+            const a = (p.author || "").trim();
+            if (!a || a === "Unbekannt") return;
+            const aid = `author:${a}`;
+            if (!authorSet.has(aid)) {
+              authorSet.add(aid);
+              rawNodes.push({ id: aid, kind: "author", author: a, label: a });
+            }
+            addEdge(`psalm:${p.number}`, aid, "author", 1.5);
+          });
+        }
+
+        if (graphState.showThemeNodes) {
+          const themeSet = new Set();
+          ordered.forEach(p => {
+            const t = (p.theme || "").trim();
+            if (!t) return;
+            const tid = `theme:${t}`;
+            if (!themeSet.has(tid)) {
+              themeSet.add(tid);
+              rawNodes.push({ id: tid, kind: "theme", theme: t, label: t });
+            }
+            addEdge(`psalm:${p.number}`, tid, "theme", 1.45);
+          });
+        }
+
+        const rawEdges = [...edgeMap.values()];
+        const degCount = new Map();
+        rawEdges.forEach(e => {
+          degCount.set(e.a, (degCount.get(e.a) || 0) + 1);
+          degCount.set(e.b, (degCount.get(e.b) || 0) + 1);
+        });
+
+        const q = graphState.search.trim().toLowerCase();
+        if (reseedPositions) graphState.positions.clear();
+
+        nodes = rawNodes.filter(rn => {
+          const deg = degCount.get(rn.id) || 0;
+          if (graphState.hideOrphans && deg === 0) {
+            if (!q) return false;
+            const hay = rn.kind === "psalm"
+              ? `psalm ${rn.num} ${rn.psalm.title || ""} ${rn.psalm.author || ""} ${rn.psalm.theme || ""}`.toLowerCase()
+              : rn.label.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        }).map((rn, idx) => {
+          const deg = degCount.get(rn.id) || 0;
+          const saved = graphState.positions.get(rn.id);
+          const angle = idx * 2.3999632;
+          const dist = rn.kind !== "psalm" ? (45 + idx * 5) : (deg > 0 ? (24 + Math.sqrt(idx) * 16) : (120 + Math.sqrt(idx) * 22));
+          const x = saved ? saved.x : Math.cos(angle) * dist;
+          const y = saved ? saved.y : Math.sin(angle) * dist;
+          const hay = rn.kind === "psalm"
+            ? `psalm ${rn.num} ${rn.psalm.title || ""} ${rn.psalm.author || ""} ${rn.psalm.theme || ""} ${(rn.psalm.tags || []).join(" ")}`.toLowerCase()
+            : rn.label.toLowerCase();
+          const baseRadius = rn.kind === "psalm" ? 3.2 : 4.8;
+          return {
+            ...rn,
+            degree: deg,
+            radius: baseRadius + Math.min(7.5, Math.sqrt(deg) * 1.45 + deg * 0.12),
+            x,
+            y,
+            vx: 0,
+            vy: 0,
+            match: q ? hay.includes(q) : false
+          };
+        });
+
+        nodeById = new Map(nodes.map(n => [n.id, n]));
+        adjacency = new Map(nodes.map(n => [n.id, new Set()]));
+        edges = rawEdges
+          .map(e => ({ source: nodeById.get(e.a), target: nodeById.get(e.b), kind: e.kind, strength: e.strength }))
+          .filter(e => e.source && e.target);
+
+        edges.forEach(e => {
+          adjacency.get(e.source.id).add(e.target.id);
+          adjacency.get(e.target.id).add(e.source.id);
+        });
+
+        statsPill.textContent = `${nodes.length} Knoten · ${edges.length} Links`;
+        renderLegend(getPalette());
+        alpha = 0.95;
+        startLoop();
+      }
+
+      function stepPhysics() {
+        const n = nodes.length;
+        if (!n) return;
+        const rep = graphState.repulsion;
+        const grav = graphState.gravity;
+        const targetDist = graphState.linkDist;
+
+        for (let i = 0; i < n; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < n; j++) {
+            const b = nodes[j];
+            let dx = b.x - a.x;
+            let dy = b.y - a.y;
+            let d2 = dx * dx + dy * dy;
+            if (d2 < 24) {
+              dx = (Math.random() - 0.5) * 4;
+              dy = (Math.random() - 0.5) * 4;
+              d2 = 24;
+            }
+            if (d2 > 260000) continue;
+            const repMul = (a.kind !== "psalm" || b.kind !== "psalm") ? 1.55 : 1.0;
+            const force = (rep * repMul * alpha) / d2;
+            const fx = dx * force;
+            const fy = dy * force;
+            a.vx -= fx;
+            a.vy -= fy;
+            b.vx += fx;
+            b.vy += fy;
+          }
+        }
+
+        edges.forEach(e => {
+          const a = e.source;
+          const b = e.target;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          const hubMul = (a.kind !== "psalm" || b.kind !== "psalm") ? 0.9 : 1.0;
+          const desired = targetDist * hubMul + (a.radius + b.radius) * 0.7;
+          const f = ((dist - desired) / dist) * 0.085 * e.strength * alpha;
+          const fx = dx * f;
+          const fy = dy * f;
+          a.vx += fx;
+          a.vy += fy;
+          b.vx -= fx;
+          b.vy -= fy;
+        });
+
+        nodes.forEach(node => {
+          if (node === draggedNode) return;
+          node.vx += -node.x * grav * alpha;
+          node.vy += -node.y * grav * alpha;
+          node.vx *= 0.84;
+          node.vy *= 0.84;
+          const speed = Math.hypot(node.vx, node.vy);
+          if (speed > 12) {
+            node.vx = (node.vx / speed) * 12;
+            node.vy = (node.vy / speed) * 12;
+          }
+          node.x += node.vx;
+          node.y += node.vy;
+          graphState.positions.set(node.id, { x: node.x, y: node.y });
+        });
+
+        alpha *= 0.978;
+      }
+
+      function nodeColor(node, pal) {
+        if (node.kind === "author") return pal.authorColor;
+        if (node.kind === "theme") return pal.themeColors[node.theme] || pal.accent;
+        if (graphState.colorMode === "theme") return pal.themeColors[node.psalm.theme] || pal.muted;
+        if (graphState.colorMode === "book") return pal.bookColors[node.psalm.book] || pal.muted;
+        if (node.psalm.messianic) return pal.isDark ? "#c9a861" : "#a17d2c";
+        if (node.degree > 0) return pal.isDark ? "#9aa5b5" : "#4b5563";
+        return pal.isDark ? "#5d6778" : "#9aa3b2";
+      }
+
+      function nodeReveal(node, now) {
+        if (!anim.active) return 1;
+        const t = anim.revealTimes.get(node.id);
+        if (t === undefined) return 1;
+        const dt = now - anim.startTime - t;
+        if (dt <= 0) return 0;
+        const p = Math.min(1, dt / 340);
+        return 1 - Math.pow(1 - p, 3);
+      }
+
+      function startTimelapseAnimation() {
+        const animBtn = document.getElementById("graphAnimateBtn");
+        if (anim.active) {
+          anim.active = false;
+          if (animBtn) animBtn.classList.remove("is-open");
+          drawGraph();
+          return;
+        }
+        if (!nodes.length) return;
+        const startNode = nodeById.get("psalm:1") || nodes.find(n => n.kind === "psalm") || nodes[0];
+        const visited = new Set([startNode.id]);
+        const queue = [startNode];
+        const order = [startNode];
+        while (queue.length) {
+          const cur = queue.shift();
+          const nbs = [...(adjacency.get(cur.id) || [])]
+            .filter(id => !visited.has(id))
+            .map(id => nodeById.get(id))
+            .filter(Boolean)
+            .sort((a, b) => (a.num || 999) - (b.num || 999));
+          nbs.forEach(nb => {
+            visited.add(nb.id);
+            queue.push(nb);
+            order.push(nb);
+          });
+        }
+        nodes.filter(n => !visited.has(n.id)).sort((a, b) => b.degree - a.degree || (a.num || 999) - (b.num || 999)).forEach(n => order.push(n));
+
+        const stepMs = Math.max(48, Math.min(115, 6200 / Math.max(1, order.length)));
+        const revealTimes = new Map();
+        order.forEach((n, idx) => revealTimes.set(n.id, idx === 0 ? 0 : idx * stepMs));
+        anim = {
+          active: true,
+          startTime: performance.now(),
+          totalDuration: Math.max(0, (order.length - 1) * stepMs),
+          revealTimes
+        };
+        if (animBtn) animBtn.classList.add("is-open");
+        alpha = Math.max(alpha, 0.22);
+        startLoop();
+      }
+
+      function drawGraph() {
+        const pal = getPalette();
+        const now = anim.active ? performance.now() : 0;
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        const cam = graphState.cam;
+        ctx.translate(width / 2 + cam.x, height / 2 + cam.y);
+        ctx.scale(cam.scale, cam.scale);
+
+        const focusNode = hoveredNode || (hoverFade > 0.02 ? lastFocusNode : null);
+        const activeSet = new Set();
+        const hasSearch = graphState.search.trim().length > 0;
+        if (focusNode) {
+          activeSet.add(focusNode.id);
+          (adjacency.get(focusNode.id) || []).forEach(nb => activeSet.add(nb));
+        } else if (hasSearch) {
+          nodes.forEach(n => {
+            if (n.match) {
+              activeSet.add(n.id);
+              (adjacency.get(n.id) || []).forEach(nb => activeSet.add(nb));
+            }
+          });
+        }
+        const searchActive = !focusNode && hasSearch && activeSet.size > 0;
+        const dimFactor = focusNode ? hoverFade : (searchActive ? 1 : 0);
+
+        // 1. Normale Kanten zuerst, hervorgehobene dünn & klar obenauf
+        const normalEdges = [];
+        const focusEdges = [];
+        edges.forEach(e => {
+          const rev = Math.min(nodeReveal(e.source, now), nodeReveal(e.target, now));
+          if (rev <= 0) return;
+          e._rev = rev;
+          const isFocus = focusNode
+            ? (e.source.id === focusNode.id || e.target.id === focusNode.id)
+            : (searchActive && activeSet.has(e.source.id) && activeSet.has(e.target.id));
+          if (isFocus) focusEdges.push(e);
+          else normalEdges.push(e);
+        });
+
+        normalEdges.forEach(e => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(e.source.x, e.source.y);
+          ctx.lineTo(e.target.x, e.target.y);
+          const baseAlpha = e.kind === "crossref" ? 0.16 : 0.11;
+          ctx.strokeStyle = pal.isDark ? "#e2e8f0" : "#334155";
+          ctx.globalAlpha = baseAlpha * (1 - dimFactor * 0.72) * (e._rev ?? 1);
+          ctx.lineWidth = (e.kind === "crossref" ? 0.72 : 0.6) / cam.scale;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        focusEdges.forEach(e => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(e.source.x, e.source.y);
+          ctx.lineTo(e.target.x, e.target.y);
+          ctx.strokeStyle = pal.accent;
+          ctx.globalAlpha = (0.25 + 0.5 * (focusNode ? hoverFade : 1)) * (e._rev ?? 1);
+          ctx.lineWidth = 1.05 / cam.scale;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 2. Knoten zeichnen (kompakt & klar wie Obsidian)
+        const labelQueue = [];
+        nodes.forEach(node => {
+          const rev = nodeReveal(node, now);
+          if (rev <= 0) return;
+          const isHovered = focusNode && focusNode.id === node.id;
+          const isActive = activeSet.has(node.id);
+          const col = nodeColor(node, pal);
+          const baseAlpha = (node.degree > 0 || node.kind !== "psalm") ? 0.92 : 0.45;
+          const nodeAlpha = (isActive ? 1 : baseAlpha * (1 - dimFactor * 0.68)) * rev;
+          const drawR = node.radius * (0.25 + 0.75 * rev);
+
+          ctx.save();
+          ctx.globalAlpha = nodeAlpha;
+
+          if (anim.active && rev < 0.96) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, drawR + (1 - rev) * (9 / cam.scale), 0, Math.PI * 2);
+            ctx.strokeStyle = pal.accent;
+            ctx.lineWidth = 1.1 / cam.scale;
+            ctx.globalAlpha = (1 - rev) * 0.55;
+            ctx.stroke();
+            ctx.globalAlpha = nodeAlpha;
+          }
+
+          if ((isHovered && hoverFade > 0.05) || node.match) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, drawR + 3 / cam.scale, 0, Math.PI * 2);
+            ctx.fillStyle = col;
+            ctx.globalAlpha = 0.18 * (isHovered ? hoverFade : 1);
+            ctx.fill();
+            ctx.globalAlpha = nodeAlpha;
+          }
+
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, drawR, 0, Math.PI * 2);
+          ctx.fillStyle = isHovered && hoverFade > 0.35 ? pal.accent : col;
+          ctx.fill();
+
+          if (isHovered || node.match) {
+            ctx.lineWidth = 1.2 / cam.scale;
+            ctx.strokeStyle = pal.bgSolid;
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          if (rev > 0.35) {
+            const isNeighbor = focusNode && activeSet.has(node.id);
+            const isHub = node.kind !== "psalm";
+            const showByZoom = isHub || cam.scale >= graphState.labelThreshold || (node.degree >= 2 && cam.scale >= 0.58);
+            if (isHovered || isNeighbor || node.match || showByZoom) {
+              const baseTextAlpha = (isHovered || isNeighbor || node.match)
+                ? 1
+                : (dimFactor > 0.05 ? Math.max(0.2, 0.78 * (1 - dimFactor * 0.72)) : Math.min(0.86, Math.max(0.62, isHub ? 0.9 : 0.62 + (cam.scale - 0.5) * 0.35)));
+              labelQueue.push({ node, isHovered, isNeighbor, textAlpha: baseTextAlpha * rev });
+            }
+          }
+        });
+
+        ctx.restore();
+
+        // 3. Labels in exakten Screen-Pixeln zeichnen (reines fillText ohne verwaschenden Stroke!)
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const pxSize = Math.round(Math.max(11, Math.min(13, 11 + (cam.scale - 0.9) * 1.6)));
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+
+        labelQueue.sort((a, b) => (a.isHovered ? 2 : a.isNeighbor ? 1 : 0) - (b.isHovered ? 2 : b.isNeighbor ? 1 : 0));
+
+        labelQueue.forEach(({ node, isHovered, textAlpha }) => {
+          const label = (isHovered && node.kind === "psalm" && node.psalm.title)
+            ? `Psalm ${node.num} · ${node.psalm.title}`
+            : (isHovered && node.kind === "author" ? `Autor: ${node.label}`
+              : (isHovered && node.kind === "theme" ? `Oberthema: ${node.label}` : node.label));
+          const sx = Math.round(width / 2 + cam.x + node.x * cam.scale);
+          const sy = Math.round(height / 2 + cam.y + (node.y + node.radius) * cam.scale + 5);
+
+          ctx.save();
+          const fontSizePx = isHovered ? pxSize + 1 : pxSize;
+          ctx.font = `${isHovered ? 600 : 500} ${fontSizePx}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+
+          if (isHovered) {
+            const metrics = ctx.measureText(label);
+            const padX = 7;
+            const padY = 3;
+            const boxW = Math.ceil(metrics.width + padX * 2);
+            const boxH = fontSizePx + padY * 2;
+            const bx = Math.round(sx - boxW / 2);
+            const by = sy - padY;
+            ctx.globalAlpha = 0.92;
+            ctx.fillStyle = pal.bgSolid;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, boxW, boxH, 6);
+            ctx.fill();
+          }
+
+          ctx.globalAlpha = textAlpha;
+          ctx.fillStyle = isHovered ? pal.accent : pal.text;
+          ctx.fillText(label, sx, sy);
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function tick() {
+        if (currentView !== "graph") {
+          rafId = null;
+          return;
+        }
+        const targetFade = hoveredNode ? 1 : 0;
+        const fadeDiff = targetFade - hoverFade;
+        const fadeMoving = Math.abs(fadeDiff) > 0.01;
+        if (fadeMoving) hoverFade += fadeDiff * 0.22;
+        else hoverFade = targetFade;
+
+        if (anim.active && performance.now() - anim.startTime >= anim.totalDuration + 400) {
+          anim.active = false;
+          const animBtn = document.getElementById("graphAnimateBtn");
+          if (animBtn) animBtn.classList.remove("is-open");
+        }
+
+        if (alpha > 0.004 || draggedNode) {
+          stepPhysics();
+        }
+        drawGraph();
+
+        if (alpha > 0.004 || draggedNode || fadeMoving || anim.active) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      function resizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        width = Math.max(280, Math.floor(rect.width || 600));
+        height = Math.max(320, Math.floor(rect.height || 440));
+        dpr = window.devicePixelRatio || 1;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        drawGraph();
+      }
+
+      function screenToWorld(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const sx = clientX - rect.left;
+        const sy = clientY - rect.top;
+        return {
+          x: (sx - width / 2 - graphState.cam.x) / graphState.cam.scale,
+          y: (sy - height / 2 - graphState.cam.y) / graphState.cam.scale,
+          sx,
+          sy
+        };
+      }
+
+      function findNodeAt(wx, wy) {
+        const hitPad = 6 / graphState.cam.scale;
+        for (let i = nodes.length - 1; i >= 0; i--) {
+          const n = nodes[i];
+          const d = Math.hypot(wx - n.x, wy - n.y);
+          if (d <= n.radius + hitPad) return n;
+        }
+        return null;
+      }
+
+      function openGraphNode(node) {
+        if (!node) return;
+        if (node.kind === "psalm") openDetailModal(node.num);
+        else if (node.kind === "author") openDiscoverWithFilter({ author: node.author });
+        else if (node.kind === "theme") openDiscoverWithFilter({ theme: node.theme });
+      }
+
+      function setHovered(node) {
+        if (hoveredNode === node) return;
+        hoveredNode = node;
+        if (node) lastFocusNode = node;
+        canvas.classList.toggle("is-hovering", Boolean(node));
+        if (node) {
+          if (node.kind === "psalm") {
+            const titlePart = node.psalm.title ? ` · ${node.psalm.title}` : "";
+            hoverPill.textContent = `Psalm ${node.num}${titlePart} · ${node.degree} Verknüpfungen`;
+          } else if (node.kind === "author") {
+            hoverPill.textContent = `Autor: ${node.label} · ${node.degree} Psalmen`;
+          } else {
+            hoverPill.textContent = `Oberthema: ${node.label} · ${node.degree} Psalmen`;
+          }
+        } else {
+          hoverPill.textContent = "Ziehen: Knoten/Ansicht · Scroll: Zoom · Klick: Öffnen";
+        }
+        startLoop();
+      }
+
+      canvas.addEventListener("pointerdown", e => {
+        if (e.pointerType === "touch") return;
+        const pt = screenToWorld(e.clientX, e.clientY);
+        const hit = findNodeAt(pt.x, pt.y);
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+        pointerMoved = false;
+        if (hit) {
+          draggedNode = hit;
+          alpha = Math.max(alpha, 0.35);
+          startLoop();
+        } else {
+          isPanning = true;
+          panStartCam = { x: graphState.cam.x, y: graphState.cam.y };
+        }
+        canvas.classList.add("is-dragging");
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", e => {
+        if (e.pointerType === "touch") return;
+        const pt = screenToWorld(e.clientX, e.clientY);
+        if (draggedNode) {
+          if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 4) pointerMoved = true;
+          draggedNode.x = pt.x;
+          draggedNode.y = pt.y;
+          draggedNode.vx = 0;
+          draggedNode.vy = 0;
+          graphState.positions.set(draggedNode.id, { x: draggedNode.x, y: draggedNode.y });
+          alpha = Math.max(alpha, 0.2);
+          startLoop();
+          return;
+        }
+        if (isPanning) {
+          const dx = e.clientX - pointerDownPos.x;
+          const dy = e.clientY - pointerDownPos.y;
+          if (Math.hypot(dx, dy) > 4) pointerMoved = true;
+          graphState.cam.x = panStartCam.x + dx;
+          graphState.cam.y = panStartCam.y + dy;
+          drawGraph();
+          return;
+        }
+        setHovered(findNodeAt(pt.x, pt.y));
+      });
+
+      canvas.addEventListener("pointerup", e => {
+        if (e.pointerType === "touch") return;
+        const clickedNode = (!pointerMoved && draggedNode) ? draggedNode : null;
+        draggedNode = null;
+        isPanning = false;
+        canvas.classList.remove("is-dragging");
+        if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+        if (clickedNode) openGraphNode(clickedNode);
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        if (!draggedNode && !isPanning) setHovered(null);
+      });
+
+      canvas.addEventListener("wheel", e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        const nextScale = Math.max(0.25, Math.min(3.8, graphState.cam.scale * factor));
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left - width / 2;
+        const sy = e.clientY - rect.top - height / 2;
+        graphState.cam.x = sx - (sx - graphState.cam.x) * (nextScale / graphState.cam.scale);
+        graphState.cam.y = sy - (sy - graphState.cam.y) * (nextScale / graphState.cam.scale);
+        graphState.cam.scale = nextScale;
+        drawGraph();
+      }, { passive: false });
+
+      canvas.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) {
+          const t = e.touches[0];
+          const pt = screenToWorld(t.clientX, t.clientY);
+          const hit = findNodeAt(pt.x, pt.y);
+          pointerDownPos = { x: t.clientX, y: t.clientY };
+          pointerMoved = false;
+          if (hit) {
+            draggedNode = hit;
+            setHovered(hit);
+            alpha = Math.max(alpha, 0.35);
+            startLoop();
+          } else {
+            isPanning = true;
+            panStartCam = { x: graphState.cam.x, y: graphState.cam.y };
+          }
+        } else if (e.touches.length === 2) {
+          draggedNode = null;
+          isPanning = false;
+          pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+          pinchStartScale = graphState.cam.scale;
+        }
+      }, { passive: false });
+
+      canvas.addEventListener("touchmove", e => {
+        e.preventDefault();
+        if (e.touches.length === 1) {
+          const t = e.touches[0];
+          const dx = t.clientX - pointerDownPos.x;
+          const dy = t.clientY - pointerDownPos.y;
+          if (Math.hypot(dx, dy) > 6) pointerMoved = true;
+          if (draggedNode) {
+            const pt = screenToWorld(t.clientX, t.clientY);
+            draggedNode.x = pt.x;
+            draggedNode.y = pt.y;
+            draggedNode.vx = 0;
+            draggedNode.vy = 0;
+            graphState.positions.set(draggedNode.id, { x: draggedNode.x, y: draggedNode.y });
+            alpha = Math.max(alpha, 0.2);
+            startLoop();
+          } else if (isPanning) {
+            graphState.cam.x = panStartCam.x + dx;
+            graphState.cam.y = panStartCam.y + dy;
+            drawGraph();
+          }
+        } else if (e.touches.length === 2) {
+          const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+          graphState.cam.scale = Math.max(0.25, Math.min(3.8, pinchStartScale * (dist / pinchStartDist)));
+          drawGraph();
+        }
+      }, { passive: false });
+
+      canvas.addEventListener("touchend", () => {
+        const tapped = (!pointerMoved && draggedNode) ? draggedNode : null;
+        draggedNode = null;
+        isPanning = false;
+        if (tapped) openGraphNode(tapped);
+      });
+
+      const toggleBtn = document.getElementById("graphTogglePanelBtn");
+      const popover = document.getElementById("graphPopover");
+      toggleBtn.onclick = () => {
+        graphState.controlsOpen = !graphState.controlsOpen;
+        toggleBtn.classList.toggle("is-open", graphState.controlsOpen);
+        popover.classList.toggle("open", graphState.controlsOpen);
+      };
+
+      document.getElementById("graphSearchInput").addEventListener("input", e => {
+        graphState.search = e.target.value;
+        if (graphState.hideOrphans) buildGraphData(false);
+        else {
+          const q = graphState.search.trim().toLowerCase();
+          nodes.forEach(n => {
+            const hay = n.kind === "psalm"
+              ? `psalm ${n.num} ${n.psalm.title || ""} ${n.psalm.author || ""} ${n.psalm.theme || ""} ${(n.psalm.tags || []).join(" ")}`.toLowerCase()
+              : n.label.toLowerCase();
+            n.match = q ? hay.includes(q) : false;
+          });
+          drawGraph();
+        }
+      });
+
+      document.getElementById("gEdgeCross").onchange = e => { graphState.showCrossRefs = e.target.checked; buildGraphData(false); };
+      document.getElementById("gNodeAuthor").onchange = e => { graphState.showAuthorNodes = e.target.checked; buildGraphData(false); };
+      document.getElementById("gNodeTheme").onchange = e => { graphState.showThemeNodes = e.target.checked; buildGraphData(false); };
+      document.getElementById("gHideOrphans").onchange = e => { graphState.hideOrphans = e.target.checked; buildGraphData(false); };
+      document.getElementById("gColorMode").onchange = e => { graphState.colorMode = e.target.value; renderLegend(getPalette()); drawGraph(); };
+
+      document.getElementById("gRepRange").oninput = e => {
+        graphState.repulsion = Number(e.target.value);
+        document.getElementById("gRepVal").textContent = graphState.repulsion;
+        alpha = Math.max(alpha, 0.55);
+        startLoop();
+      };
+      document.getElementById("gDistRange").oninput = e => {
+        graphState.linkDist = Number(e.target.value);
+        document.getElementById("gDistVal").textContent = graphState.linkDist;
+        alpha = Math.max(alpha, 0.55);
+        startLoop();
+      };
+      document.getElementById("gGravRange").oninput = e => {
+        graphState.gravity = Number(e.target.value);
+        document.getElementById("gGravVal").textContent = graphState.gravity.toFixed(2);
+        alpha = Math.max(alpha, 0.55);
+        startLoop();
+      };
+
+      document.getElementById("gZoomInBtn").onclick = () => {
+        graphState.cam.scale = Math.min(3.8, graphState.cam.scale * 1.25);
+        drawGraph();
+      };
+      document.getElementById("gZoomOutBtn").onclick = () => {
+        graphState.cam.scale = Math.max(0.25, graphState.cam.scale / 1.25);
+        drawGraph();
+      };
+      document.getElementById("gCenterBtn").onclick = () => {
+        graphState.cam = { x: 0, y: 0, scale: 1 };
+        drawGraph();
+      };
+      document.getElementById("graphAnimateBtn").onclick = startTimelapseAnimation;
+      document.getElementById("gReheatBtn").onclick = () => {
+        buildGraphData(true);
+        graphState.cam = { x: 0, y: 0, scale: 1 };
+      };
+
+      let ro = null;
+      if ("ResizeObserver" in window) {
+        ro = new ResizeObserver(() => resizeCanvas());
+        ro.observe(stage);
+      }
+      window.__graphRedraw = drawGraph;
+      window.__graphCleanup = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        if (ro) ro.disconnect();
+        window.__graphRedraw = null;
+      };
+
+      resizeCanvas();
+      buildGraphData(false);
     }
 
     function renderMosaic() {
