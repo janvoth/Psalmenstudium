@@ -2052,8 +2052,8 @@
     ],
     "messianic": false,
     "stufenlied": false,
-    "keyVerseRef": "Psalm 43,3-4",
     "keyVerse": "3 Sende dein Licht und deine Wahrheit, \ndass sie mich leiten, \nmich bringen zu deinem heiligen Berg \nund zu deinen Wohnungen, \n4 dass ich komme zum Altar Gottes, \nzu dem Gott, der meine Freude und Wonne ist, \nund dich preise auf der Laute, \no Gott, mein Gott!",
+    "keyVerseRef": "Psalm 43,3-4",
     "situation": "Da starke Parallelen zu Psalm 42 auffallen, lässt sich vermuten, dass auch dieser Psalm von den Söhnen Korahs gedichtet wurde. Der Beter wird von Feinden bedrängt und befindet sich auf der Flucht. Er hat große Sehnsucht nach Gottes Gegenwart. Eventuell ist der Psalm auf die Flucht Davids vor Absalom bezogen",
     "summary": "Von Feinden bedrängt und scheinbar von Gott verlassen ruft der Beter zu seinem einzigen Schutz und bittet Gott um seine Wahrheit und Leitung",
     "crossRefs": [
@@ -2111,21 +2111,80 @@
   },
   {
     "number": 44,
-    "title": "",
+    "title": "Gottes Schule des Wartens",
     "book": 2,
-    "author": "",
+    "author": "Söhne Korahs",
     "year": "710 v. Chr.",
-    "theme": "",
-    "tags": [],
+    "theme": "Klage",
+    "tags": [
+      "Widerstand",
+      "Feinde",
+      "Vertrauen",
+      "Niederlage",
+      "Spott",
+      "Hohn",
+      "Schmach",
+      "Treue",
+      "Unschuld",
+      "Herz",
+      "Anfechtung",
+      "Gnade"
+    ],
     "messianic": false,
     "stufenlied": false,
-    "keyVerse": "",
-    "keyVerseRef": "",
-    "situation": "",
-    "summary": "",
-    "crossRefs": [],
-    "godAttributes": [],
-    "righteousAttributes": [],
+    "keyVerseRef": "Psalm 44,21-22",
+    "keyVerse": "21 Hätten wir den Namen unseres Gottes vergessen \nund unsere Hände ausgestreckt zu einem fremden Gott, \n22 würde Gott das nicht erforschen? \nEr kennt ja die Geheimnisse des Herzens.",
+    "situation": "Das Volk ist dem Bund mit Gott treu. Trotzdem erfährt es andauernd bittere Niederlagen und es scheint, als ob Gott schläft. So entsteht dieses Volksklagelied",
+    "summary": "Gott lässt das Volk Israel warten und verbirgt das Licht seines Angesichts. In dieser Prüfung ruft das Volk durch diesen Klagepsalm zu Gott. Sie beteuern Treue gehalten zu haben und bitten um Rettung",
+    "crossRefs": [
+      5,
+      7,
+      9,
+      42,
+      43,
+      45,
+      60,
+      78,
+      79,
+      106,
+      119
+    ],
+    "godAttributes": [
+      {
+        "trait": "Gott lässt seine Kinder manchmal warten",
+        "verse": "10-23"
+      },
+      {
+        "trait": "Die Heidenvölker stehen in seiner Macht",
+        "verse": "4"
+      },
+      {
+        "trait": "König",
+        "verse": "5"
+      },
+      {
+        "trait": "Retter",
+        "verse": "8"
+      },
+      {
+        "trait": "Er kennt die Geheimnisse des Herzens",
+        "verse": "22"
+      },
+      {
+        "trait": "Gnade",
+        "verse": "27"
+      }
+    ],
+    "righteousAttributes": [
+      {
+        "trait": "Gott ist ihr König",
+        "verse": "5"
+      },
+      {
+        "trait": "Er lobt Gottes Namen ewiglich",
+        "verse": "9"
+      }
+    ],
     "prophecyNote": "",
     "prophecyRefs": []
   },
